@@ -2297,25 +2297,24 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
   }
 }
 
-/* Enquadramento aprovado do banner principal */
+/* Banner desktop: mesma arte e paleta da versão mobile, em composição horizontal. */
 @media (min-width: 768px) {
-  .editorial-hero {
-    background: #b50009;
+  .editorial-home .editorial-hero {
+    background:
+      url("/feed/hero-conecta-mobile.webp") right center / auto 112% no-repeat,
+      #3e010f;
   }
-  .editorial-hero > img {
-    position: absolute !important;
-    inset: 0 0 0 auto !important;
-    width: 65% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: 75% center !important;
-    transform: scale(1.15);
+  .editorial-home .editorial-hero > img {
+    display: none;
   }
   .editorial-home .editorial-hero-kicker {
-    color: #ffce9a !important;
+    color: #ffaf83 !important;
   }
-  .editorial-hero::after {
-    background: linear-gradient(90deg, #ae0009 0%, #c10007 36%, #bd0009 49%, #bd0009e6 56%, #bd000970 69%, #bd000900 87%) !important;
+  .editorial-home .editorial-hero::after {
+    background: linear-gradient(100deg, #43010e 0%, #580313 25%, #3e010fd9 44%, #3e010f55 59%, transparent 75%) !important;
+  }
+  .editorial-home .editorial-hero-tagline {
+    text-shadow: 0 1px 4px rgba(42, 0, 12, .50);
   }
 }
 
