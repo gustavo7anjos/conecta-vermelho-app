@@ -2298,9 +2298,9 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
 }
 
 /* Enquadramento aprovado do banner principal */
-@media (min-width: 761px) {
+@media (min-width: 768px) {
   .editorial-hero {
-    background: #990a1b;
+    background: #b50009;
   }
   .editorial-hero > img {
     position: absolute !important;
@@ -2311,8 +2311,11 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     object-position: 75% center !important;
     transform: scale(1.15);
   }
+  .editorial-home .editorial-hero-kicker {
+    color: #ffce9a !important;
+  }
   .editorial-hero::after {
-    background: linear-gradient(90deg, #990a1b 0%, #aa1022 42%, #b3132580 70%, #b3132500 100%) !important;
+    background: linear-gradient(90deg, #ae0009 0%, #c10007 36%, #bd0009 49%, #bd0009e6 56%, #bd000970 69%, #bd000900 87%) !important;
   }
 }
 
@@ -2427,6 +2430,11 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     line-height: 1.45 !important;
   }
   .editorial-home .editorial-cta {
+    text-shadow: none;
+    box-shadow: none;
+    filter: none;
+    background: #fff;
+    color: #a5000c;
     width: 100%;
     min-width: 0;
     justify-content: space-between;
