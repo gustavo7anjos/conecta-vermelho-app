@@ -33,6 +33,7 @@ export function HomePage() {
  </div>
  <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
  </section>
+ <div className="editorial-feature-list">
  <section className="editorial-feature" aria-labelledby="home-cuidado">
   <div>
    <span className="editorial-kicker">CUIDADO CONTÍNUO</span>
@@ -69,6 +70,7 @@ export function HomePage() {
   </div>
   <UsersRound className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
  </section>
+ </div>
  <section className="editorial-reading" aria-labelledby="guia-saude">
  <div className="editorial-section-head">
  <div>
