@@ -432,7 +432,7 @@ function NationalDirectory() {
   const label = (m: Municipality) => m.nome + " — " + (states[String(m.id).slice(0,2)] ?? "");
   const matches = query.trim().length >= 2 && !selected ? (cities.data ?? []).filter(m => normalize(label(m)).includes(normalize(query.trim()))).slice(0,12) : [];
   return <section>
-    <div className="mb-3 rounded-2xl bg-gradient-to-br from-red-800 to-red-600 p-5 text-white shadow-md sm:p-7">
+    <div className="mb-3 rounded-2xl bg-campaign p-5 text-white shadow-md sm:p-7">
       <div className="flex items-start gap-3 sm:gap-4">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 sm:size-14">
           <MapPin size={27} aria-hidden="true" />
@@ -471,7 +471,7 @@ export const Route = createFileRoute("/atendimento")({
 });
 function PreventionAccess() {
  return <section className="mt-6 rounded-2xl border bg-card overflow-hidden" aria-labelledby="dispensacao">
- <div className="bg-gradient-to-br from-red-800 to-red-600 p-6 sm:p-8 text-white"><p className="text-xs font-bold uppercase tracking-widest text-white/90">Inovação no SUS • Minas Gerais</p><h2 id="dispensacao" className="mt-2 text-2xl font-bold sm:text-3xl">Estações de prevenção — Minas Gerais</h2><p className="mt-3 leading-relaxed">Tecnologia a serviço da prevenção, da autonomia e do cuidado.</p></div>
+ <div className="bg-campaign p-6 sm:p-8 text-white"><p className="text-xs font-bold uppercase tracking-widest text-white/90">Inovação no SUS • Minas Gerais</p><h2 id="dispensacao" className="mt-2 text-2xl font-bold sm:text-3xl">Estações de prevenção — Minas Gerais</h2><p className="mt-3 leading-relaxed">Tecnologia a serviço da prevenção, da autonomia e do cuidado.</p></div>
  <div className="p-5 sm:p-7 space-y-5">
  <ServicePhoto src="/atendimento/ponto-prevencao.jpg" alt="Registro fotográfico de uma estação de prevenção" />
  <p className="leading-relaxed">Estações automatizadas são iniciativas que buscam ampliar o acesso a insumos de prevenção e apoiar a continuidade do cuidado. Os serviços disponíveis variam conforme o equipamento e a rede de saúde responsável.</p>
