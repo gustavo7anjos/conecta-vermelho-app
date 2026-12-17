@@ -430,9 +430,30 @@ function NationalDirectory() {
   const label = (m: Municipality) => m.nome + " — " + (states[String(m.id).slice(0,2)] ?? "");
   const matches = query.trim().length >= 2 && !selected ? (cities.data ?? []).filter(m => normalize(label(m)).includes(normalize(query.trim()))).slice(0,12) : [];
   return <section>
-    <label className="block font-semibold">Digite sua cidade
-      <input type="search" className="mt-2 mb-3 w-full rounded-xl border bg-card p-4" placeholder="Ex.: Mariana, Belo Horizonte, Recife" value={query} onChange={e=>{setQuery(e.target.value);setSelected(null);}} />
-    </label>
+    <div className="mb-3 rounded-2xl bg-gradient-to-br from-[#780722] via-[#890a2a] to-[#ac183a] p-5 text-white shadow-md sm:p-7">
+      <div className="flex items-start gap-3 sm:gap-4">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 sm:size-14">
+          <MapPin size={27} aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+            <label htmlFor="cidade-atendimento">Digite sua cidade</label>
+          </h2>
+          <p id="cidade-atendimento-ajuda" className="mt-2 text-sm leading-relaxed text-white/95 sm:text-base">
+            Encontre uma unidade de saúde do SUS para fazer o teste.
+          </p>
+        </div>
+      </div>
+      <input
+        id="cidade-atendimento"
+        type="search"
+        aria-describedby="cidade-atendimento-ajuda"
+        className="mt-5 block min-h-14 w-full min-w-0 rounded-xl border border-white/50 bg-white px-4 py-3 text-base font-medium text-slate-900 shadow-sm placeholder:text-slate-500 focus-visible:outline-white"
+        placeholder="Ex.: Belo Horizonte, Mariana, Recife"
+        value={query}
+        onChange={e=>{setQuery(e.target.value);setSelected(null);}}
+      />
+    </div>
     {cities.isPending && <p role="status">Carregando municípios…</p>}
     {cities.isError && <button className="text-link" onClick={()=>void cities.refetch()}>Não foi possível carregar cidades. Tentar novamente</button>}
     {matches.length > 0 && <ul className="mb-5 rounded-xl border bg-card">{matches.map(m=><li key={m.id}><button className="w-full text-left p-3 hover:bg-muted" onClick={()=>{setSelected(m);setQuery(label(m));}}>{label(m)}</button></li>)}</ul>}
