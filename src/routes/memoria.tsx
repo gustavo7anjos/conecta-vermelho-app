@@ -58,11 +58,10 @@ function LinhaDoTempo(){
 function Page(){
  return <div className="page-container space-y-8">
  <PageHeading eyebrow="MEMÓRIA E RESISTÊNCIA" title="Uma história que não pode ser esquecida" description="Vidas, solidariedade, resistência e conquistas." />
- <section className="relative isolate overflow-hidden rounded-3xl p-6 sm:p-10" style={{background:"linear-gradient(125deg,#b91c1c 0%,#dc2626 55%,#ef4444 100%)",color:"#fff"}}>
- <svg aria-hidden="true" viewBox="0 0 160 220" className="pointer-events-none absolute -right-4 -bottom-12 -z-10 h-full w-auto opacity-[0.16]" fill="none"><path d="M35 205C68 155 122 92 122 53C122 8 38 8 38 53C38 92 92 155 125 205" stroke="white" strokeWidth="24" strokeLinecap="round"/></svg>
- <p className="text-xs font-bold uppercase tracking-widest">Conecta Vermelho • Exposição digital</p>
- <h2 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight text-white">Conhecer o passado. Transformar o presente. Proteger o futuro.</h2>
- <p className="mt-4 max-w-xl leading-relaxed">Uma história de mobilização social, dignidade e direito à saúde.</p>
+ <section className="relative isolate overflow-hidden rounded-3xl p-6 sm:p-10" style={{backgroundColor:"#b91c1c",backgroundImage:`linear-gradient(90deg,rgba(65,0,0,.46),rgba(65,0,0,.12)),url("${heroImage}")`,backgroundSize:"cover",backgroundPosition:"center",color:"#e5dfc5"}}>
+ <p className="text-xs font-bold uppercase tracking-widest" style={{color:"#ff864b"}}>Conecta Vermelho • Exposição digital</p>
+ <h2 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight" style={{color:"#e5dfc5",textShadow:"0 2px 8px #55000080"}}>Conhecer o passado. Transformar o presente. Proteger o futuro.</h2>
+ <p className="mt-4 max-w-xl leading-relaxed" style={{color:"#e5dfc5"}}>Uma história de mobilização social, dignidade e direito à saúde.</p>
  </section>
  <LinhaDoTempo/>
  {memoriaCapitulos.map((c,i)=><section key={c.id} id={c.id} aria-labelledby={c.id+"-titulo"} className="scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-8 space-y-5">
