@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ShieldCheck, MapPin, Clock, BookOpen, Pill, Syringe, ChevronRight, Stethoscope, BookOpenCheck, Microscope, UsersRound, Timer, TestTube, Baby, Scale, createLucideIcon } from "lucide-react";
-import { memoriaImagens } from "@/data/memoria-imagens";
 import heroImage from "@/assets/hero-conecta.jpg";
 
 // Ícones esquemáticos no mesmo padrão da Central de prevenção.
@@ -51,7 +50,7 @@ export function HomePage() {
  </section>
  <div className="editorial-feature-list">
  <section aria-labelledby="home-memoria" className="overflow-hidden rounded-2xl border bg-card text-card-foreground">
- {memoriaImagens.find(f=>f.id==="act-up") && <figure><img src={memoriaImagens.find(f=>f.id==="act-up")?.src} alt="Manifestação histórica do ACT UP" loading="lazy" className="w-full max-h-64 object-cover"/><figcaption className="px-4 pt-2 text-xs">NIH History Office · Domínio público · <a className="underline" href={memoriaImagens.find(f=>f.id==="act-up")?.fonte}>Registro original</a></figcaption></figure>}
+ <figure><img src="/memoria/1987.jpg" alt="Manifestantes do ACT UP em luta por direitos e acesso à saúde" loading="lazy" className="w-full max-h-96 object-contain bg-muted"/><figcaption className="px-4 pt-2 text-xs text-muted-foreground">Mobilização do ACT UP pelo acesso ao tratamento e pelos direitos das pessoas vivendo com HIV.</figcaption></figure>
  <div className="p-6 sm:p-8"><span className="text-xs font-bold tracking-widest text-primary">MEMÓRIA E RESISTÊNCIA</span><h2 id="home-memoria" className="mt-2 text-2xl font-bold">Uma história que não pode ser esquecida</h2><p className="mt-3 leading-relaxed">Na década de 1980, pessoas vivendo com HIV, integrantes da comunidade LGBTQIA+ e aliados se mobilizaram contra o preconceito e a negligência. Movimentos como o ACT UP, fundado em 1987, reivindicaram acesso a tratamentos, pesquisas e o direito a uma vida digna. Conheça as lutas e conquistas que transformaram essa história.</p><Link to="/memoria" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">Conheça essa história <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
  </section>
  <section className="editorial-feature" aria-labelledby="home-sobre" style={{background:"linear-gradient(135deg, #fff1f2, #fce7e9)",color:"#881337",borderColor:"#fecdd3"}}>
