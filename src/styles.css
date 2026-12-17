@@ -2365,3 +2365,14 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     height: 30px;
   }
 }
+
+/* Paleta editorial da campanha: sombras quentes e contraste cinematográfico. */
+.editorial-hero {
+  background: radial-gradient(ellipse at 74% 0%, #293c45 0%, transparent 53%), radial-gradient(ellipse at 100% 100%, #e51b23 0%, transparent 62%), linear-gradient(115deg, #451b12 0%, #8d2920 42%, #681c1b 70%, #bd141b 100%);
+}
+.editorial-hero > img { mix-blend-mode: luminosity; opacity: .52; }
+.editorial-hero::after {
+  background: radial-gradient(ellipse at 72% -12%, #263943b8 0%, transparent 56%), radial-gradient(ellipse at 100% 100%, #df1522a6 0%, transparent 58%), linear-gradient(105deg, #35150fe8 0%, #81271bd9 38%, #621b1b99 65%, #b8172066 100%) !important;
+}
+.editorial-hero-copy { text-shadow: 0 2px 12px #29100f38; }
+.editorial-hero-copy .editorial-cta { text-shadow: none; }
