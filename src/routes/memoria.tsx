@@ -29,7 +29,7 @@ const marcos = [
 ];
 function BannerContinua(){
  return <article className="overflow-hidden rounded-2xl border bg-card">
- <figure><img src="/memoria/duda-salabert.jpg" alt="Duda Salabert em atividade pública sobre a resposta ao HIV" loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={e=>{e.currentTarget.hidden=true;}}/><figcaption className="p-3 text-xs text-muted-foreground">Registro fotográfico: conferir crédito da imagem selecionada antes da publicação.</figcaption></figure>
+ <figure><img src="/memoria/duda-salabert.jpg" alt="Duda Salabert em atividade pública sobre a resposta ao HIV" loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={e=>{e.currentTarget.hidden=true;}}/><figcaption className="p-3 text-xs text-muted-foreground">Registro fotográfico.</figcaption></figure>
  <div className="p-5 sm:p-7 space-y-4">
  <p className="text-xs font-bold uppercase tracking-widest text-primary">Brasil • 2026 • Ciência e acesso</p>
  <h3 className="text-2xl font-bold">Duda Salabert e o acesso às novas tecnologias de prevenção</h3>
