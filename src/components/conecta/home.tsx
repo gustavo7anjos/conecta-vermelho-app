@@ -119,7 +119,7 @@ export function HomePage() {
  </section>
  <section className="editorial-bottom" aria-label="Outros conteúdos de saúde">
  <h2 className="editorial-mobile-shortcut-title">Explore também</h2>
- <Link to="/prevencao"><ShieldCheck size={22} aria-hidden="true"/><span><small className="block">Proteção e autonomia</small>Conheça as formas de prevenção<small className="block">Preservativos internos e externos, PrEP, PEP e outras estratégias.</small></span><ArrowRight size={17} aria-hidden="true"/></Link>
+ <Link to="/prevencao"><ShieldCheck size={22} aria-hidden="true"/><span>Conheça as formas de prevenção</span><ArrowRight size={17} aria-hidden="true"/></Link>
  <Link to="/hiv"><BookOpen size={22} aria-hidden="true"/><span>Conheça as ISTs</span><ArrowRight size={17} aria-hidden="true"/></Link>
  <Link to="/mitos"><ShieldCheck size={22} aria-hidden="true"/><span>Mitos e verdades</span><ArrowRight size={17} aria-hidden="true"/></Link>
  </section>
