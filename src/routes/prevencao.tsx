@@ -11,6 +11,13 @@ function Page() {
   return (
     <div className="page-container">
       <PageHeading eyebrow="DEZEMBRO VERMELHO" title="Central de prevenção" description="Conheça as estratégias de prevenção do HIV e outras ISTs. Informação e cuidado durante todo o ano." />
+      <figure className="mx-auto my-6 w-full max-w-[480px]">
+        <img
+          src="/feed/prevencao-combinada.webp"
+          alt="Infográfico educativo sobre prevenção combinada do HIV e outras ISTs"
+          className="mx-auto block h-auto w-full rounded-xl"
+        />
+      </figure>
       <h2 className="mb-4 text-2xl font-bold">Estratégias de proteção</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {preventionMethods.map((m) => <ContentCard key={m.slug} {...m} />)}

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/conteudo/$slug")({
     seo(loaderData?.title ?? "Conteúdo", loaderData?.summary ?? "Educação em saúde"),
   component: Page,
 });
-const illustrations: Record<string, string[]> = {pep:["pep","pep-72h"],prep:["prep","prep-pep"],indetectavel:["indetectavel"],vacinacao:["prevencao-combinada"]};
+const illustrations: Record<string, string[]> = {pep:["pep","pep-72h"],prep:["prep","prep-pep"],indetectavel:["indetectavel"]};
 function ArticleArt({name,title}:{name:string;title:string}) {
  const [failed,setFailed]=useState(false);
  return failed?null:<figure className="my-6"><img src={"/feed/"+name+".webp"} alt={"Material educativo: "+title} className="mx-auto block h-auto w-full max-w-md rounded-xl" loading="lazy" onError={()=>setFailed(true)}/><figcaption className="mt-2 text-center text-sm text-muted-foreground">Ilustração educativa — Conecta Vermelho</figcaption></figure>;
@@ -131,6 +131,22 @@ function Page() {
           ))}
         </nav>
       </div>
+      {a.slug === "vacinacao" && (
+        <section className="my-6 rounded-2xl border bg-card p-5">
+          <h2 className="text-xl font-bold">Fontes oficiais sobre vacinação</h2>
+          <ul className="mt-3 space-y-3">
+            <li>
+              <a className="text-link" href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hpv" target="_blank" rel="noopener noreferrer">HPV: prevenção e vacinação</a>
+            </li>
+            <li>
+              <a className="text-link" href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hepatites-virais/hepatite-b/hepatite-b" target="_blank" rel="noopener noreferrer">Hepatite B: prevenção e vacinação</a>
+            </li>
+            <li>
+              <a className="text-link" href="https://www.gov.br/saude/pt-br/vacinacao/calendario" target="_blank" rel="noopener noreferrer">Calendário Nacional de Vacinação</a>
+            </li>
+          </ul>
+        </section>
+      )}
       <SourceNote source={a.source} />
     </article>
   );

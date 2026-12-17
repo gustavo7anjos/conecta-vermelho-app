@@ -449,16 +449,32 @@ export const articles: Article[] = [
     slug: "vacinacao",
     title: "Vacinação é prevenção",
     category: "Prevenção",
-    summary: "HPV e hepatite B: conheça a proteção disponível pelo SUS.",
+    summary: "Conheça as vacinas que ajudam a prevenir HPV e hepatite B e saiba como atualizar sua proteção gratuitamente pelo SUS.",
     source: sources.vaccine,
     sections: [
       {
-        title: "HPV e hepatite B",
-        text: "Existem vacinas contra HPV e hepatite B ofertadas pelo SUS. A indicação e os esquemas dependem das diretrizes vigentes e da situação de cada pessoa; confirme com a equipe de vacinação.",
+        title: "Por que a vacinação é importante?",
+        text: "Algumas infecções sexualmente transmissíveis podem ser prevenidas por vacinas. A imunização contra HPV e hepatite B reduz o risco dessas infecções e de complicações que podem surgir ao longo da vida, incluindo alguns tipos de câncer. As duas vacinas estão disponíveis gratuitamente pelo SUS, conforme as indicações do calendário nacional.",
       },
       {
-        title: "Complete o cuidado",
-        text: "A vacinação não substitui preservativos, testagem ou rastreamento quando indicados. Leve sua caderneta à unidade para avaliação, sem compartilhar informações pessoais na plataforma.",
+        title: "Vacina contra o HPV",
+        text: "A vacina oferecida pelo SUS protege contra quatro tipos de HPV (6, 11, 16 e 18), relacionados a verrugas genitais e a diferentes tipos de câncer, como o do colo do útero. A proteção é mais eficaz antes do contato com o vírus. A vacina não trata uma infecção já existente, não protege contra todos os tipos de HPV e não substitui o rastreamento do câncer do colo do útero quando indicado.",
+      },
+      {
+        title: "Quem pode se vacinar contra o HPV?",
+        text: "Na vacinação de rotina, meninas e meninos de 9 a 14 anos recebem uma dose. Adolescentes de 15 a 19 anos não vacinados podem ser contemplados por estratégias de recuperação conforme a organização do estado. Pessoas vivendo com HIV, usuários de PrEP e outros grupos prioritários também podem ter indicação de vacinação, com critérios de idade e esquemas específicos. A equipe do SUS pode verificar a elegibilidade e as doses necessárias.",
+      },
+      {
+        title: "Vacina contra a hepatite B",
+        text: "A hepatite B é causada por um vírus que pode ser transmitido por contato sexual e por sangue contaminado. A infecção pode evoluir para problemas graves no fígado, como cirrose e câncer. A vacina está disponível no SUS para pessoas não vacinadas de todas as idades. Para adultos, o esquema habitual é de três doses; bebês e pessoas com imunidade comprometida seguem orientações específicas. Se você já tomou parte das doses, leve seu registro para completar o esquema indicado.",
+      },
+      {
+        title: "Onde atualizar sua vacinação?",
+        text: "Procure a Unidade Básica de Saúde (UBS) ou uma sala de vacinação do SUS. Leve a caderneta de vacinas ou o registro digital, se disponível, e informe à equipe sobre doses anteriores e condições de saúde relevantes. O profissional poderá avaliar seu histórico, esclarecer dúvidas e orientar o retorno para completar as doses quando necessário.",
+      },
+      {
+        title: "Vacinação e prevenção combinada",
+        text: "Vacinar-se contra HPV e hepatite B não protege contra o HIV, a sífilis ou todas as outras ISTs. Combine a imunização com preservativos, testagem, acompanhamento de saúde e outras estratégias indicadas. A vacinação é uma parte importante do cuidado, e não substitui as demais medidas de prevenção.",
       },
     ],
   },
