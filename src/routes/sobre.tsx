@@ -33,8 +33,7 @@ function Page() {
         </section>
         <h2 className="mt-6 text-xl font-bold">Responsabilidade editorial</h2>
         <p>
-          Os conteúdos aguardam validação técnica profissional. A plataforma não realiza
-          diagnósticos nem substitui atendimento de saúde.
+          A plataforma não realiza diagnósticos nem substitui atendimento de saúde.
         </p>
       </section>
     </div>
