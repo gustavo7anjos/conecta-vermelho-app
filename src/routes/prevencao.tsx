@@ -1,4 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  Baby,
+  BookOpen,
+  Pill,
+  ShieldCheck,
+  Syringe,
+  TestTube,
+  Timer,
+  createLucideIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { PageHeading, ContentCard } from "@/components/conecta/common";
 import { preventionMethods, seo } from "@/data/content";
 
@@ -6,6 +17,30 @@ export const Route = createFileRoute("/prevencao")({
   head: () => seo("Central de prevenção", "Dezembro Vermelho: prevenção combinada e acesso ao SUS"),
   component: Page,
 });
+
+// Two distinct, schematic condom icons matching the Lucide line-icon system.
+const ExternalCondom = createLucideIcon("ExternalCondom", [
+  ["path", { d: "M8 18V7a4 4 0 0 1 3-3.87V2h2v1.13A4 4 0 0 1 16 7v11", key: "body" }],
+  ["rect", { x: "6.5", y: "18", width: "11", height: "3.5", rx: "1.75", key: "rim" }],
+]);
+const InternalCondom = createLucideIcon("InternalCondom", [
+  ["ellipse", { cx: "12", cy: "5", rx: "7", ry: "3", key: "outer-ring" }],
+  ["path", { d: "M5 5c0 5 2 9 2 13M19 5c0 5-2 9-2 13", key: "pouch" }],
+  ["ellipse", { cx: "12", cy: "18", rx: "5", ry: "3", key: "inner-ring" }],
+]);
+
+const preventionIcons: Record<string, LucideIcon> = {
+  "preservativo-externo": ExternalCondom,
+  "preservativo-interno": InternalCondom,
+  prep: Pill,
+  pep: Timer,
+  vacinacao: Syringe,
+  testagem: TestTube,
+  indetectavel: ShieldCheck,
+  "transmissao-vertical": Baby,
+  direitos: BookOpen,
+  consentimento: BookOpen,
+};
 
 function Page() {
   return (
@@ -31,7 +66,9 @@ function Page() {
       </figure>
       <h2 className="mb-4 text-2xl font-bold">Estratégias de proteção</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {preventionMethods.map((m) => <ContentCard key={m.slug} {...m} />)}
+        {preventionMethods.map((m) => (
+          <ContentCard key={m.slug} {...m} icon={preventionIcons[m.slug] ?? BookOpen} />
+        ))}
       </div>
       <section className="my-5 rounded-2xl border bg-card p-6">
         <h2 className="text-2xl font-bold">Prevenção combinada</h2>
