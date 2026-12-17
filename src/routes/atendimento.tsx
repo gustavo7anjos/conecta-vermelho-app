@@ -1,0 +1,459 @@
+import "leaflet/dist/leaflet.css";
+import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { MapPin, Phone, Clock, ShieldCheck } from "lucide-react";
+import { PageHeading, OfficialLink } from "@/components/conecta/common";
+import { seo, sources, normalize } from "@/data/content";
+const cta =
+  "https://prefeitura.pbh.gov.br/saude/informacoes/atencao-a-saude/atencao-secundaria/cta";
+const sae =
+  "https://prefeitura.pbh.gov.br/saude/informacoes/atencao-a-saude/atencao-secundaria/sae";
+const units = [
+  {
+    name: "CTA Sagrada Família",
+    address: "Rua Joaquim Felício, 141 — Sagrada Família",
+    phone: "3132775757",
+    hours: "Segunda a sexta: testagem 7h–19h30; PEP 7h–19h",
+    services: ["Testagem", "PEP", "Tratamento especializado"],
+    source: cta,
+  },
+  {
+    name: "CTA Hipercentro",
+    address: "Rua Caetés, 466, Shopping Caetés, Piso Caetés — Centro",
+    phone: "3132467007",
+    hours: "Segunda a sexta: testagem e PEP 9h–17h",
+    services: ["Testagem", "PEP"],
+    source: cta,
+  },
+  {
+    name: "CTR Orestes Diniz",
+    address: "Alameda Vereador Álvaro Celso, 241 — Santa Efigênia",
+    phone: "3132771198",
+    hours: "Funcionamento informado: 7h–21h",
+    services: ["Tratamento especializado"],
+    source: sae,
+  },
+  {
+    name: "URS Centro-Sul",
+    address: "Rua Paraíba, 890 — Funcionários",
+    phone: "3132775356",
+    hours: "Funcionamento informado: 7h–21h",
+    services: ["Tratamento especializado"],
+    source: sae,
+  },
+  {
+    name: "Hospital Eduardo de Menezes",
+    address: "Estrada Sanatório Eduardo de Menezes, 100 — Bonsucesso",
+    phone: "3133285055",
+    hours: "Funcionamento hospitalar: 24h; confirme o serviço específico",
+    services: ["Tratamento especializado"],
+    source: sae,
+  },
+  {
+    name: "SAE UNIFENAS",
+    address: "Rua Professor Hermínio Guerra, 75 — Itapoã",
+    phone: "3125365655",
+    hours: "Funcionamento informado: 7h–17h",
+    services: ["Tratamento especializado"],
+    source: sae,
+  },
+];
+
+async function getList<T>(url: string): Promise<T[]> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Consulta indisponível");
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error("Resposta inválida");
+  return data;
+}
+type CnesUnit = {
+  cnes: string;
+  name: string;
+  address: string;
+  coordinates: [number, number] | null;
+};
+type CnesDirectory = { importedAt: string; units: CnesUnit[] };
+async function loadCnes(city: string, signal: AbortSignal): Promise<CnesDirectory | null> {
+  if (!/^\d{7}$/.test(city)) throw new Error("Município inválido");
+  const response = await fetch("/cnes/" + city.slice(0, 6) + ".json", { signal });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Consulta indisponível");
+  if (!response.headers.get("content-type")?.includes("json")) return null;
+  const data = await response.json();
+  if (!data || !Array.isArray(data.units) || typeof data.importedAt !== "string")
+    throw new Error("Dados inválidos");
+  const units = data.units.filter((u: unknown): u is CnesUnit => {
+    if (!u || typeof u !== "object") return false;
+    const v = u as Record<string, unknown>;
+    return (
+      typeof v["cnes"] === "string" &&
+      typeof v["name"] === "string" &&
+      typeof v["address"] === "string"
+    );
+  });
+  return { importedAt: data.importedAt, units };
+}
+function validCoordinates(value: unknown): value is [number, number] {
+  return (
+    Array.isArray(value) &&
+    value.length === 2 &&
+    typeof value[0] === "number" &&
+    typeof value[1] === "number" &&
+    Number.isFinite(value[0]) &&
+    Number.isFinite(value[1]) &&
+    value[0] >= -34 &&
+    value[0] <= 6 &&
+    value[1] >= -74 &&
+    value[1] <= -28
+  );
+}
+function MunicipalMap({ units, selected }: { units: CnesUnit[]; selected: string }) {
+  const host = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<import("leaflet").Map | null>(null);
+  const markers = useRef(new Map<string, import("leaflet").CircleMarker>());
+  const [failed, setFailed] = useState(false);
+  const mapped = useMemo(() => units.filter((u) => validCoordinates(u.coordinates)), [units]);
+  useEffect(() => {
+    let cancelled = false;
+    setFailed(false);
+    if (!mapped.length) return;
+    void import("leaflet")
+      .then((L) => {
+        if (cancelled || !host.current) return;
+        const map = L.map(host.current, { scrollWheelZoom: false });
+        mapRef.current = map;
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          referrerPolicy: "strict-origin-when-cross-origin",
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+        const bounds = L.latLngBounds([]);
+        for (const unit of mapped) {
+          if (!validCoordinates(unit.coordinates)) continue;
+          const marker = L.circleMarker(unit.coordinates, {
+            radius: 8,
+            color: "#991b1b",
+            fillColor: "#dc2626",
+            fillOpacity: 0.85,
+          }).addTo(map);
+          const popup = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = unit.name;
+          popup.append(
+            name,
+            document.createElement("br"),
+            document.createTextNode(unit.address || "Endereço não informado"),
+          );
+          marker.bindPopup(popup);
+          markers.current.set(unit.cnes, marker);
+          bounds.extend(unit.coordinates);
+        }
+        if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+      mapRef.current?.remove();
+      mapRef.current = null;
+      markers.current.clear();
+    };
+  }, [mapped]);
+  useEffect(() => {
+    const marker = markers.current.get(selected);
+    if (marker && mapRef.current) {
+      mapRef.current.setView(marker.getLatLng(), 16);
+      marker.openPopup();
+    }
+  }, [selected, mapped]);
+  return (
+    <div className="my-4">
+      <p className="text-sm mb-2">
+        {mapped.length} unidades com coordenadas válidas. O mapa usa OpenStreetMap e requer conexão.
+      </p>
+      {!mapped.length ? (
+        <p role="status">Nenhuma coordenada disponível para os resultados.</p>
+      ) : (
+        <div
+          ref={host}
+          role="region"
+          aria-label="Mapa de estabelecimentos cadastrados"
+          className="h-[360px] w-full rounded-xl border relative z-0"
+        />
+      )}
+      {failed && <p role="alert">Mapa indisponível. Consulte a lista de unidades abaixo.</p>}
+    </div>
+  );
+}
+function MunicipalDirectory({
+  city,
+  location,
+  district,
+}: {
+  city: string;
+  location: string;
+  district: string;
+}) {
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(20);
+  const [showMap, setShowMap] = useState(false);
+  const [selectedUnit, setSelectedUnit] = useState("");
+  const result = useQuery({
+    queryKey: ["cnes-directory", city],
+    queryFn: ({ signal }) => loadCnes(city, signal),
+    retry: false,
+    staleTime: 3600000,
+  });
+  const filtered = useMemo(
+    () =>
+      result.data?.units.filter(
+        (u) =>
+          normalize(u.name + " " + u.address).includes(normalize(query)) &&
+          normalize(u.address).includes(normalize(district.trim())),
+      ) ?? [],
+    [result.data, query, district],
+  );
+  return (
+    <section className="my-6 rounded-xl border p-4">
+      <h3 className="text-lg font-bold">Diretório municipal CNES</h3>
+      <p className="my-2 text-sm">
+        Cadastro geral de unidades. A oferta de serviços de ISTs deve ser confirmada diretamente.
+      </p>
+      {result.isPending ? (
+        <p role="status">Consultando base municipal…</p>
+      ) : result.isError ? (
+        <div role="alert">
+          Não foi possível consultar a base.{" "}
+          <button className="text-link" onClick={() => void result.refetch()}>
+            Tentar novamente
+          </button>
+        </div>
+      ) : !result.data ? (
+        <p role="status">
+          Base municipal ainda não disponibilizada neste aplicativo. Utilize as consultas oficiais
+          abaixo.
+        </p>
+      ) : (
+        <>
+          <p className="text-sm">
+            Importação: {new Date(result.data.importedAt).toLocaleDateString("pt-BR")}
+          </p>
+          <label className="block my-3">
+            Buscar unidade
+            <input
+              className="mt-2 w-full rounded-xl border bg-background p-3"
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setLimit(20);
+              }}
+            />
+          </label>
+          <p role="status">{filtered.length} registros encontrados</p>
+          <button
+            className="text-link my-3"
+            aria-expanded={showMap}
+            onClick={() => setShowMap((v) => !v)}
+          >
+            {showMap ? "Ocultar mapa" : "Exibir mapa interativo"}
+          </button>
+          {showMap && <MunicipalMap units={filtered} selected={selectedUnit} />}
+          <div className="grid gap-5 mt-3 lg:grid-cols-2">
+            {filtered.slice(0, limit).map((u) => (
+              <article key={u.cnes} className="rounded-2xl border bg-card p-6">
+                <h4 className="font-bold">{u.name}</h4>
+                <p>{u.address || "Endereço não informado"}</p>
+                <p className="text-sm">CNES: {u.cnes}</p>
+                {showMap && validCoordinates(u.coordinates) && (
+                  <button className="text-link mr-3" onClick={() => setSelectedUnit(u.cnes)}>
+                    Destacar no mapa
+                  </button>
+                )}
+                <a
+                  className="text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={
+                    "https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(u.name + " " + u.address + " " + location)
+                  }
+                >
+                  Consultar localização
+                </a>
+              </article>
+            ))}
+          </div>
+          {filtered.length > limit && (
+            <button className="text-link mt-4" onClick={() => setLimit((v) => v + 20)}>
+              Mostrar mais unidades
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+function LocalDirectory() {
+  const [filter, setFilter] = useState("Todos");
+  const [query, setQuery] = useState("");
+  const filtered = units.filter(u => (filter === "Todos" || u.services.includes(filter)) && normalize(u.name + " " + u.address).includes(normalize(query)));
+  return <section>      <h2 className="mb-4 text-2xl font-bold">Diretório local — Belo Horizonte</h2>
+      <p className="mb-4">
+        Unidades cadastradas com referência à PBH. Dados ainda não reconfirmados nesta revisão;
+        confirme diretamente com o serviço.
+      </p>
+      <input
+        type="search"
+        aria-label="Buscar unidade ou bairro"
+        placeholder="Busque por unidade ou bairro"
+        className="mb-4 w-full rounded-xl border bg-card p-4"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <div className="mb-5 flex flex-wrap gap-2">
+        {["Todos", "Testagem", "PEP", "Tratamento especializado"].map((f) => (
+          <button
+            key={f}
+            aria-pressed={filter === f}
+            className={
+              "rounded-full border px-4 py-2 " +
+              (filter === f ? "bg-primary text-primary-foreground" : "bg-card")
+            }
+            onClick={() => setFilter(f)}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite" className="mb-4">
+        {filtered.length} unidades listadas
+      </p>
+      <div className="grid gap-5 lg:grid-cols-2">
+        {filtered.map((u) => (
+          <article key={u.name} className="rounded-2xl border bg-card p-6">
+            <div className="mb-3 flex flex-wrap gap-2">
+              {u.services.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full bg-primary-soft px-3 py-1 text-sm text-primary-soft-foreground"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+            <h2 className="mb-3 text-xl font-bold">{u.name}</h2>
+            <p className="flex gap-2">
+              <MapPin className="shrink-0" size={20} />
+              {u.address}
+            </p>
+            <p className="my-3 flex gap-2">
+              <Clock className="shrink-0" size={20} />
+              {u.hours}
+            </p>
+            <a className="flex gap-2 text-primary" href={"tel:+55" + u.phone}>
+              <Phone size={20} />
+              {"(" + u.phone.slice(0, 2) + ") " + u.phone.slice(2, 6) + "-" + u.phone.slice(6)}
+            </a>
+            <div className="mt-5 flex flex-wrap gap-4">
+              <a
+                className="rounded-xl bg-primary px-4 py-2 text-primary-foreground"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={
+                  "https://www.google.com/maps/search/?api=1&query=" +
+                  encodeURIComponent(u.name + " " + u.address + " Belo Horizonte MG Brasil")
+                }
+              >
+                Ver no mapa
+              </a>
+              <a
+                className="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={
+                  "https://www.google.com/maps/dir/?api=1&destination=" +
+                  encodeURIComponent(u.name + " " + u.address + " Belo Horizonte MG Brasil")
+                }
+              >
+                Como chegar
+              </a>
+              <a className="text-link" href={u.source} target="_blank" rel="noopener noreferrer">
+                Fonte oficial
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      {!filtered.length && (
+        <div role="status">
+          <p>Nenhuma unidade corresponde à busca.</p>
+          <button
+            className="text-link"
+            onClick={() => {
+              setFilter("Todos");
+              setQuery("");
+            }}
+          >
+            Limpar filtros
+          </button>
+        </div>
+      )}
+      <section className="source-note">
+        <h2 className="flex gap-2 font-bold">
+          <ShieldCheck />
+          Informações locais — confirme com a unidade
+        </h2>
+        <p>
+          Dados cadastrados com referência à PBH, sujeitos a confirmação. A lista não inclui todos
+          os centros de saúde. Tratamento especializado pode exigir encaminhamento. Horários e
+          disponibilidade podem mudar.
+        </p>
+        <OfficialLink href={cta}>Lista oficial de CTAs</OfficialLink>
+        <OfficialLink href={sae}>Lista oficial de serviços especializados</OfficialLink>
+      </section>
+</section>;
+}
+
+type Municipality = { id: number; nome: string };
+function NationalDirectory() {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Municipality | null>(null);
+  const cities = useQuery({
+    queryKey: ["ibge-all-municipalities"],
+    queryFn: () => getList<Municipality>("https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome"),
+    staleTime: 86400000,
+  });
+  const states: Record<string,string> = {"11":"RO","12":"AC","13":"AM","14":"RR","15":"PA","16":"AP","17":"TO","21":"MA","22":"PI","23":"CE","24":"RN","25":"PB","26":"PE","27":"AL","28":"SE","29":"BA","31":"MG","32":"ES","33":"RJ","35":"SP","41":"PR","42":"SC","43":"RS","50":"MS","51":"MT","52":"GO","53":"DF"};
+  const label = (m: Municipality) => m.nome + " — " + (states[String(m.id).slice(0,2)] ?? "");
+  const matches = query.trim().length >= 2 && !selected ? (cities.data ?? []).filter(m => normalize(label(m)).includes(normalize(query.trim()))).slice(0,12) : [];
+  return <section>
+    <label className="block font-semibold">Digite sua cidade
+      <input type="search" className="mt-2 mb-3 w-full rounded-xl border bg-card p-4" placeholder="Ex.: Mariana, Belo Horizonte, Recife" value={query} onChange={e=>{setQuery(e.target.value);setSelected(null);}} />
+    </label>
+    {cities.isPending && <p role="status">Carregando municípios…</p>}
+    {cities.isError && <button className="text-link" onClick={()=>void cities.refetch()}>Não foi possível carregar cidades. Tentar novamente</button>}
+    {matches.length > 0 && <ul className="mb-5 rounded-xl border bg-card">{matches.map(m=><li key={m.id}><button className="w-full text-left p-3 hover:bg-muted" onClick={()=>{setSelected(m);setQuery(label(m));}}>{label(m)}</button></li>)}</ul>}
+    {!selected && query.trim().length>=2 && cities.isSuccess && !matches.length && <p role="status">Nenhuma cidade encontrada.</p>}
+    {selected && <><h2 className="my-4 text-2xl font-bold">Atendimento em {label(selected)}</h2>{selected.id===3106200 ? <LocalDirectory /> : <MunicipalDirectory key={selected.id} city={String(selected.id)} location={label(selected)+", Brasil"} district="" />}</>}
+    <p className="my-4 text-sm">Confirme horários e serviços diretamente com a unidade. O cadastro CNES não comprova oferta de testagem, PrEP ou PEP.</p>
+    <OfficialLink href="https://cnes.datasus.gov.br/pages/estabelecimentos/consulta.jsp">Consultar CNES oficial</OfficialLink>
+  </section>;
+}
+export const Route = createFileRoute("/atendimento")({
+  head: () => seo("Atendimento no SUS", "Diretório nacional de atendimento por cidade"),
+  component: Page,
+});
+function Page() {
+  return <div className="page-container">
+    <PageHeading eyebrow="REDE DE CUIDADO • SUS BRASIL" title="Encontre atendimento" description="Digite sua cidade e consulte as unidades de saúde." />
+    <section className="mb-6 rounded-2xl border border-primary/30 bg-primary-soft p-4">
+      <h2 className="font-bold">Possível exposição recente ao HIV?</h2>
+      <p>Procure atendimento imediatamente. A PEP deve começar em até 72 horas, quando indicada.</p>
+      <OfficialLink href={sources.pep}>Orientações oficiais sobre PEP</OfficialLink>
+    </section>
+    <NationalDirectory />
+  </div>;
+}

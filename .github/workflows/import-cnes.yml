@@ -1,0 +1,44 @@
+name: Atualizar diretório CNES
+on:
+  workflow_dispatch:
+  push:
+    branches: [desenvolvimento-v2]
+    paths: ['.github/workflows/import-cnes.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cnes-import
+  cancel-in-progress: false
+jobs:
+  importar:
+    if: github.ref == 'refs/heads/desenvolvimento-v2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Baixar base oficial
+        run: |
+          curl --fail --location --retry 3 --max-time 600 'https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_json.zip' -o /tmp/cnes.zip
+          unzip -p /tmp/cnes.zip cnes_estabelecimentos.json > /tmp/cnes.json
+      - name: Gerar diretório
+        run: |
+          rm -rf public/cnes
+          python scripts/import-cnes.py /tmp/cnes.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = list(Path('public/cnes').glob('*.json'))
+          assert len(files) > 5000, 'Cobertura municipal inesperada'
+          assert sum(len(json.loads(p.read_text())['units']) for p in files) > 50000, 'Quantidade de unidades inesperada'
+          PY
+      - name: Publicar arquivos
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/cnes
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: atualiza diretório municipal CNES'
+            git push origin HEAD:desenvolvimento-v2
+          fi

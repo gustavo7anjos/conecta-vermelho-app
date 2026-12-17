@@ -1,0 +1,57 @@
+name: Validação técnica
+on:
+  workflow_dispatch:
+  push:
+    branches: [desenvolvimento-v2]
+    paths-ignore:
+      - 'public/cnes/**'
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Validar manifesto e recursos PWA
+        run: |
+          node --check public/sw.js
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const m = JSON.parse(fs.readFileSync('public/manifest.webmanifest','utf8'));
+          assert.equal(m.lang,'pt-BR');
+          assert.equal(m.display,'standalone');
+          assert.equal(m.start_url,'/');
+          assert.ok(fs.existsSync('public/offline.html'));
+          for (const size of ['192x192','512x512']) {
+            const icon = m.icons.find(i=>i.sizes===size);
+            assert.ok(icon,'Ícone ausente: '+size);
+            const png=fs.readFileSync('public'+icon.src);
+            assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+            assert.equal(png.readUInt32BE(16),Number(size.split('x')[0]));
+            assert.equal(png.readUInt32BE(20),Number(size.split('x')[1]));
+          }
+          JS
+      - name: Compilar aplicação
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Verificar TypeScript
+        if: ${{ !cancelled() }}
+        run: npx --no-install tsc --noEmit
+      - name: Executar testes
+        if: ${{ !cancelled() }}
+        run: npm test
+      - name: Verificar ESLint
+        if: ${{ !cancelled() }}
+        run: npm run lint

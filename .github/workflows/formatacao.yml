@@ -1,0 +1,40 @@
+name: Padronizar código
+on:
+  workflow_dispatch:
+  push:
+    branches: [desenvolvimento-v2]
+    paths: ['.github/workflows/formatacao.yml']
+permissions:
+  contents: write
+concurrency:
+  group: formatacao-v2
+  cancel-in-progress: false
+jobs:
+  formatar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: desenvolvimento-v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências
+        run: |
+          if [ -f package-lock.json ]; then npm ci --legacy-peer-deps; else npm install --legacy-peer-deps; fi
+      - name: Formatar código
+        run: npx --no-install prettier --write "src/**/*.{ts,tsx,css}" public/sw.js
+      - name: Validar e publicar
+        run: |
+          npm run build
+          npx --no-install tsc --noEmit
+          npm test
+          npm run lint
+          git add src public/sw.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "style: padroniza código fonte com Prettier"
+          git push origin HEAD:desenvolvimento-v2
+# Revisão de formatação após alterações de privacidade e segurança.

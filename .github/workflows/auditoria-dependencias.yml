@@ -1,0 +1,31 @@
+name: Auditoria de dependências
+on:
+  workflow_dispatch:
+  push:
+    branches: [desenvolvimento-v2]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/auditoria-dependencias.yml
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Auditar dependências de produção
+        run: npm audit --omit=dev --audit-level=high
+      - name: Auditar todas as dependências
+        if: ${{ !cancelled() }}
+        run: npm audit --audit-level=high
+      - name: Verificar instalação sem ignorar conflitos
+        if: ${{ !cancelled() }}
+        run: npm ci --ignore-scripts
+      - name: Verificar árvore de dependências
+        if: ${{ !cancelled() }}
+        run: npm ls --all
