@@ -58,9 +58,9 @@ function LinhaDoTempo(){
 function Page(){
  return <div className="page-container space-y-8">
  <PageHeading eyebrow="MEMÓRIA E RESISTÊNCIA" title="Uma história que não pode ser esquecida" description="Vidas, solidariedade, resistência e conquistas." />
- <section className="overflow-hidden rounded-3xl border bg-card text-card-foreground p-6 sm:p-10">
+ <section className="overflow-hidden rounded-3xl p-6 sm:p-10" style={{background:"linear-gradient(135deg,#c6283d,#e04450)",color:"#fff"}}>
  <p className="text-xs font-bold uppercase tracking-widest">Conecta Vermelho • Exposição digital</p>
- <h2 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight text-foreground">Conhecer o passado. Transformar o presente. Proteger o futuro.</h2>
+ <h2 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight text-white">Conhecer o passado. Transformar o presente. Proteger o futuro.</h2>
  <p className="mt-4 max-w-xl leading-relaxed">Uma história de mobilização social, dignidade e direito à saúde.</p>
  </section>
  <LinhaDoTempo/>
