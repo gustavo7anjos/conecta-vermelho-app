@@ -116,7 +116,7 @@ function Page() {
       </section>
 
       <div role="status" className="mb-3 text-sm font-medium text-muted-foreground">
-        {region ? `${results[0]?.title ?? "Região"} selecionada` : `${results.length} regiões para explorar`}
+        {region ? `Região selecionada: ${results[0]?.title ?? "Todas"}` : `${results.length} regiões para explorar`}
       </div>
 
       <div id="atlas-results" className={region ? "grid gap-4" : "grid gap-4 md:grid-cols-2 xl:grid-cols-3"}>
@@ -129,15 +129,15 @@ function Page() {
               <h3 className="min-w-0 text-lg font-bold leading-tight">{item.title}</h3>
             </div>
             <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-            <div className="mt-auto">
+            <div className="mt-1">
               <h4 className="mb-2 text-sm font-semibold">Temas relacionados</h4>
-              <ul className={region ? "grid gap-2 sm:grid-cols-2" : "space-y-2"}>
+              <ul className="flex flex-wrap gap-2">
                 {item.conditions.map((condition) => (
                   <li key={condition.slug}>
                     <Link
                       to="/ists/$slug"
                       params={{ slug: condition.slug }}
-                      className="flex min-h-11 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft"
                     >
                       <span>{condition.name}</span>
                       <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
