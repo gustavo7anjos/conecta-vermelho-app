@@ -94,6 +94,15 @@ export function HomePage() {
   </div>
   <InternalCondom className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
  </section>
+ <section className="editorial-feature" aria-labelledby="home-ciencia">
+  <div>
+   <span className="editorial-kicker">CONHECIMENTO E CUIDADO</span>
+   <h2 id="home-ciencia">Ciência que transforma</h2>
+   <p>Descubra os avanços no cuidado e na prevenção do HIV, com dados oficiais, pesquisas e campanhas do UNAIDS e do Ministério da Saúde.</p>
+   <Link to="/ciencia">Conheça os avanços da ciência <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <Microscope className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
  </div>
  <section className="editorial-reading" aria-labelledby="guia-saude">
  <div className="editorial-section-head">

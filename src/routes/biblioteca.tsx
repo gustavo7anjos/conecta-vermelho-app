@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { unaidsResources } from "@/data/science";
 import { PageHeading, OfficialLink } from "@/components/conecta/common";
 import { articles, infections, seo, sources } from "@/data/content";
 import { useEffect, useState } from "react";
@@ -53,6 +55,21 @@ function Page() {
         title="Biblioteca educativa"
         description="Informações e referências para consultar e salvar."
       />
+      <section id="acervo-unaids" className="my-6 scroll-mt-28 rounded-2xl border bg-card p-5 md:p-7">
+        <h2 className="text-2xl font-bold">Acervo UNAIDS</h2>
+        <p className="mb-4 mt-2">Explore materiais institucionais, campanhas, relatórios e dados sobre HIV e direitos humanos. Os links levam às páginas originais, com as condições de uso de cada material.</p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {unaidsResources.map((item) => (
+            <article key={item.url} className="rounded-xl border bg-background p-4">
+              <span className="text-xs font-semibold text-primary">{item.type}</span>
+              <h3 className="my-2 font-bold">{item.title}</h3>
+              <p className="mb-3 text-sm">{item.description}</p>
+              <OfficialLink href={item.url}>Consultar material original</OfficialLink>
+            </article>
+          ))}
+        </div>
+        <Link to="/ciencia" className="text-link mt-5">Conheça Ciência que transforma <ArrowRight size={16} aria-hidden="true" /></Link>
+      </section>
       <section className="my-5 rounded-xl border bg-card p-4">
         <h2 className="text-xl font-bold">Minha biblioteca offline</h2>
         <p className="my-2">
