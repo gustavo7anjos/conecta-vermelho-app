@@ -22,23 +22,22 @@ function Foto({id}:{id:string}) {
 const marcos = [
  {ano:"1981",titulo:"Reconhecimento da epidemia",texto:"Relatos médicos publicados nos Estados Unidos marcaram o reconhecimento da AIDS. A resposta à epidemia exigiria ciência, solidariedade e políticas públicas.",foto:"origens"},
  {ano:"1983",titulo:"Identificação do HIV",texto:"Pesquisadores do Instituto Pasteur identificaram o vírus associado à AIDS, abrindo caminho para novos métodos de diagnóstico e pesquisa."},
- {ano:"1987",titulo:"A resistência organizada",texto:"O ACT UP foi fundado em Nova York. O movimento reivindicou acesso a tratamentos, pesquisa e respeito às pessoas vivendo com HIV.",foto:"act-up"},
+ {ano:"1987",titulo:"A resistência organizada",texto:"Fundado em Nova York, o ACT UP organizou protestos contra a negligência institucional e as barreiras ao tratamento. Sua mobilização ajudou a ampliar a participação das comunidades nas decisões científicas e sanitárias.",foto:"act-up"},
  {ano:"1991",titulo:"O laço vermelho",texto:"O coletivo Visual AIDS Artists Caucus criou o laço vermelho como símbolo de solidariedade e conscientização."},
  {ano:"1996",titulo:"Uma conquista brasileira",texto:"A Lei nº 9.313 garantiu a distribuição gratuita de medicamentos para o tratamento pelo sistema público de saúde.",foto:"mobilizacao-brasil"},
- {ano:"Hoje",titulo:"A luta continua",texto:"O tratamento eficaz permite uma vida longa e saudável. Informação, prevenção, acesso à saúde e combate ao preconceito continuam essenciais.",foto:"presente"},
+ {ano:"Hoje",titulo:"A luta continua",texto:"O tratamento eficaz mudou as perspectivas de vida. Hoje, a resposta ao HIV também envolve ampliar o acesso a novas tecnologias, enfrentar desigualdades e garantir atendimento sem discriminação.",foto:"presente"},
 ];
 function BannerContinua(){
- return <section className="editorial-hero" aria-label="Dezembro Vermelho — a luta continua">
- <div className="editorial-hero-copy" style={{gridColumn:"1 / -1",width:"100%",minWidth:0,containerType:"inline-size"}}>
- <div style={{fontFamily:"Montserrat, Arial, sans-serif",color:"#e5dfc5"}}>
- <span className="editorial-kicker editorial-hero-kicker" style={{display:"block",width:"fit-content",maxWidth:"100%",marginLeft:"min(18%, 150px)",color:"#ff864b",lineHeight:1.15,fontWeight:800,letterSpacing:".035em",fontSize:"clamp(.7rem, 2.25cqi, 1.15rem)"}}>MÊS DE CONSCIENTIZAÇÃO<br/>E ENFRENTAMENTO AO HIV,<br/>AIDS, ISTS E ESTIGMAS.</span>
- <h3 style={{fontFamily:"inherit",lineHeight:.94,letterSpacing:".015em",margin:"14px 0 18px",color:"inherit"}}>
- <span className="editorial-hero-month" style={{display:"block",fontWeight:100,fontSize:"clamp(1.4rem, 11.5cqi, 5.7rem)",whiteSpace:"nowrap"}}>DEZEMBRO</span>
- <span className="editorial-hero-color" style={{display:"block",fontWeight:900,fontSize:"clamp(1.5rem, 12.5cqi, 6.2rem)",letterSpacing:"-.025em",whiteSpace:"nowrap"}}>VERMELHO</span>
- </h3>
- <p className="editorial-hero-tagline" style={{fontWeight:700,color:"#e5dfc5",lineHeight:1.35,fontSize:"clamp(.85rem, 2.5cqi, 1.2rem)",marginLeft:"min(48%, 380px)"}}>Informação, prevenção<br/>e cuidado salvam vidas.</p>
- </div></div><img src={heroImage} alt="" loading="lazy"/>
- </section>;
+ return <article className="overflow-hidden rounded-2xl border bg-card">
+ <figure><img src="/memoria/duda-salabert.jpg" alt="Duda Salabert em atividade pública sobre a resposta ao HIV" loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={e=>{e.currentTarget.hidden=true;}}/><figcaption className="p-3 text-xs text-muted-foreground">Registro fotográfico: conferir crédito da imagem selecionada antes da publicação.</figcaption></figure>
+ <div className="p-5 sm:p-7 space-y-4">
+ <p className="text-xs font-bold uppercase tracking-widest text-primary">Brasil • 2026 • Ciência e acesso</p>
+ <h3 className="text-2xl font-bold">Duda Salabert e o acesso às novas tecnologias de prevenção</h3>
+ <p className="leading-relaxed">Em fevereiro de 2026, a deputada apresentou o PL 418/2026, propondo medidas para viabilizar o acesso ao lenacapavir pelo SUS. Em abril, uma audiência pública reuniu representantes de instituições científicas, governo e sociedade civil para discutir o tema.</p>
+ <p className="leading-relaxed">O lenacapavir é uma tecnologia de prevenção de longa duração. O debate envolve o preço do medicamento e a exclusão do Brasil de acordos de licenciamento voluntário para versões genéricas. A proposta legislativa não equivale à incorporação do medicamento ao SUS.</p>
+ <p className="leading-relaxed">Na Conferência Internacional de AIDS de 2026, Salabert abordou as barreiras enfrentadas por pessoas trans no acesso à saúde. A ABIA, o UNAIDS e outras organizações também participam do debate sobre acesso equitativo às inovações.</p>
+ <a className="underline font-semibold text-primary" href="https://unaids.org.br/2026/12/nenhuma-patente-vale-mais-do-que-uma-vida-os-esforcos-de-duda-salabert-para-tornar-a-inovacao-em-hiv-acessivel/" target="_blank" rel="noopener noreferrer">Leia a reportagem do UNAIDS Brasil — 3 de dezembro de 2026</a>
+ </div></article>;
 }
 function LinhaDoTempo(){
  const [ativo,setAtivo]=useState(0);
@@ -69,7 +68,7 @@ function Page(){
  {memoriaCapitulos.map((c,i)=><section key={c.id} id={c.id} aria-labelledby={c.id+"-titulo"} className="scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-8 space-y-5">
  <p className="text-xs font-bold tracking-widest uppercase text-primary">Capítulo {String(i+1).padStart(2,"0")}</p>
  <h2 id={c.id+"-titulo"} className="text-2xl sm:text-3xl font-bold">{c.titulo}</h2>
- <p className="leading-relaxed">{c.texto}</p>
+ <div className="space-y-4">{c.paragrafos.map((p,j)=><p key={j} className="leading-relaxed">{p}</p>)}</div>
  {c.id==="origens" && <Foto id="origens"/>}
  {c.id==="estigma" && <Foto id="campanha"/>}
  {c.id==="resistencia" && <Foto id="act-up"/>}
