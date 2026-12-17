@@ -50,9 +50,9 @@ export function HomePage() {
  <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
  </section>
  <div className="editorial-feature-list">
- <section aria-labelledby="home-memoria" className="overflow-hidden rounded-2xl border" style={{background:"#691c30",color:"#fff"}}>
+ <section aria-labelledby="home-memoria" className="overflow-hidden rounded-2xl border bg-card text-card-foreground">
  {memoriaImagens.find(f=>f.id==="act-up") && <figure><img src={memoriaImagens.find(f=>f.id==="act-up")?.src} alt="Manifestação histórica do ACT UP" loading="lazy" className="w-full max-h-64 object-cover"/><figcaption className="px-4 pt-2 text-xs">NIH History Office · Domínio público · <a className="underline" href={memoriaImagens.find(f=>f.id==="act-up")?.fonte}>Registro original</a></figcaption></figure>}
- <div className="p-6 sm:p-8"><span className="text-xs font-bold tracking-widest">MEMÓRIA E RESISTÊNCIA</span><h2 id="home-memoria" className="mt-2 text-2xl font-bold" style={{color:"#fff"}}>Uma história que não pode ser esquecida</h2><p className="mt-3 leading-relaxed">Conheça as vidas, as lutas e as conquistas que transformaram a história do HIV.</p><Link to="/memoria" className="mt-4 inline-flex items-center gap-2 font-semibold" style={{color:"#fff"}}>Conheça essa história <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
+ <div className="p-6 sm:p-8"><span className="text-xs font-bold tracking-widest text-primary">MEMÓRIA E RESISTÊNCIA</span><h2 id="home-memoria" className="mt-2 text-2xl font-bold">Uma história que não pode ser esquecida</h2><p className="mt-3 leading-relaxed">Conheça as vidas, as lutas e as conquistas que transformaram a história do HIV.</p><Link to="/memoria" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">Conheça essa história <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
  </section>
  <section className="editorial-feature" aria-labelledby="home-sobre" style={{background:"linear-gradient(135deg, #fff1f2, #fce7e9)",color:"#881337",borderColor:"#fecdd3"}}>
   <div>
