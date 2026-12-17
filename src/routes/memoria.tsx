@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeading } from "@/components/conecta/common";
 import { seo } from "@/data/content";
@@ -15,6 +16,29 @@ function Foto({id}:{id:string}) {
  <figcaption className="p-3 text-xs leading-relaxed text-muted-foreground">{foto.legenda} Crédito: {foto.credito}. <a className="underline" href={foto.licencaUrl}>{foto.licenca}</a> · <a className="underline" href={foto.fonte}>Original</a></figcaption>
  </figure>;
 }
+const marcos = [
+ {ano:"1981",titulo:"Reconhecimento da epidemia",texto:"Relatos médicos publicados nos Estados Unidos marcaram o reconhecimento da AIDS. A resposta à epidemia exigiria ciência, solidariedade e políticas públicas.",foto:"origens"},
+ {ano:"1983",titulo:"Identificação do HIV",texto:"Pesquisadores do Instituto Pasteur identificaram o vírus associado à AIDS, abrindo caminho para novos métodos de diagnóstico e pesquisa."},
+ {ano:"1987",titulo:"A resistência organizada",texto:"O ACT UP foi fundado em Nova York. O movimento reivindicou acesso a tratamentos, pesquisa e respeito às pessoas vivendo com HIV.",foto:"act-up"},
+ {ano:"1991",titulo:"O laço vermelho",texto:"O coletivo Visual AIDS Artists Caucus criou o laço vermelho como símbolo de solidariedade e conscientização."},
+ {ano:"1996",titulo:"Uma conquista brasileira",texto:"A Lei nº 9.313 garantiu a distribuição gratuita de medicamentos para o tratamento pelo sistema público de saúde.",foto:"mobilizacao-brasil"},
+ {ano:"Hoje",titulo:"A luta continua",texto:"O tratamento eficaz permite uma vida longa e saudável. Informação, prevenção, acesso à saúde e combate ao preconceito continuam essenciais.",foto:"presente"},
+];
+function LinhaDoTempo(){
+ const [ativo,setAtivo]=useState(0);
+ const marco=marcos[ativo];
+ return <section id="linha-do-tempo" aria-labelledby="linha-titulo" className="scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-8 space-y-5">
+ <p className="text-xs font-bold uppercase tracking-widest text-rose-700 dark:text-rose-300">Décadas de transformação</p>
+ <h2 id="linha-titulo" className="text-2xl sm:text-3xl font-bold">Uma história em movimento</h2>
+ <p>Escolha um marco para conhecer a história.</p>
+ <div role="group" aria-label="Marcos históricos" className="flex flex-wrap gap-2">{marcos.map((m,i)=><button key={m.ano} type="button" aria-pressed={ativo===i} aria-controls="marco-historico" onClick={()=>setAtivo(i)} className={"rounded-full border px-4 py-2 font-semibold focus-visible:outline focus-visible:outline-2 "+(ativo===i?"bg-rose-800 text-white border-rose-800":"bg-card hover:bg-muted")}>{m.ano}</button>)}</div>
+ <div id="marco-historico" className="rounded-xl border-l-4 border-rose-700 bg-muted/40 p-5 space-y-3">
+ <div aria-live="polite" aria-atomic="true"><p className="text-4xl font-bold text-rose-700 dark:text-rose-300">{marco.ano}</p><h3 className="mt-2 text-xl font-bold">{marco.titulo}</h3><p className="mt-2 leading-relaxed">{marco.texto}</p></div>
+ {marco.foto && <Foto id={marco.foto}/>}
+ </div>
+ <div className="flex items-center justify-between gap-2"><button type="button" disabled={ativo===0} onClick={()=>setAtivo(i=>Math.max(0,i-1))} className="rounded-xl border px-3 py-2 disabled:opacity-40">← Anterior</button><span className="text-sm text-muted-foreground">{ativo+1} de {marcos.length}</span><button type="button" disabled={ativo===marcos.length-1} onClick={()=>setAtivo(i=>Math.min(marcos.length-1,i+1))} className="rounded-xl border px-3 py-2 disabled:opacity-40">Próximo →</button></div>
+ </section>;
+}
 function Page(){
  return <div className="page-container space-y-8">
  <PageHeading eyebrow="MEMÓRIA E RESISTÊNCIA" title="Uma história que não pode ser esquecida" description="Vidas, solidariedade, resistência e conquistas." />
@@ -28,6 +52,7 @@ function Page(){
  <h2 className="text-xl font-bold mb-3">Explore os capítulos</h2>
  <ol className="grid gap-2 sm:grid-cols-2">{memoriaCapitulos.map((c,i)=><li key={c.id}><a href={"#"+c.id} className="flex items-center gap-3 rounded-xl border p-3 hover:bg-muted focus-visible:outline focus-visible:outline-2"><span className="font-bold text-rose-700 dark:text-rose-300">{String(i+1).padStart(2,"0")}</span><span>{c.titulo}</span><span aria-hidden="true" className="ml-auto">→</span></a></li>)}</ol>
  </nav>
+ <LinhaDoTempo/>
  {memoriaCapitulos.map((c,i)=><section key={c.id} id={c.id} aria-labelledby={c.id+"-titulo"} className="scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-8 space-y-5">
  <p className="text-xs font-bold tracking-widest uppercase text-rose-700 dark:text-rose-300">Capítulo {String(i+1).padStart(2,"0")}</p>
  <h2 id={c.id+"-titulo"} className="text-2xl sm:text-3xl font-bold">{c.titulo}</h2>
