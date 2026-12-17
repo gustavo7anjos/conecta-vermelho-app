@@ -296,11 +296,13 @@ function MunicipalDirectory({
     </section>
   );
 }
+function ServicePhoto({src,alt}:{src:string;alt:string}) { const [failed,setFailed]=useState(false); return failed ? null : <figure className="my-4 overflow-hidden rounded-xl border"><img src={src} alt={alt} loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={()=>setFailed(true)}/><figcaption className="p-3 text-sm text-muted-foreground">{alt}</figcaption></figure>; }
 function LocalDirectory() {
   const [filter, setFilter] = useState("Todos");
   const [query, setQuery] = useState("");
   const filtered = units.filter(u => (filter === "Todos" || u.services.includes(filter)) && normalize(u.name + " " + u.address).includes(normalize(query)));
-  return <section>      <h2 className="mb-4 text-2xl font-bold">Diretório local — Belo Horizonte</h2>
+  return <section>      <h2 className="mb-4 text-2xl font-bold">Serviços especializados — Belo Horizonte</h2>
+      <ServicePhoto src="/atendimento/cta.jpg" alt="Registro fotográfico de um Centro de Testagem e Aconselhamento" />
       <p className="mb-4">
         Unidades cadastradas com referência à PBH. Dados ainda não reconfirmados nesta revisão;
         confirme diretamente com o serviço.
@@ -458,7 +460,7 @@ function NationalDirectory() {
     {cities.isError && <button className="text-link" onClick={()=>void cities.refetch()}>Não foi possível carregar cidades. Tentar novamente</button>}
     {matches.length > 0 && <ul className="mb-5 rounded-xl border bg-card">{matches.map(m=><li key={m.id}><button className="w-full text-left p-3 hover:bg-muted" onClick={()=>{setSelected(m);setQuery(label(m));}}>{label(m)}</button></li>)}</ul>}
     {!selected && query.trim().length>=2 && cities.isSuccess && !matches.length && <p role="status">Nenhuma cidade encontrada.</p>}
-    {selected && <><h2 className="my-4 text-2xl font-bold">Atendimento em {label(selected)}</h2>{selected.id===3106200 ? <LocalDirectory /> : <MunicipalDirectory key={selected.id} city={String(selected.id)} location={label(selected)+", Brasil"} district="" />}</>}
+    {selected && <><h2 className="my-4 text-2xl font-bold">Atendimento em {label(selected)}</h2>{selected.id===3106200 && <LocalDirectory />}<MunicipalDirectory key={selected.id} city={String(selected.id)} location={label(selected)+", Brasil"} district="" /></>}
     <p className="my-4 text-sm">Confirme horários e serviços diretamente com a unidade. O cadastro CNES não comprova oferta de testagem, PrEP ou PEP.</p>
     <OfficialLink href="https://cnes.datasus.gov.br/pages/estabelecimentos/consulta.jsp">Consultar CNES oficial</OfficialLink>
   </section>;
@@ -467,7 +469,15 @@ export const Route = createFileRoute("/atendimento")({
   head: () => seo("Atendimento no SUS", "Diretório nacional de atendimento por cidade"),
   component: Page,
 });
+const preventionStates: Record<string,string> = {"AC":"Acre","AL":"Alagoas","AP":"Amapá","AM":"Amazonas","BA":"Bahia","CE":"Ceará","DF":"Distrito Federal","ES":"Espírito Santo","GO":"Goiás","MA":"Maranhão","MT":"Mato Grosso","MS":"Mato Grosso do Sul","MG":"Minas Gerais","PA":"Pará","PB":"Paraíba","PR":"Paraná","PE":"Pernambuco","PI":"Piauí","RJ":"Rio de Janeiro","RN":"Rio Grande do Norte","RS":"Rio Grande do Sul","RO":"Rondônia","RR":"Roraima","SC":"Santa Catarina","SP":"São Paulo","SE":"Sergipe","TO":"Tocantins"};
 function PreventionAccess() {
+ const [uf,setUf]=useState("");
+ const [city,setCity]=useState("");
+ const [showMap,setShowMap]=useState(false);
+ const directory=useQuery({queryKey:["prevention-directory"],queryFn:()=>getList<CnesUnit & {uf:string;city:string;source:string}>("/atendimento/rede-prevencao.json"),retry:false});
+ const available=directory.data??[];
+ const cities=[...new Set(available.filter(u=>u.uf===uf).map(u=>u.city))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ const results=useMemo(()=>available.filter(u=>u.uf===uf && u.city===city),[available,uf,city]);
  const [photoAvailable,setPhotoAvailable]=useState(true);
  return <section className="mt-6 rounded-2xl border bg-card p-5 sm:p-7 space-y-4" aria-labelledby="dispensacao">
  <p className="text-xs font-bold uppercase tracking-widest text-primary">Prevenção e continuidade do cuidado</p>
@@ -475,7 +485,7 @@ function PreventionAccess() {
  <p className="leading-relaxed">As Unidades Dispensadoras de Medicamentos (UDM) integram a rede de cuidado do SUS. A dispensação de PrEP depende de avaliação, prescrição válida e acompanhamento profissional. Consulte sua equipe de saúde sobre a continuidade do cuidado.</p>
  {photoAvailable && <figure className="overflow-hidden rounded-xl border"><img src="/atendimento/ponto-prevencao.jpg" alt="Registro de estrutura de distribuição de insumos de prevenção" loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={()=>setPhotoAvailable(false)}/><figcaption className="p-3 text-sm text-muted-foreground">Estrutura de distribuição de insumos de prevenção.</figcaption></figure>}
  <div className="grid gap-3 sm:grid-cols-2"><article className="rounded-xl border p-4"><h3 className="font-bold">Já utiliza PrEP?</h3><p className="mt-2 text-sm">Converse com a equipe responsável pelo seu acompanhamento sobre a dispensação e os retornos necessários.</p></article><article className="rounded-xl border p-4"><h3 className="font-bold">Preservativos e gel lubrificante</h3><p className="mt-2 text-sm">São insumos de prevenção oferecidos pelo SUS. A disponibilidade e as estruturas de distribuição variam entre municípios.</p></article></div>
- <p className="text-sm text-muted-foreground">Nem todo ponto de distribuição de insumos realiza dispensação de medicamentos. O cadastro CNES acima não confirma esses serviços.</p>
+ <div className="rounded-xl border p-4 space-y-3"><h3 className="text-xl font-bold">Rede de prevenção pelo Brasil</h3><p className="text-sm">Cidades disponíveis na base de serviços confirmados.</p><label className="block">Estado<select className="mt-1 w-full rounded-xl border bg-background p-3" value={uf} onChange={e=>{setUf(e.target.value);setCity("");setShowMap(false);}}><option value="">Selecione seu estado</option>{Object.entries(preventionStates).sort((a,b)=>a[1].localeCompare(b[1],"pt-BR")).map(([code,name])=><option key={code} value={code}>{name}</option>)}</select></label><label className="block">Cidades disponíveis<select className="mt-1 w-full rounded-xl border bg-background p-3" value={city} disabled={!cities.length} onChange={e=>{setCity(e.target.value);setShowMap(false);}}><option value="">Selecione a cidade</option>{cities.map(name=><option key={name}>{name}</option>)}</select></label>{directory.isPending?<p role="status">Consultando registros…</p>:directory.isError?<p role="status">Base de prevenção indisponível no momento.</p>:!available.length?<p role="status">A base de serviços específicos ainda está em preparação. Consulte a rede municipal de saúde.</p>:uf&&!cities.length?<p role="status">Ainda não temos registros confirmados neste estado.</p>:<p className="text-sm">{uf?cities.length:new Set(available.map(u=>u.uf+u.city)).size} municípios cadastrados.</p>}{city&&results.length>0&&<><button className="text-link" aria-expanded={showMap} onClick={()=>setShowMap(v=>!v)}>{showMap?"Ocultar mapa":"Exibir mapa interativo"}</button>{showMap&&<MunicipalMap units={results} selected=""/>}{results.map(u=><article key={u.cnes} className="rounded-xl border p-4"><h4 className="font-bold">{u.name}</h4><p>{u.address}</p><OfficialLink href={u.source}>Fonte oficial</OfficialLink></article>)}</>}</div><p className="text-sm text-muted-foreground">Nem todo ponto de distribuição de insumos realiza dispensação de medicamentos. O cadastro CNES acima não confirma esses serviços.</p>
  <OfficialLink href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/prep">Informações oficiais sobre PrEP</OfficialLink>
  </section>;
 }
