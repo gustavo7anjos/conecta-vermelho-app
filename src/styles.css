@@ -2841,3 +2841,39 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     margin-top: 5px;
   }
 }
+
+/* Atalhos finais: três opções de mesmo peso visual. */
+@media (min-width: 768px) {
+  .editorial-home .editorial-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    padding-block: 0;
+  }
+  .editorial-home .editorial-bottom a {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 17px;
+    align-items: center;
+    gap: 10px;
+    min-height: 64px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: .94rem;
+    line-height: 1.35;
+  }
+  .editorial-home .editorial-bottom a span {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .editorial-home .editorial-bottom a svg {
+    flex-shrink: 0;
+    color: var(--primary);
+  }
+  .editorial-home .editorial-bottom a:hover {
+    border-color: var(--primary);
+  }
+}
