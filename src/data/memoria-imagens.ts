@@ -1,5 +1,6 @@
 // Acervo editorial: exibir crédito, licença e link original junto de cada imagem.
 export const memoriaImagens = [
+ {id:"cazuza",arquivo:"Cazuza fala à TVE-RS em 1988 (cropped).png",legenda:"Cazuza em entrevista à TVE-RS, em 1988. Recorte do registro original.",credito:"EBC na Rede",licenca:"CC BY 3.0",licencaUrl:"https://creativecommons.org/licenses/by/3.0/"},
 {"id":"betinho","arquivo":"Herbert José de Sousa c.1990.jpg","legenda":"Herbert de Souza, o Betinho.","credito":"Ibasenarede; ajustes de WikiPedant","licenca":"CC BY-SA 2.0","licencaUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
 {"id":"diana","arquivo":"Princess Diana visits London Lighthouse 20 July 1992.jpg","legenda":"Visita de Diana ao London Lighthouse em 1992.","credito":"Robtob16","licenca":"CC BY-SA 4.0","licencaUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
 {"id":"act-up","arquivo":"ACT UP Demonstration in front of Building 1 (14356036431).jpg","legenda":"Manifestação do ACT UP em 1990.","credito":"NIH History Office","licenca":"Domínio público","licencaUrl":"https://creativecommons.org/publicdomain/mark/1.0/"},
@@ -11,4 +12,4 @@ export const memoriaImagens = [
  {id:"memorial",arquivo:"Aids Quilt.jpg",legenda:"AIDS Memorial Quilt diante do Monumento a Washington.",credito:"National Institutes of Health",licenca:"Domínio público nos Estados Unidos",licencaUrl:"https://creativecommons.org/publicdomain/mark/1.0/"},
 ].map(item=>({...item,src:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(item.arquivo)+"?width=960",fonte:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(item.arquivo)}));
 // Candidatos não liberados para exibição até confirmação de autoria, conteúdo e licença.
-export const memoriaImagensPendentes = ["Cazuza_ao_vivo.jpg — confirmar direitos da filmagem original"];
+export const memoriaImagensPendentes: string[] = [];
