@@ -328,7 +328,7 @@ export const articles: Article[] = [
   },
   {
     slug: "preservativo-interno",
-    title: "Preservativo interno: proteção e autonomia",
+    title: "Preservativo interno (camisinha feminina)",
     category: "Preservativos",
     summary: "Também conhecido como camisinha feminina: mais uma escolha para o seu cuidado.",
     source: sources.condoms,
