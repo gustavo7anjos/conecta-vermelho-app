@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ShieldCheck, MapPin, Clock, BookOpen, Pill, Syringe, ChevronRight, Stethoscope, BookOpenCheck, Microscope, UsersRound, Timer, TestTube, Baby, Scale, createLucideIcon } from "lucide-react";
+import { memoriaImagens } from "@/data/memoria-imagens";
 import heroImage from "@/assets/hero-conecta.jpg";
 
 // Ícones esquemáticos no mesmo padrão da Central de prevenção.
@@ -75,6 +76,10 @@ export function HomePage() {
    <Link to="/hiv" hash="hiv-e-aids">Entenda a diferença <ArrowUpRight size={18} aria-hidden="true"/></Link>
   </div>
   <BookOpenCheck className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
+ <section aria-labelledby="home-memoria" className="overflow-hidden rounded-2xl border" style={{background:"#691c30",color:"#fff"}}>
+ {memoriaImagens.find(f=>f.id==="act-up") && <figure><img src={memoriaImagens.find(f=>f.id==="act-up")?.src} alt="Manifestação histórica do ACT UP" loading="lazy" className="w-full max-h-64 object-cover"/><figcaption className="px-4 pt-2 text-xs">NIH History Office · Domínio público · <a className="underline" href={memoriaImagens.find(f=>f.id==="act-up")?.fonte}>Registro original</a></figcaption></figure>}
+ <div className="p-6 sm:p-8"><span className="text-xs font-bold tracking-widest">MEMÓRIA E RESISTÊNCIA</span><h2 id="home-memoria" className="mt-2 text-2xl font-bold" style={{color:"#fff"}}>Uma história que não pode ser esquecida</h2><p className="mt-3 leading-relaxed">Conheça as vidas, as lutas e as conquistas que transformaram a história do HIV.</p><Link to="/memoria" className="mt-4 inline-flex items-center gap-2 font-semibold" style={{color:"#fff"}}>Conheça essa história <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
  </section>
  <section className="editorial-feature" aria-labelledby="home-ists">
   <div>
