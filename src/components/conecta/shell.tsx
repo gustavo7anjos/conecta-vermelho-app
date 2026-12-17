@@ -391,7 +391,7 @@ export function AccessibilityControl() {
 }
 export function AppShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const activePath = path === "/aprender" || path.startsWith("/ists/") ? "/hiv" : path;
+  const activePath = path === "/memoria" ? "/mais" : path === "/aprender" || path.startsWith("/ists/") ? "/hiv" : path;
   const { preferences, update } = usePreferences();
   const [online, setOnline] = useState(true);
   useEffect(() => {
@@ -427,6 +427,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {activePath === n.to && <span className="nav-dot" />}
             </Link>
           ))}
+          <Link to="/memoria" aria-current={path === "/memoria" ? "page" : undefined} className={path === "/memoria" ? "nav-item active" : "nav-item"}><BookOpen size={20} aria-hidden="true"/>Memória e resistência</Link>
         </nav>
         <div className="sidebar-divider" />
         <div className="sidebar-label">SEU ESPAÇO</div>
@@ -489,6 +490,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div>
             <Link to="/privacidade">Privacidade e termos</Link>
             <Link to="/sobre">Sobre o projeto</Link>
+            <Link to="/memoria">Memória e resistência</Link>
           </div>
         </footer>
       </div>
