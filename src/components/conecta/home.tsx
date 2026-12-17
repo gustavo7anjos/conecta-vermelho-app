@@ -49,6 +49,15 @@ export function HomePage() {
  <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
  </section>
  <div className="editorial-feature-list">
+ <section className="editorial-feature" aria-labelledby="home-sobre" style={{background:"linear-gradient(135deg, #fff1f2, #fce7e9)",color:"#881337",borderColor:"#fecdd3"}}>
+  <div>
+   <span className="editorial-kicker" style={{color:"#9f1239"}}>NOSSA HISTÓRIA E PROPÓSITO</span>
+   <h2 id="home-sobre" style={{color:"#881337"}}>Sobre o projeto</h2>
+   <p style={{color:"#713047"}}>Muito além da prevenção: conheça a história, as motivações e o compromisso do Conecta Vermelho com a informação, o respeito e o direito à saúde.</p>
+   <Link to="/sobre" style={{color:"#881337"}}>Conheça nossa história <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <UsersRound className="editorial-feature-icon" style={{color:"#9f1239"}} aria-hidden="true" strokeWidth={1.45}/>
+ </section>
  <section className="editorial-feature" aria-labelledby="home-cuidado">
   <div>
    <span className="editorial-kicker">CUIDADO CONTÍNUO</span>
