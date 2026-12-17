@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, HeartPulse, ShieldCheck, MapPin, Clock, BookOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, HeartPulse, ShieldCheck, MapPin, Clock, BookOpen, Pill, Shield, Syringe, ChevronRight } from "lucide-react";
 import heroImage from "@/assets/hero-conecta.jpg";
 
 const topics = [
- {slug:"prep",title:"Conheça a PrEP",description:"Prevenção ao HIV antes de possíveis exposições."},
- {slug:"preservativo-externo",title:"Preservativo externo",description:"Proteção e orientações de uso."},
- {slug:"vacinacao",title:"Vacinação",description:"Vacinas que ajudam a prevenir infecções."},
- {slug:"indetectavel",title:"Indetectável = Intransmissível",description:"Entenda a importância do tratamento do HIV."},
+ {slug:"prep",title:"Conheça a PrEP",description:"Prevenção ao HIV antes de possíveis exposições.",icon:Pill},
+ {slug:"preservativo-externo",title:"Preservativo externo",description:"Proteção e orientações de uso.",icon:Shield},
+ {slug:"vacinacao",title:"Vacinação",description:"Vacinas que ajudam a prevenir infecções.",icon:Syringe},
+ {slug:"indetectavel",title:"Indetectável = Intransmissível",description:"Entenda a importância do tratamento do HIV.",icon:HeartPulse},
 ] as const;
 
 export function HomePage() {
@@ -34,7 +34,34 @@ export function HomePage() {
  <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
  </section>
  <section className="editorial-feature"><div><span className="editorial-kicker">CUIDADO CONTÍNUO</span><h2>Viver bem com HIV</h2><p>Informações sobre tratamento, acompanhamento e qualidade de vida. Conhecimento para cuidar de si e combater o preconceito.</p><Link to="/ists/$slug" params={{slug:"hiv"}}>Entenda o HIV <ArrowUpRight size={18} aria-hidden="true"/></Link></div><HeartPulse className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.2}/></section>
- <section className="editorial-reading"><div className="editorial-section-head"><div><span className="editorial-kicker">GUIA DE SAÚDE</span><h2>Informação para o seu dia</h2></div><Link to="/prevencao">Ver prevenção <ArrowRight size={17} aria-hidden="true"/></Link></div><div className="editorial-topic-grid">{topics.map(t=><Link key={t.slug} to="/conteudo/$slug" params={{slug:t.slug}} className="editorial-topic"><div><h3>{t.title}</h3><p>{t.description}</p></div><ArrowUpRight size={19} aria-hidden="true"/></Link>)}<Link to="/atendimento" className="editorial-topic"><div><h3>Quero fazer um teste e encontrar atendimento</h3><p>Saiba onde realizar testes gratuitos e encontrar atendimento pelo SUS.</p></div><MapPin size={19} aria-hidden="true"/></Link></div></section>
- <section className="editorial-bottom"><Link to="/prevencao"><ShieldCheck size={22} aria-hidden="true"/><span><small className="block">Proteção e autonomia</small>Conheça as formas de prevenção<small className="block">Preservativos internos e externos, PrEP, PEP e outras estratégias.</small></span><ArrowRight size={17} aria-hidden="true"/></Link><Link to="/hiv"><BookOpen size={22} aria-hidden="true"/> Conheça as ISTs <ArrowRight size={17} aria-hidden="true"/></Link><Link to="/mitos"><ShieldCheck size={22} aria-hidden="true"/> Mitos e verdades <ArrowRight size={17} aria-hidden="true"/></Link></section>
+ <section className="editorial-reading" aria-labelledby="guia-saude">
+ <div className="editorial-section-head">
+ <div>
+ <span className="editorial-kicker">GUIA DE SAÚDE</span>
+ <h2 id="guia-saude">Informação para o seu dia</h2>
+ </div>
+ <Link to="/prevencao">Ver prevenção <ArrowRight size={17} aria-hidden="true"/></Link>
+ </div>
+ <div className="editorial-topic-grid">
+ {topics.map(t=><Link key={t.slug} to="/conteudo/$slug" params={{slug:t.slug}} className="editorial-topic">
+ <span className="editorial-topic-icon"><t.icon size={21} aria-hidden="true"/></span>
+ <div><h3>{t.title}</h3><p>{t.description}</p></div>
+ <ArrowUpRight className="editorial-desktop-arrow" size={19} aria-hidden="true"/>
+ <ChevronRight className="editorial-mobile-arrow" size={19} aria-hidden="true"/>
+ </Link>)}
+ <Link to="/atendimento" className="editorial-topic editorial-topic-attendance">
+ <span className="editorial-topic-icon"><MapPin size={21} aria-hidden="true"/></span>
+ <div><h3>Quero fazer um teste e encontrar atendimento</h3><p>Saiba onde realizar testes gratuitos e encontrar atendimento pelo SUS.</p></div>
+ <MapPin className="editorial-desktop-arrow" size={19} aria-hidden="true"/>
+ <ChevronRight className="editorial-mobile-arrow" size={19} aria-hidden="true"/>
+ </Link>
+ </div>
+ </section>
+ <section className="editorial-bottom" aria-label="Outros conteúdos de saúde">
+ <h2 className="editorial-mobile-shortcut-title">Explore também</h2>
+ <Link to="/prevencao"><ShieldCheck size={22} aria-hidden="true"/><span><small className="block">Proteção e autonomia</small>Conheça as formas de prevenção<small className="block">Preservativos internos e externos, PrEP, PEP e outras estratégias.</small></span><ArrowRight size={17} aria-hidden="true"/></Link>
+ <Link to="/hiv"><BookOpen size={22} aria-hidden="true"/><span>Conheça as ISTs</span><ArrowRight size={17} aria-hidden="true"/></Link>
+ <Link to="/mitos"><ShieldCheck size={22} aria-hidden="true"/><span>Mitos e verdades</span><ArrowRight size={17} aria-hidden="true"/></Link>
+ </section>
  </div>;
 }
