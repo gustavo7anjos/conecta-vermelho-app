@@ -469,16 +469,6 @@ export const Route = createFileRoute("/atendimento")({
   head: () => seo("Atendimento no SUS", "Diretório nacional de atendimento por cidade"),
   component: Page,
 });
-function PreventionAccess() {
- return <section className="mt-6 rounded-2xl border bg-card overflow-hidden" aria-labelledby="dispensacao">
- <div className="bg-campaign p-6 sm:p-8 text-white"><p className="text-xs font-bold uppercase tracking-widest text-white/90">Inovação no SUS • Minas Gerais</p><h2 id="dispensacao" className="mt-2 text-2xl font-bold sm:text-3xl">Estações de prevenção — Minas Gerais</h2><p className="mt-3 leading-relaxed">Tecnologia a serviço da prevenção, da autonomia e do cuidado.</p></div>
- <div className="p-5 sm:p-7 space-y-5">
- <ServicePhoto src="/atendimento/ponto-prevencao.jpg" alt="Registro fotográfico de uma estação de prevenção" />
- <p className="leading-relaxed">Estações automatizadas são iniciativas que buscam ampliar o acesso a insumos de prevenção e apoiar a continuidade do cuidado. Os serviços disponíveis variam conforme o equipamento e a rede de saúde responsável.</p>
- <div className="rounded-xl border p-5"><div className="flex items-center gap-2"><MapPin className="text-primary shrink-0" aria-hidden="true"/><h3 className="text-xl font-bold">Minas Gerais em destaque</h3></div><p className="mt-2 leading-relaxed">O programa estadual Amplia PrEP integra inovação tecnológica e acompanhamento profissional na prevenção ao HIV.</p><OfficialLink href="https://www.saude.mg.gov.br/">Secretaria de Estado de Saúde de Minas Gerais</OfficialLink></div>
- <div className="rounded-xl border p-5 space-y-3"><h3 className="text-xl font-bold">Municípios contemplados pelo Amplia PrEP</h3><p className="text-sm text-muted-foreground">Cobertura anunciada pela SES-MG em dezembro de 2026; não representa confirmação de funcionamento em tempo real.</p><div className="grid gap-3 sm:grid-cols-2">{[["Belo Horizonte",2],["Betim",1],["Montes Claros",1],["Uberlândia",1],["Juiz de Fora",1]].map(([nome,total])=><div key={nome} className="rounded-xl border bg-background p-4"><h4 className="font-bold">{nome}</h4><p className="text-sm text-muted-foreground">{total} {total===1?"equipamento previsto":"equipamentos previstos"}</p></div>)}</div></div><div className="rounded-xl border p-5 space-y-3"><h3 className="text-xl font-bold">Quem pode utilizar as estações?</h3><p>As máquinas não oferecem medicamentos de livre acesso. A PrEP depende de avaliação clínica, indicação, prescrição válida e autorização individual de um profissional habilitado.</p><p>O acompanhamento regular e a testagem fazem parte do cuidado. Quem já utiliza PrEP deve conversar com a equipe responsável sobre a continuidade do acompanhamento e as condições do programa.</p><h4 className="font-bold">E os demais insumos?</h4><p>Preservativos e gel lubrificante são recursos de prevenção que podem estar disponíveis independentemente da dispensação de medicamentos, conforme a estrutura local.</p><p className="text-xs text-muted-foreground">Fonte: Secretaria de Estado de Saúde de Minas Gerais, comunicado de 1º de dezembro de 2026.</p></div><div className="border-t pt-4"><h3 className="font-bold">Um diretório em expansão</h3><p className="mt-2 text-sm leading-relaxed">Nesta primeira etapa, o Conecta Vermelho destaca Minas Gerais. A proposta é ampliar futuramente a cobertura para outras regiões brasileiras, com informações verificadas sobre as estações de prevenção.</p></div>
- </div></section>;
-}
 function Page() {
   return <div className="page-container">
     <PageHeading eyebrow="REDE DE CUIDADO • SUS BRASIL" title="Encontre atendimento" description="Digite sua cidade e consulte as unidades de saúde." />
@@ -489,7 +479,6 @@ function Page() {
     </section>
     <ServicePhoto src="/atendimento/cta.jpg" alt="Registro fotográfico de um Centro de Testagem e Aconselhamento" />
     <NationalDirectory />
-    <PreventionAccess />
     <section
       className="mt-6 rounded-2xl border border-primary/20 bg-card p-5 sm:p-7"
       aria-labelledby="acolhimento-testagem"
