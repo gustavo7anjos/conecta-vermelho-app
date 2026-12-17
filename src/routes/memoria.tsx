@@ -9,12 +9,14 @@ export const Route = createFileRoute("/memoria")({
  head: () => seo("Memória e resistência", "Conheça a história da luta contra o HIV e a AIDS."),
  component: Page,
 });
+const fotosLocais: Record<string,string> = {"origens":"origens","campanha":"preconceito","act-up":"resistencia","memorial":"memorial","mobilizacao-brasil":"sus","larry-kramer":"larry-kramer","betinho":"betinho","cazuza":"cazuza","diana":"diana"};
 function Foto({id}:{id:string}) {
  const foto = memoriaImagens.find(item=>item.id===id);
  if (!foto) return null;
+ const nome=fotosLocais[id];
  return <figure className="overflow-hidden rounded-2xl border bg-card">
- <img src={foto.src} alt={foto.legenda} loading="lazy" className="w-full max-h-96 object-contain bg-muted" />
- <figcaption className="p-3 text-xs leading-relaxed text-muted-foreground">{foto.legenda} Crédito: {foto.credito}. <a className="underline" href={foto.licencaUrl}>{foto.licenca}</a> · <a className="underline" href={foto.fonte}>Original</a></figcaption>
+ <img src={nome?"/memoria/"+nome+".jpg":foto.src} alt={foto.legenda} loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={e=>{if(e.currentTarget.getAttribute("src")!==foto.src){e.currentTarget.setAttribute("src",foto.src);}}}/>
+ <figcaption className="p-3 text-xs leading-relaxed text-muted-foreground">{nome?"Imagem de referência histórica.":foto.legenda+" Crédito: "+foto.credito+". "+foto.licenca}</figcaption>
  </figure>;
 }
 const marcos = [
