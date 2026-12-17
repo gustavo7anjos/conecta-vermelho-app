@@ -1,12 +1,27 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, HeartPulse, ShieldCheck, MapPin, Clock, BookOpen, Pill, Shield, Syringe, ChevronRight, Stethoscope, BookOpenCheck, Microscope, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, MapPin, Clock, BookOpen, Pill, Syringe, ChevronRight, Stethoscope, BookOpenCheck, Microscope, UsersRound, Timer, TestTube, Baby, Scale, createLucideIcon } from "lucide-react";
 import heroImage from "@/assets/hero-conecta.jpg";
+
+// Ícones esquemáticos no mesmo padrão da Central de prevenção.
+const ExternalCondom = createLucideIcon("ExternalCondom", [
+ ["path", { d: "M8 18V7a4 4 0 0 1 3-3.87V2h2v1.13A4 4 0 0 1 16 7v11", key: "body" }],
+ ["rect", { x: "6.5", y: "18", width: "11", height: "3.5", rx: "1.75", key: "rim" }],
+]);
+const InternalCondom = createLucideIcon("InternalCondom", [
+ ["ellipse", { cx: "12", cy: "5", rx: "7", ry: "3", key: "outer-ring" }],
+ ["path", { d: "M5 5c0 5 2 9 2 13M19 5c0 5-2 9-2 13", key: "pouch" }],
+ ["ellipse", { cx: "12", cy: "18", rx: "5", ry: "3", key: "inner-ring" }],
+]);
 
 const topics = [
  {slug:"prep",title:"Conheça a PrEP",description:"Prevenção ao HIV antes de possíveis exposições.",icon:Pill},
- {slug:"preservativo-externo",title:"Preservativo externo",description:"Proteção e orientações de uso.",icon:Shield},
- {slug:"vacinacao",title:"Vacinação",description:"Vacinas que ajudam a prevenir infecções.",icon:Syringe},
- {slug:"indetectavel",title:"Indetectável = Intransmissível",description:"Entenda a importância do tratamento do HIV.",icon:HeartPulse},
+ {slug:"pep",title:"Conheça a PEP",description:"Prevenção de emergência ao HIV após exposição. Busque atendimento imediatamente.",icon:Timer},
+ {slug:"preservativo-externo",title:"Camisinha masculina (preservativo externo)",description:"Aprenda a usar esse método de proteção.",icon:ExternalCondom},
+ {slug:"vacinacao",title:"Vacinação",description:"Vacinas que ajudam a prevenir HPV e hepatite B.",icon:Syringe},
+ {slug:"testagem",title:"Testagem regular",description:"Entenda a importância dos exames e quando procurar orientação.",icon:TestTube},
+ {slug:"indetectavel",title:"Indetectável = Intransmissível",description:"Conheça a relação entre o tratamento do HIV e a prevenção da transmissão sexual.",icon:ShieldCheck},
+ {slug:"transmissao-vertical",title:"Prevenção da transmissão vertical",description:"Cuidados na gestação, no parto e após o nascimento para proteger mãe e bebê.",icon:Baby},
+ {slug:"consentimento",title:"Direitos e acesso à saúde",description:"Conheça seus direitos, o acesso ao SUS e o cuidado com respeito e sigilo.",icon:Scale},
 ] as const;
 
 export function HomePage() {
@@ -70,14 +85,22 @@ export function HomePage() {
   </div>
   <UsersRound className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
  </section>
+ <section className="editorial-feature" aria-labelledby="home-interno">
+  <div>
+   <span className="editorial-kicker">PROTEÇÃO E AUTONOMIA</span>
+   <h2 id="home-interno">Conheça a camisinha feminina (preservativo interno)</h2>
+   <p>Você conhece essa alternativa ao preservativo externo? O preservativo interno é uma opção de proteção pouco conhecida, disponível gratuitamente no SUS. Entenda como utilizar e escolha a forma de prevenção que faz sentido para você.</p>
+   <Link to="/conteudo/$slug" params={{slug:"preservativo-interno"}}>Aprenda a usar a camisinha feminina <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <InternalCondom className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
  </div>
  <section className="editorial-reading" aria-labelledby="guia-saude">
  <div className="editorial-section-head">
  <div>
  <span className="editorial-kicker">GUIA DE SAÚDE</span>
- <h2 id="guia-saude">Informação para o seu dia</h2>
+ <h2 id="guia-saude">Informação para o seu dia a dia</h2>
  </div>
- <Link to="/prevencao">Ver prevenção <ArrowRight size={17} aria-hidden="true"/></Link>
  </div>
  <div className="editorial-topic-grid">
  {topics.map(t=><Link key={t.slug} to="/conteudo/$slug" params={{slug:t.slug}} className="editorial-topic">

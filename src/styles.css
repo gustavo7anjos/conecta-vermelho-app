@@ -2799,3 +2799,45 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     font-size: .94rem;
   }
 }
+
+/* Guia ampliado: ícones de contexto e cartões compactos em telas maiores. */
+@media (min-width: 768px) {
+  .editorial-home .editorial-reading .editorial-topic-grid {
+    gap: 12px;
+  }
+  .editorial-home .editorial-reading .editorial-topic {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 12px;
+    min-height: 104px;
+    padding: 18px 20px;
+    border-radius: 15px;
+  }
+  .editorial-home .editorial-reading .editorial-topic-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: var(--primary);
+  }
+  .editorial-home .editorial-reading .editorial-topic-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.65;
+  }
+  .editorial-home .editorial-reading .editorial-topic > .editorial-desktop-arrow {
+    width: 18px;
+    height: 18px;
+  }
+  .editorial-home .editorial-reading .editorial-topic h3 {
+    font-size: 1.08rem;
+    line-height: 1.35;
+    font-weight: 650;
+  }
+  .editorial-home .editorial-reading .editorial-topic p {
+    font-size: .95rem;
+    line-height: 1.5;
+    margin-top: 5px;
+  }
+}
