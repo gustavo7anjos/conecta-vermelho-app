@@ -3,7 +3,10 @@ const FALLBACK = "/offline.html";
 const educational =
   /^\/(?:hiv|ists\/[^/]+|prevencao|aprender|biblioteca|faq|mitos|sobre|academia|atlas|conteudo\/[^/]+)?$/;
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.add(FALLBACK)));
+  // Activate fixes promptly while retaining the educational pages already saved offline.
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.add(FALLBACK)).then(() => self.skipWaiting()),
+  );
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -32,7 +35,21 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       try {
-        const response = await fetch(request);
+        // Revalidate HTML on every online visit so it references the current deployment's assets.
+        const response = navigation
+          ? await fetch(request, { cache: "no-store" })
+          : await fetch(request);
+        // During a deployment, an older open page may still reference a hashed asset
+        // removed from the server. Reuse its exact cached file if it is available.
+        const wrongAssetType =
+          !navigation &&
+          (request.destination === "style" || request.destination === "script") &&
+          /text\/html/i.test(response.headers.get("content-type") || "");
+        if (!navigation && allowed && (!response.ok || wrongAssetType)) {
+          const previous = await cache.match(request);
+          if (previous) return previous;
+          return wrongAssetType ? Response.error() : response;
+        }
         if (
           allowed &&
           response.ok &&
