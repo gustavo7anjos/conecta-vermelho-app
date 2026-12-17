@@ -30,6 +30,17 @@ function SciencePage() {
     <div className="page-container">
       <PageHeading eyebrow="CONHECIMENTO E CUIDADO" title="Ciência que transforma"
         description="Conheça os avanços da ciência e da saúde pública que abrem caminhos para uma vida com mais cuidado, dignidade e informação." />
+      <section aria-labelledby="inovacao-sus" className="mb-8 overflow-hidden rounded-2xl border bg-card">
+        <div className="bg-campaign p-6 text-white sm:p-8"><p className="text-xs font-bold uppercase tracking-widest">Avanços e inovações • Belo Horizonte</p><h2 id="inovacao-sus" className="mt-2 text-2xl font-bold">Estações automatizadas de prevenção ao HIV</h2><p className="mt-3">Tecnologia a serviço da prevenção, da autonomia e do cuidado.</p></div>
+        <figure><img src="/atendimento/ponto-prevencao.jpg" alt="Registro fotográfico de uma estação automatizada de prevenção" loading="lazy" className="w-full max-h-96 object-contain bg-muted"/><figcaption className="px-5 py-3 text-sm text-muted-foreground">Registro fotográfico da iniciativa.</figcaption></figure>
+        <div className="space-y-4 p-5 sm:p-7">
+          <h3 className="text-xl font-bold">Inovação na saúde pública</h3><p>As estações automatizadas representam uma iniciativa de modernização da prevenção ao HIV no SUS. Belo Horizonte é o destaque desta edição. A tecnologia busca apoiar a continuidade do cuidado e reduzir barreiras de acesso à saúde.</p>
+          <h3 className="text-xl font-bold">Tecnologia e acompanhamento profissional</h3><p>A PrEP não é um medicamento de livre acesso: sua indicação depende de avaliação clínica e prescrição profissional. A testagem e o acompanhamento regular continuam essenciais. A tecnologia complementa, mas não substitui, a equipe de saúde.</p>
+          <p>Preservativos e gel lubrificante também fazem parte das estratégias de prevenção combinada. A oferta de insumos varia conforme a estrutura de cada iniciativa.</p>
+          <h3 className="text-xl font-bold">Outras regiões brasileiras</h3><p>Esta seção poderá receber novas iniciativas de saúde pública conforme sua divulgação e confirmação pelas instituições responsáveis.</p>
+          <OfficialLink href="https://www.saude.mg.gov.br/">Secretaria de Estado de Saúde de Minas Gerais</OfficialLink>
+        </div>
+      </section>
       <section aria-labelledby="science-intro" className="mb-8 overflow-hidden rounded-3xl border bg-primary-soft px-6 py-7 md:px-9 md:py-9">
         <div className="flex flex-wrap items-center gap-3 text-primary">
           <Microscope aria-hidden="true" size={27} strokeWidth={1.5} />
@@ -128,17 +139,6 @@ function SciencePage() {
           <article className="rounded-2xl border bg-card p-5"><HeartHandshake size={25} className="mb-3 text-primary" aria-hidden="true" /><h3 className="text-xl font-bold">Proteção entre gerações</h3><p className="my-3">Em dezembro de 2025, o Brasil recebeu a certificação da OMS pela eliminação da transmissão vertical do HIV como problema de saúde pública. Isso não significa que não existam mais casos.</p><Link to="/conteudo/$slug" params={{slug:"transmissao-vertical"}} className="text-link mt-4">Entenda a prevenção da transmissão vertical <ArrowRight size={16} aria-hidden="true" /></Link></article>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-2"><OfficialLink href={scienceSources.brazil}>Boletim epidemiológico do Brasil — 2026</OfficialLink><OfficialLink href={scienceSources.brazilNews}>Conheça os avanços do SUS</OfficialLink></div>
-      </section>
-      <section aria-labelledby="inovacao-sus" className="mb-8 overflow-hidden rounded-2xl border bg-card">
-        <div className="bg-campaign p-6 text-white sm:p-8"><p className="text-xs font-bold uppercase tracking-widest">Avanços e inovações • Belo Horizonte</p><h2 id="inovacao-sus" className="mt-2 text-2xl font-bold">Estações automatizadas de prevenção ao HIV</h2><p className="mt-3">Tecnologia a serviço da prevenção, da autonomia e do cuidado.</p></div>
-        <figure><img src="/atendimento/ponto-prevencao.jpg" alt="Registro fotográfico de uma estação automatizada de prevenção" loading="lazy" className="w-full max-h-96 object-contain bg-muted"/><figcaption className="px-5 py-3 text-sm text-muted-foreground">Registro fotográfico da iniciativa.</figcaption></figure>
-        <div className="space-y-4 p-5 sm:p-7">
-          <h3 className="text-xl font-bold">Inovação na saúde pública</h3><p>As estações automatizadas representam uma iniciativa de modernização da prevenção ao HIV no SUS. Belo Horizonte é o destaque desta edição. A tecnologia busca apoiar a continuidade do cuidado e reduzir barreiras de acesso à saúde.</p>
-          <h3 className="text-xl font-bold">Tecnologia e acompanhamento profissional</h3><p>A PrEP não é um medicamento de livre acesso: sua indicação depende de avaliação clínica e prescrição profissional. A testagem e o acompanhamento regular continuam essenciais. A tecnologia complementa, mas não substitui, a equipe de saúde.</p>
-          <p>Preservativos e gel lubrificante também fazem parte das estratégias de prevenção combinada. A oferta de insumos varia conforme a estrutura de cada iniciativa.</p>
-          <h3 className="text-xl font-bold">Outras regiões brasileiras</h3><p>Esta seção poderá receber novas iniciativas de saúde pública conforme sua divulgação e confirmação pelas instituições responsáveis.</p>
-          <OfficialLink href="https://www.saude.mg.gov.br/">Secretaria de Estado de Saúde de Minas Gerais</OfficialLink>
-        </div>
       </section>
       <section aria-labelledby="science-library" className="mb-8">
         <h2 id="science-library" className="mb-2 text-2xl font-bold">Conhecimento para compartilhar</h2>
