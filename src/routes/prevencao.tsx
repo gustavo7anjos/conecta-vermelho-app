@@ -46,7 +46,7 @@ function Page() {
   return (
     <div className="page-container">
       <PageHeading eyebrow="DEZEMBRO VERMELHO" title="Central de prevenção" description="Conheça as estratégias de prevenção do HIV e outras ISTs. Informação e cuidado durante todo o ano." />
-      <section aria-labelledby="prevencao-banner" className="my-6 overflow-hidden rounded-2xl p-7 sm:p-12" style={{background:"linear-gradient(120deg,#991b1b,#c81e32 65%,#b91c1c)",color:"#fff"}}>
+      <section aria-labelledby="prevencao-banner" className="my-6 overflow-hidden rounded-2xl bg-campaign p-7 sm:p-12 text-white">
         <p className="text-xs font-bold uppercase tracking-widest" style={{color:"#fff"}}>Central de prevenção</p>
         <h2 id="prevencao-banner" className="mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl" style={{color:"#fff"}}>Prevenção é um direito. Informação é poder.</h2>
         <p className="mt-4 max-w-xl text-base sm:text-lg" style={{color:"#fff"}}>Diferentes formas de proteção. Um compromisso com a vida.</p>
