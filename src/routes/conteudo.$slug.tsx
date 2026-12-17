@@ -72,6 +72,30 @@ function Page() {
         title={a.title}
         description={a.slug === "preservativo-interno" ? undefined : a.summary}
       />
+      {(a.slug === "prep" || a.slug === "pep") && (
+        <figure className="mx-auto my-6 w-full max-w-[1040px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#790a19] via-[#bd172a] to-[#700916] p-1.5 shadow-lg sm:p-2">
+          <a
+            href={`/feed/${a.slug}-capa.webp`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ampliar capa educativa (abre em nova aba)"
+            className="block rounded-xl"
+          >
+            <img
+              src={`/feed/${a.slug}-capa.webp`}
+              alt={
+                a.slug === "prep"
+                  ? "PrEP: prevenção do HIV antes da exposição, com testagem e acompanhamento. Disponível no SUS."
+                  : "PEP: procure atendimento imediatamente. Deve ser iniciada em até 72 horas após a exposição; para HIV, são 28 dias de tratamento quando indicada. Disponível no SUS."
+              }
+              width={1774}
+              height={887}
+              className="block h-auto w-full rounded-xl"
+              fetchPriority="high"
+            />
+          </a>
+        </figure>
+      )}
       {a.slug === "preservativo-interno" && (
         <section aria-labelledby="guia-interno" className="my-6 rounded-2xl border bg-card p-4 sm:p-6">
           <h2 id="guia-interno" className="mb-4 text-2xl font-bold">Guia visual</h2>
@@ -109,7 +133,7 @@ function Page() {
       </div>
       <div className="grid gap-5 lg:grid-cols-[1fr_240px]">
         <div className="min-w-0 space-y-6">
-          {illustrations[a.slug]?.slice(0,1).map(name=><ArticleArt key={name} name={name} title={a.title}/>)}
+          {a.slug !== "prep" && a.slug !== "pep" && illustrations[a.slug]?.slice(0,1).map(name=><ArticleArt key={name} name={name} title={a.title}/>)}
           {a.sections.map((s, i) => (
             <section
               id={"secao-" + i}
