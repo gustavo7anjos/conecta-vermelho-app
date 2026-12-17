@@ -1,8 +1,8 @@
 import "leaflet/dist/leaflet.css";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect, useRef, useMemo } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Clock, ShieldCheck } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { MapPin, Phone, Clock, ShieldCheck, HeartHandshake } from "lucide-react";
 import { PageHeading, OfficialLink } from "@/components/conecta/common";
 import { seo, sources, normalize } from "@/data/content";
 const cta =
@@ -455,5 +455,68 @@ function Page() {
       <OfficialLink href={sources.pep}>Orientações oficiais sobre PEP</OfficialLink>
     </section>
     <NationalDirectory />
+    <section
+      className="mt-6 rounded-2xl border border-primary/20 bg-card p-5 sm:p-7"
+      aria-labelledby="acolhimento-testagem"
+    >
+      <h2 id="acolhimento-testagem" className="text-2xl font-bold">Fazer o teste é um ato de cuidado</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed">
+        Conhecer sua saúde não precisa ser motivo de medo ou vergonha. Se você passou por uma situação
+        de risco ou quer se cuidar de forma preventiva, procure o SUS. Você tem direito a um atendimento
+        acolhedor, respeitoso e sem julgamentos, mesmo que não tenha sintomas.
+      </p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border bg-background p-4">
+          <Clock className="mb-3 text-primary" size={26} aria-hidden="true" />
+          <h3 className="font-bold">Rápido, simples e gratuito</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Os testes rápidos para HIV, sífilis e hepatites B e C são oferecidos gratuitamente
+            pelo SUS. A coleta costuma ser simples e o resultado pode ficar pronto em cerca de
+            30 minutos. O tempo total de atendimento e a oferta de exames variam por unidade.
+          </p>
+        </div>
+        <div className="rounded-xl border bg-background p-4">
+          <ShieldCheck className="mb-3 text-primary" size={26} aria-hidden="true" />
+          <h3 className="font-bold">Privacidade e sigilo</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Suas informações de saúde e resultados são protegidos pelo sigilo. Você pode conversar
+            em um ambiente reservado e receber explicações claras antes e depois da realização do teste.
+          </p>
+        </div>
+        <div className="rounded-xl border bg-background p-4">
+          <HeartHandshake className="mb-3 text-primary" size={26} aria-hidden="true" />
+          <h3 className="font-bold">Acolhimento em cada etapa</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            A equipe de saúde pode esclarecer suas dúvidas sobre prevenção, orientar sobre a janela
+            diagnóstica e encaminhar o tratamento ou acompanhamento adequado, se necessário.
+            Você não precisa enfrentar esse momento sozinho.
+          </p>
+        </div>
+      </div>
+      <div className="mt-5 border-t pt-5">
+        <div className="flex items-center gap-2">
+          <MapPin className="shrink-0 text-primary" size={22} aria-hidden="true" />
+          <h3 className="text-lg font-bold">Onde buscar atendimento?</h3>
+        </div>
+        <p className="mt-2 leading-relaxed">
+          Além das Unidades Básicas de Saúde (UBS), conhecidas como postos de saúde, o SUS conta com os
+          Centros de Testagem e Aconselhamento (CTA), serviços especializados em testagem e orientação
+          sobre HIV e outras ISTs. Você pode procurar o serviço de sua cidade para receber informação,
+          acolhimento e ajuda na interpretação do resultado.
+        </p>
+        <p className="mt-3 font-semibold text-primary">
+          Independentemente do resultado, você merece respeito e cuidado. Não deixe o medo impedir
+          você de cuidar da sua saúde.
+        </p>
+        <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+          <Link to="/conteudo/$slug" params={{ slug: "testagem" }} className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">
+            Saiba como funciona a testagem
+          </Link>
+          <OfficialLink href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/diagnostico">
+            Orientações do Ministério da Saúde
+          </OfficialLink>
+        </div>
+      </div>
+    </section>
   </div>;
 }
