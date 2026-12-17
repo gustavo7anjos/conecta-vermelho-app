@@ -42,12 +42,12 @@ function LinhaDoTempo(){
  const [ativo,setAtivo]=useState(0);
  const marco=marcos[ativo];
  return <section id="linha-do-tempo" aria-labelledby="linha-titulo" className="scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-8 space-y-5">
- <p className="text-xs font-bold uppercase tracking-widest text-rose-700 dark:text-rose-300">Décadas de transformação</p>
+ <p className="text-xs font-bold uppercase tracking-widest text-primary">Décadas de transformação</p>
  <h2 id="linha-titulo" className="text-2xl sm:text-3xl font-bold">Uma história em movimento</h2>
  <p>Escolha um marco para conhecer a história.</p>
- <div role="group" aria-label="Marcos históricos" className="flex flex-wrap gap-2">{marcos.map((m,i)=><button key={m.ano} type="button" aria-pressed={ativo===i} aria-controls="marco-historico" onClick={()=>setAtivo(i)} className={"rounded-full border px-4 py-2 font-semibold focus-visible:outline focus-visible:outline-2 "+(ativo===i?"bg-rose-800 text-white border-rose-800":"bg-card hover:bg-muted")}>{m.ano}</button>)}</div>
- <div id="marco-historico" className="rounded-xl border-l-4 border-rose-700 bg-muted/40 p-5 space-y-3">
- <div aria-live="polite" aria-atomic="true"><p className="text-4xl font-bold text-rose-700 dark:text-rose-300">{marco.ano}</p><h3 className="mt-2 text-xl font-bold">{marco.titulo}</h3><p className="mt-2 leading-relaxed">{marco.texto}</p></div>
+ <div role="group" aria-label="Marcos históricos" className="flex flex-wrap gap-2">{marcos.map((m,i)=><button key={m.ano} type="button" aria-pressed={ativo===i} aria-controls="marco-historico" onClick={()=>setAtivo(i)} className={"rounded-full border px-4 py-2 font-semibold focus-visible:outline focus-visible:outline-2 "+(ativo===i?"bg-primary text-primary-foreground border-primary":"bg-card hover:bg-muted")}>{m.ano}</button>)}</div>
+ <div id="marco-historico" className="rounded-xl border-l-4 border-primary bg-muted/40 p-5 space-y-3">
+ <div aria-live="polite" aria-atomic="true"><p className="text-4xl font-bold text-primary">{marco.ano}</p><h3 className="mt-2 text-xl font-bold">{marco.titulo}</h3><p className="mt-2 leading-relaxed">{marco.texto}</p></div>
  {marco.ano==="Hoje" ? <BannerContinua/> : <figure className="overflow-hidden rounded-2xl border bg-card"><img key={marco.ano} src={"/memoria/"+marco.ano+".jpg"} alt={marco.titulo+" — imagem de referência histórica"} loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={(e)=>{e.currentTarget.style.display="none";}}/><figcaption className="p-3 text-xs text-muted-foreground">{marco.titulo} — imagem de referência histórica.</figcaption></figure>}
  </div>
  <div className="flex items-center justify-between gap-2"><button type="button" disabled={ativo===0} onClick={()=>setAtivo(i=>Math.max(0,i-1))} className="rounded-xl border px-3 py-2 disabled:opacity-40">← Anterior</button><span className="text-sm text-muted-foreground">{ativo+1} de {marcos.length}</span><button type="button" disabled={ativo===marcos.length-1} onClick={()=>setAtivo(i=>Math.min(marcos.length-1,i+1))} className="rounded-xl border px-3 py-2 disabled:opacity-40">Próximo →</button></div>
@@ -56,19 +56,14 @@ function LinhaDoTempo(){
 function Page(){
  return <div className="page-container space-y-8">
  <PageHeading eyebrow="MEMÓRIA E RESISTÊNCIA" title="Uma história que não pode ser esquecida" description="Vidas, solidariedade, resistência e conquistas." />
- <section className="overflow-hidden rounded-3xl p-6 sm:p-10" style={{background:"linear-gradient(135deg,#471722,#691c30)",color:"#fff"}}>
+ <section className="overflow-hidden rounded-3xl border bg-card text-card-foreground p-6 sm:p-10">
  <p className="text-xs font-bold uppercase tracking-widest">Conecta Vermelho • Exposição digital</p>
- <h2 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight">Conhecer o passado. Transformar o presente. Proteger o futuro.</h2>
+ <h2 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight text-foreground">Conhecer o passado. Transformar o presente. Proteger o futuro.</h2>
  <p className="mt-4 max-w-xl leading-relaxed">Uma história de mobilização social, dignidade e direito à saúde.</p>
- <a href="#capitulos" className="mt-6 inline-block rounded-full border border-white px-5 py-3 font-semibold">Explore essa história ↓</a>
  </section>
- <nav id="capitulos" aria-label="Capítulos da exposição" className="rounded-2xl border bg-card p-5 scroll-mt-24">
- <h2 className="text-xl font-bold mb-3">Explore os capítulos</h2>
- <ol className="grid gap-2 sm:grid-cols-2">{memoriaCapitulos.map((c,i)=><li key={c.id}><a href={"#"+c.id} className="flex items-center gap-3 rounded-xl border p-3 hover:bg-muted focus-visible:outline focus-visible:outline-2"><span className="font-bold text-rose-700 dark:text-rose-300">{String(i+1).padStart(2,"0")}</span><span>{c.titulo}</span><span aria-hidden="true" className="ml-auto">→</span></a></li>)}</ol>
- </nav>
  <LinhaDoTempo/>
  {memoriaCapitulos.map((c,i)=><section key={c.id} id={c.id} aria-labelledby={c.id+"-titulo"} className="scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-8 space-y-5">
- <p className="text-xs font-bold tracking-widest uppercase text-rose-700 dark:text-rose-300">Capítulo {String(i+1).padStart(2,"0")}</p>
+ <p className="text-xs font-bold tracking-widest uppercase text-primary">Capítulo {String(i+1).padStart(2,"0")}</p>
  <h2 id={c.id+"-titulo"} className="text-2xl sm:text-3xl font-bold">{c.titulo}</h2>
  <p className="leading-relaxed">{c.texto}</p>
  {c.id==="origens" && <Foto id="origens"/>}
@@ -79,6 +74,10 @@ function Page(){
  {c.id==="sus" && <Foto id="mobilizacao-brasil"/>}
  {c.id==="pessoas" && <div className="grid gap-4 sm:grid-cols-2">{memoriaPessoas.map(p=><article key={p.nome} className="rounded-xl border p-4 space-y-3">{p.nome==="Larry Kramer" && <Foto id="larry-kramer"/>}{p.nome==="Betinho" && <Foto id="betinho"/>}{p.nome==="Cazuza" && <Foto id="cazuza"/>}{p.nome==="Princesa Diana" && <Foto id="diana"/>}<h3 className="text-xl font-bold">{p.nome}</h3><p className="leading-relaxed">{p.descricao}</p><a href={p.acervo} className="underline text-sm">Consultar acervo fotográfico</a></article>)}</div>}
  </section>)}
+ <nav id="capitulos" aria-label="Capítulos da exposição" className="rounded-2xl border bg-card p-5 scroll-mt-24">
+ <h2 className="text-xl font-bold mb-3">Explore os capítulos</h2>
+ <ol className="grid gap-2 sm:grid-cols-2">{memoriaCapitulos.map((c,i)=><li key={c.id}><a href={"#"+c.id} className="flex items-center gap-3 rounded-xl border p-3 hover:bg-muted focus-visible:outline focus-visible:outline-2"><span className="font-bold text-primary">{String(i+1).padStart(2,"0")}</span><span>{c.titulo}</span><span aria-hidden="true" className="ml-auto">→</span></a></li>)}</ol>
+ </nav>
  <section className="rounded-2xl border bg-card p-5 space-y-3"><h2 className="text-xl font-bold">Fontes e referências</h2><ul className="space-y-2">{memoriaFontes.map(f=><li key={f.url}><a href={f.url} className="underline">{f.titulo}</a></li>)}</ul></section>
  </div>;
 }
