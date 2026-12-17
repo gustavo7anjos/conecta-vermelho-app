@@ -2256,7 +2256,16 @@ body {
 }
 
 /* Oculta também elementos flutuantes criados pelo plugin fora do container. */
-html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-access-button], html[data-vlibras-disabled="true"] [vw-plugin-wrapper], html[data-vlibras-disabled="true"] #vlibras-widget { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+html[data-vlibras-disabled="true"] [vw],
+html[data-vlibras-disabled="true"] [vw-access-button],
+html[data-vlibras-disabled="true"] [vw-plugin-wrapper],
+html[data-vlibras-disabled="true"] #vlibras-widget,
+html[data-vlibras-disabled="true"] #vlibras-access-wrapper,
+html[data-vlibras-disabled="true"] #vlibras-plugin-wrapper {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 
 /* Editorial home: one visual anchor, restrained accents, responsive reading. */
 .editorial-home {max-width:1240px;margin-inline:auto;display:grid;gap:clamp(18px,2.5vw,32px);}

@@ -119,31 +119,47 @@ export function AccessibilityControl() {
   const [speaking, setSpeaking] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const speechRun = useRef(0);
+  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
+  const speechTimer = useRef<number | undefined>(undefined);
+  const librasWanted = useRef(false);
   const [loadingLibras, setLoadingLibras] = useState(false);
   const [librasActive, setLibrasActive] = useState(false);
   const hideLibras = () => {
+    librasWanted.current = false;
     document.documentElement.setAttribute("data-vlibras-disabled", "true");
-    const root = document.getElementById("vlibras-widget");
-    if (root) root.style.setProperty("display", "none", "important");
+    for (const id of ["vlibras-widget", "vlibras-access-wrapper", "vlibras-plugin-wrapper"]) {
+      const element = document.getElementById(id);
+      element?.style.setProperty("display", "none", "important");
+      element?.setAttribute("inert", "");
+    }
     setLibrasActive(false);
     setLibras("VLibras desativado.");
   };
   useEffect(() => {
     setSpeaking(false);
+    const synth = window.speechSynthesis;
+    // Prime the system voice list before the first touch on mobile.
+    synth?.getVoices();
     return () => {
       speechRun.current++;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      window.clearTimeout(speechTimer.current);
+      utterance.current = null;
+      if (synth?.speaking || synth?.pending) synth.cancel();
     };
   }, [path]);
   const read = () => {
-    if (!("speechSynthesis" in window)) {
-      setLibras("Leitura em voz alta indisponível neste navegador.");
+    const synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") {
+      setLibras("Leitura em voz alta indisponível neste navegador. Tente abrir o site no Chrome ou Safari.");
       return;
     }
     const run = ++speechRun.current;
-    window.speechSynthesis.cancel();
-    if (speaking) {
+    window.clearTimeout(speechTimer.current);
+    if (speaking || synth.speaking || synth.pending) {
+      synth.cancel();
+      utterance.current = null;
       setSpeaking(false);
+      setLibras("Leitura interrompida.");
       return;
     }
     const text = document.getElementById("main-content")?.innerText.trim() ?? "";
@@ -151,39 +167,77 @@ export function AccessibilityControl() {
       setLibras("Não há conteúdo para leitura.");
       return;
     }
-    const chunks = text
+    const chunks = (text
       .match(/[^.!?\n]+[.!?\n]*|[.!?\n]+/g)
-      ?.flatMap((part) => part.match(/.{1,220}(?:\s|$)|.{1,220}/g) ?? []) ?? [text];
+      ?.flatMap((part) => part.match(/.{1,180}(?:\s|$)|.{1,180}/g) ?? []) ?? [text])
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const voices = synth.getVoices();
+    const brazilian = voices.filter((voice) => voice.lang.replace("_", "-").toLowerCase() === "pt-br");
+    const portuguese = voices.filter((voice) => /^pt(?:[-_]|$)/i.test(voice.lang));
+    const voice = brazilian.find((item) => item.localService) ?? brazilian[0]
+      ?? portuguese.find((item) => item.localService) ?? portuguese[0];
     let index = 0;
     setSpeaking(true);
-    setLibras("Leitura iniciada.");
+    setLibras("Preparando a leitura…");
+    const fail = (message: string) => {
+      if (run !== speechRun.current) return;
+      speechRun.current++;
+      window.clearTimeout(speechTimer.current);
+      utterance.current = null;
+      synth.cancel();
+      setSpeaking(false);
+      setLibras(message);
+    };
     const next = () => {
       if (run !== speechRun.current) return;
+      window.clearTimeout(speechTimer.current);
       if (index >= chunks.length) {
+        utterance.current = null;
         setSpeaking(false);
         setLibras("Leitura concluída.");
         return;
       }
       const speech = new SpeechSynthesisUtterance(chunks[index++]);
-      speech.lang = "pt-BR";
-      speech.onend = next;
-      speech.onerror = () => {
-        if (run === speechRun.current) {
-          setSpeaking(false);
-          setLibras("Não foi possível continuar a leitura.");
-        }
+      speech.lang = voice?.lang ?? "pt-BR";
+      if (voice) speech.voice = voice;
+      speech.rate = 1;
+      // Retain the utterance until completion, including between mobile callbacks.
+      utterance.current = speech;
+      speech.onstart = () => {
+        if (run !== speechRun.current) return;
+        window.clearTimeout(speechTimer.current);
+        setLibras("Leitura iniciada.");
       };
-      window.speechSynthesis.speak(speech);
+      speech.onend = next;
+      speech.onerror = () => fail("Não foi possível reproduzir a leitura. Confira o volume e as configurações de voz em português do aparelho e tente novamente.");
+      speechTimer.current = window.setTimeout(() => {
+        if (run === speechRun.current && !synth.speaking) {
+          fail("A leitura não iniciou. Confira se há uma voz em português no aparelho e tente novamente.");
+        }
+      }, 8000);
+      try {
+        if (synth.paused) synth.resume();
+        // The first speak() stays synchronous with the user's touch.
+        synth.speak(speech);
+      } catch {
+        fail("Não foi possível iniciar a leitura neste navegador.");
+      }
     };
     next();
   };
   const loadLibras = () => {
     if (loadingLibras) return;
     if (librasActive) { hideLibras(); return; }
+    librasWanted.current = true;
     document.documentElement.removeAttribute("data-vlibras-disabled");
     const w = window as Window & { VLibras?: { Widget: new (url: string) => unknown } };
     if (document.getElementById("vlibras-widget")) {
-      document.getElementById("vlibras-widget")?.style.removeProperty("display");
+      for (const id of ["vlibras-widget", "vlibras-access-wrapper", "vlibras-plugin-wrapper"]) {
+        const element = document.getElementById(id);
+        element?.style.removeProperty("display");
+        element?.removeAttribute("inert");
+      }
       setLibrasActive(true);
       setLibras("VLibras ativado.");
       return;
@@ -191,6 +245,10 @@ export function AccessibilityControl() {
     setLoadingLibras(true);
     setLibras("Carregando a ferramenta oficial…");
     const init = () => {
+      if (!librasWanted.current) {
+        setLoadingLibras(false);
+        return;
+      }
       try {
         if (!w.VLibras?.Widget) throw new Error("Widget indisponível");
         const root = document.createElement("div");
@@ -204,6 +262,9 @@ export function AccessibilityControl() {
         setLibrasActive(true);
         setLibras("VLibras inicializado. Feche este painel para acessar o tradutor.");
       } catch {
+        librasWanted.current = false;
+        document.documentElement.setAttribute("data-vlibras-disabled", "true");
+        document.getElementById("vlibras-access-wrapper")?.remove();
         document.getElementById("vlibras-widget")?.remove();
         document.getElementById("vlibras-script")?.remove();
         setLibras("Não foi possível inicializar o VLibras. Tente novamente.");
@@ -223,6 +284,7 @@ export function AccessibilityControl() {
     script.onload = init;
     script.onerror = () => {
       script.remove();
+      librasWanted.current = false;
       setLoadingLibras(false);
       setLibras("Não foi possível carregar o VLibras. Verifique a conexão e tente novamente.");
     };
