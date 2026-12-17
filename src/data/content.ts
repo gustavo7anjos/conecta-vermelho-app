@@ -380,25 +380,48 @@ export const articles: Article[] = [
     slug: "testagem",
     title: "Testagem sem medo",
     category: "Testagem",
-    summary:
-      "Saber é o primeiro passo para cuidar. Atendimento gratuito, com privacidade e acolhimento.",
-    source: sources.test,
+    summary: "Fazer exames regularmente é uma forma de cuidado. Saiba quando se testar, como interpretar os resultados com orientação profissional e onde buscar atendimento gratuito.",
+    source: "https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/diagnosticar-e-tratar-as-pessoas-com-ist-e-hv",
     sections: [
       {
-        title: "O que é um teste rápido?",
-        text: "É um teste que permite obter um resultado em cerca de 30 minutos, dependendo do produto. O SUS oferece testagem para HIV, sífilis e hepatites B e C. A equipe orienta quais testes e amostras são adequados.",
+        title: "Por que fazer a testagem regular?",
+        text: "Muitas ISTs podem estar presentes mesmo sem sinais ou sintomas. Conhecer sua situação de saúde ajuda a identificar infecções, iniciar o cuidado no momento adequado e escolher estratégias de prevenção. A testagem é um ato de autocuidado, não um motivo de vergonha ou julgamento.",
       },
       {
-        title: "Janela diagnóstica",
-        text: "É o período entre a infecção e a possibilidade de detectá-la no exame. Varia conforme a infecção e o teste. Um resultado não reagente durante esse período pode não excluir a infecção; a equipe orienta se é necessário repetir.",
+        title: "Quais infecções podem ser testadas gratuitamente?",
+        text: "O SUS disponibiliza exames para HIV, sífilis e hepatites B e C. Outras ISTs, como gonorreia e clamídia, também podem exigir investigação conforme os sintomas, a exposição e a avaliação profissional. Nem todos os exames fazem parte de um único teste, por isso informe suas dúvidas à equipe.",
       },
       {
-        title: "Depois do resultado",
-        text: "Um resultado reagente requer acolhimento e continuidade do protocolo de diagnóstico. A equipe explica os próximos passos e o acesso ao cuidado. Não interprete isoladamente nem envie resultados a esta plataforma.",
+        title: "Como funciona o teste rápido?",
+        text: "Os testes rápidos utilizam pequenas amostras, geralmente de sangue coletado na ponta do dedo; alguns testes de HIV utilizam fluido oral. O resultado costuma ficar disponível em aproximadamente 30 minutos. Exames laboratoriais também são usados, conforme o protocolo de cada infecção.",
       },
       {
-        title: "Autotestagem e direitos",
-        text: "O autoteste de HIV é uma opção, mas um resultado reagente não é diagnóstico definitivo: procure um serviço. O atendimento deve preservar privacidade e sigilo, sem discriminação. Em exposição recente, busque avaliação de PEP imediatamente, sem esperar a janela.",
+        title: "Quando devo procurar testagem?",
+        text: "Procure testagem como parte da rotina de saúde e após situações de possível exposição, como relação sem preservativo ou compartilhamento de materiais perfurocortantes. O pré-natal e o acompanhamento de PrEP ou PEP também incluem exames. A frequência deve ser definida com a equipe conforme suas necessidades; não é preciso esperar sintomas.",
+      },
+      {
+        title: "O que é a janela diagnóstica?",
+        text: "É o intervalo entre a aquisição de uma infecção e o momento em que o exame consegue identificá-la. Esse período depende do tipo de teste e da infecção. Um resultado não reagente logo após uma exposição pode não descartar uma infecção recente. Informe quando ocorreu a exposição para receber orientação sobre a necessidade e o momento de repetir o exame.",
+      },
+      {
+        title: "Como interpretar o resultado?",
+        text: "Um resultado reagente precisa ser avaliado conforme o protocolo diagnóstico de cada infecção. A equipe poderá solicitar exames complementares, explicar o significado do resultado e iniciar ou encaminhar o cuidado. Um resultado não reagente deve ser interpretado levando em conta a janela diagnóstica, novas exposições e o tipo de exame.",
+      },
+      {
+        title: "Autoteste de HIV: praticidade e privacidade",
+        text: "O autoteste permite realizar a coleta e a leitura conforme as instruções do produto, em ambiente reservado. Se o resultado for reagente, procure uma unidade de saúde para confirmar o resultado pelo fluxo diagnóstico. Se for inválido, siga as orientações da embalagem e procure ajuda ou repita com um novo teste. O autoteste não detecta todas as outras ISTs.",
+      },
+      {
+        title: "Exposição recente: não espere o resultado ou a janela",
+        text: "Se houve uma possível exposição ao HIV, procure atendimento imediatamente para avaliação da PEP, que deve ser iniciada em até 72 horas quando indicada. A testagem faz parte do atendimento, mas não deve atrasar a busca por avaliação. A equipe também avaliará outras medidas de prevenção necessárias.",
+      },
+      {
+        title: "Onde fazer o teste pelo SUS?",
+        text: "Procure uma Unidade Básica de Saúde (UBS) ou um Centro de Testagem e Aconselhamento (CTA). A oferta e os horários podem variar conforme o serviço. A testagem deve ser acolhedora e respeitar sua privacidade. Na área de atendimento do Conecta Vermelho, você pode consultar serviços e informações para organizar sua ida.",
+      },
+      {
+        title: "O cuidado continua depois do exame",
+        text: "Se for identificado HIV, sífilis ou hepatite, o SUS oferece encaminhamento e cuidados conforme a condição. O acompanhamento de saúde também ajuda a manter as vacinas em dia, conversar sobre preservativos, PrEP e outras estratégias. Você não precisa enfrentar esse processo sozinho.",
       },
     ],
   },
@@ -426,22 +449,46 @@ export const articles: Article[] = [
   },
   {
     slug: "consentimento",
-    title: "Saúde sexual, respeito e autonomia",
+    title: "Direitos e acesso à saúde",
     category: "Saúde sexual",
-    summary: "Cuidar também é respeitar escolhas, limites e a diversidade.",
-    source: "https://www.who.int/health-topics/sexual-health",
+    summary: "Conheça seus direitos no SUS, o acesso à prevenção e ao tratamento, a importância do consentimento e os canais para buscar ajuda.",
+    source: "https://www.gov.br/saude/pt-br/sus/sus",
     sections: [
       {
-        title: "Consentimento e limites",
-        text: "Consentimento é uma decisão livre, informada e que pode ser retirada. Pressão, coerção e violência não fazem parte de relações saudáveis. Toda pessoa tem direito a respeito e autonomia sobre seu corpo.",
+        title: "Saúde é um direito de todas as pessoas",
+        text: "O SUS garante acesso universal e gratuito às ações e serviços de saúde. Isso inclui promoção da saúde, prevenção, exames, tratamento e acompanhamento conforme as necessidades e a organização da rede. Ninguém deve ser tratado de forma inferior por sua orientação sexual, identidade de gênero, raça, deficiência, idade ou condição de saúde.",
       },
       {
-        title: "Contracepção não é prevenção de ISTs",
-        text: "Pílulas, DIU e outros métodos contraceptivos não previnem ISTs. Preservativos e prevenção combinada oferecem estratégias específicas; converse com uma equipe de saúde sobre suas opções.",
+        title: "Quais serviços estão disponíveis?",
+        text: "A rede pública oferece preservativos, testes para HIV, sífilis e hepatites B e C, vacinas conforme o calendário, PrEP e PEP quando indicadas, tratamento do HIV e cuidados para outras ISTs. A unidade de saúde orienta sobre a disponibilidade e os fluxos de atendimento de cada serviço.",
       },
       {
-        title: "Cuidado inclusivo",
-        text: "Pessoas de todas as orientações sexuais e identidades de gênero têm direito à saúde sem discriminação. Comunicação, acesso à informação e acolhimento são parte do cuidado.",
+        title: "Onde começar?",
+        text: "A Unidade Básica de Saúde (UBS) é uma das principais portas de entrada do SUS. Centros de Testagem e Aconselhamento (CTA) oferecem testagem e orientação; serviços especializados, como os SAE, acompanham pessoas com HIV conforme a rede local. Em uma exposição recente ao HIV, procure atendimento sem demora para avaliar a PEP.",
+      },
+      {
+        title: "Atendimento respeitoso e acessível",
+        text: "Você tem direito a ser ouvido, fazer perguntas e receber explicações compreensíveis sobre exames, opções de tratamento, riscos e benefícios. Solicite recursos de acessibilidade e respeito ao seu nome social quando necessário. O atendimento deve acolher a diversidade e preservar a dignidade de cada pessoa.",
+      },
+      {
+        title: "Privacidade e sigilo",
+        text: "Informações sobre exames e diagnósticos são dados sensíveis. A Lei nº 14.289/2022 estabelece proteção específica ao sigilo de pessoas vivendo com HIV e outras condições previstas na norma, com as exceções legais. Converse com a equipe em ambiente reservado e procure orientação se identificar divulgação indevida.",
+      },
+      {
+        title: "Consentimento e autonomia",
+        text: "Consentir significa decidir livremente, com informação e sem coerção. Na vida sexual, qualquer pessoa pode recusar uma prática ou mudar de ideia, mesmo depois de ter concordado. Pressão, ameaça e violência não são aceitáveis. Em situações de violência sexual, procure atendimento de saúde imediatamente para receber acolhimento e avaliar medidas preventivas.",
+      },
+      {
+        title: "Direitos sexuais e reprodutivos",
+        text: "Toda pessoa pode receber informações para tomar decisões sobre sexualidade, contracepção e planejamento reprodutivo, respeitando a legislação e as orientações de saúde. Métodos contraceptivos como pílulas e DIU ajudam a prevenir gravidez, mas não protegem contra ISTs. Converse com a equipe sobre prevenção combinada.",
+      },
+      {
+        title: "Se um direito for desrespeitado",
+        text: "Caso tenha dificuldade de acesso, falta de respeito ou discriminação, procure a coordenação do serviço ou a ouvidoria de saúde do município. A Ouvidoria-Geral do SUS recebe manifestações pelo Disque Saúde 136 e por seus canais oficiais. Se necessário, também é possível procurar orientação jurídica ou outros órgãos competentes.",
+      },
+      {
+        title: "Informação e participação",
+        text: "Você pode acompanhar seu cuidado, pedir esclarecimentos sobre encaminhamentos e levar anotações de dúvidas às consultas. Uma rede de saúde acessível depende da participação das pessoas. Use informações confiáveis e procure os serviços oficiais quando precisar de atendimento.",
       },
     ],
   },
@@ -482,33 +529,89 @@ export const articles: Article[] = [
     slug: "transmissao-vertical",
     title: "Prevenção da transmissão vertical",
     category: "Prevenção",
-    summary: "Pré-natal, testagem e acompanhamento protegem gestantes e bebês.",
-    source: sources.prevention,
+    summary: "Conheça os cuidados antes da gravidez, no pré-natal, no parto e após o nascimento para proteger a saúde da pessoa gestante e do bebê.",
+    source: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/prevencao-a-transmissao-vertical",
     sections: [
       {
-        title: "Cuidado durante a gestação",
-        text: "Algumas infecções podem ser transmitidas durante gestação, parto ou amamentação. Pré-natal, testagem e tratamento quando indicado ajudam a reduzir esse risco.",
+        title: "O que é transmissão vertical?",
+        text: "É quando uma infecção passa da pessoa gestante para o bebê durante a gravidez, no nascimento ou, em determinadas infecções, pela amamentação. HIV, sífilis e hepatites virais estão entre as condições que merecem atenção. O risco varia conforme a infecção, e o acompanhamento adequado permite adotar medidas específicas de proteção.",
       },
       {
-        title: "Orientações individuais são essenciais",
-        text: "A equipe define medidas conforme a infecção e a situação clínica. Decisões sobre parto, medicamentos e amamentação exigem acompanhamento profissional.",
+        title: "Planejamento reprodutivo e início do pré-natal",
+        text: "Quem deseja engravidar pode procurar a UBS para conversar sobre planejamento reprodutivo, atualizar vacinas e realizar exames. Iniciar o pré-natal assim que a gravidez for confirmada facilita a identificação de problemas e a organização dos cuidados até o pós-parto. Pessoas vivendo com HIV podem planejar uma gravidez com acompanhamento especializado.",
+      },
+      {
+        title: "Testagem durante a gestação",
+        text: "No início do pré-natal, são oferecidos testes para HIV, sífilis e hepatites B e C. HIV e sífilis devem ser investigados novamente no final da gravidez, e a maternidade realiza os exames indicados no parto. Novas exposições podem exigir reavaliação em outros momentos. As parcerias sexuais também devem ser orientadas sobre exames e tratamento.",
+      },
+      {
+        title: "HIV: tratamento protege a pessoa gestante e o bebê",
+        text: "O tratamento antirretroviral, com monitoramento da carga viral, reduz muito o risco de transmissão ao bebê. A equipe de saúde avalia o esquema de tratamento e acompanha a gestação. A forma de parto e os cuidados necessários dependem da situação clínica. Não interrompa o tratamento sem orientação.",
+      },
+      {
+        title: "Sífilis na gestação",
+        text: "A sífilis pode causar complicações graves para a gravidez e para o bebê quando não tratada. O diagnóstico precoce permite iniciar o tratamento indicado, que no pré-natal é feito com penicilina benzatina conforme o protocolo. O acompanhamento dos exames e o cuidado das parcerias são importantes para impedir reinfecção.",
+      },
+      {
+        title: "Hepatites B e C: cuidados específicos",
+        text: "O pré-natal permite identificar as hepatites virais e avaliar medidas próprias de cada uma. Na hepatite B, a equipe pode indicar tratamento preventivo na gestação; a vacinação do bebê ao nascer e a imunoglobulina específica, quando indicada, são medidas importantes. A hepatite C exige acompanhamento da pessoa gestante e do bebê conforme o protocolo.",
+      },
+      {
+        title: "O momento do parto e os cuidados com o recém-nascido",
+        text: "A maternidade verifica os exames e o histórico de saúde, organiza as medidas preventivas necessárias e encaminha o bebê para acompanhamento. Recém-nascidos expostos ao HIV recebem medicamentos preventivos conforme avaliação e precisam de exames específicos. Um exame materno positivo não significa automaticamente que o bebê tenha adquirido a infecção.",
+      },
+      {
+        title: "Amamentação e pós-parto",
+        text: "No Brasil, o Ministério da Saúde orienta que pessoas vivendo com HIV não amamentem, mesmo com carga viral indetectável. O SUS disponibiliza fórmula infantil para esses bebês conforme as orientações do serviço. O conceito I = I se refere à transmissão sexual e não deve ser aplicado à amamentação. Continue o acompanhamento da pessoa gestante após o parto e cumpra as consultas do bebê.",
+      },
+      {
+        title: "Onde buscar ajuda?",
+        text: "A UBS é a porta de entrada para o pré-natal e pode encaminhar para serviços especializados quando necessário. Leve os registros de exames, vacinação e acompanhamento disponíveis. O SUS oferece os recursos para prevenir a transmissão vertical. O cuidado deve ser feito com respeito, sem julgamentos e sem culpabilizar a família.",
       },
     ],
   },
   {
     slug: "direitos",
-    title: "Direitos, acolhimento e combate ao preconceito",
+    title: "Redução do estigma e do preconceito",
     category: "Direitos",
-    summary: "Saúde é um direito. Ninguém deve ser reduzido a um diagnóstico.",
-    source: sources.hiv,
+    summary: "Informação, empatia e respeito ajudam a diminuir a discriminação e a construir uma sociedade que acolhe pessoas vivendo com HIV e outras ISTs.",
+    source: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/direitos-das-pessoas-que-vivem-com-hiv-aids/direitos-das-pessoas-que-vivem-com-hiv-aids",
     sections: [
       {
-        title: "Cuidado sem discriminação",
-        text: "Acesso à saúde, dignidade, privacidade e sigilo são fundamentais. O diagnóstico de HIV não define uma pessoa. A transmissão não ocorre em abraços, conversas ou convivência cotidiana.",
+        title: "O que é estigma?",
+        text: "Estigma é a atribuição de rótulos negativos a uma pessoa ou grupo. Quando esses rótulos resultam em exclusão, tratamento desigual ou humilhação, há discriminação. Em relação ao HIV e às ISTs, a desinformação e os julgamentos sobre a sexualidade ainda criam barreiras para a convivência e o acesso à saúde.",
       },
       {
-        title: "Saúde emocional e vínculos",
-        text: "Uma rede de apoio e o acompanhamento de saúde podem ajudar a lidar com estigma e dificuldades emocionais. Procure acolhimento na rede pública. Informação e respeito fortalecem a inclusão.",
+        title: "HIV não define uma pessoa",
+        text: "Uma pessoa é muito mais do que sua condição de saúde. Com tratamento e acompanhamento, pessoas vivendo com HIV podem estudar, trabalhar, construir vínculos afetivos e realizar seus projetos. Infecções não são sinais de caráter, culpa ou merecimento.",
+      },
+      {
+        title: "Convivência não transmite HIV",
+        text: "Abraçar, apertar as mãos, compartilhar refeições, estudar ou trabalhar ao lado de alguém vivendo com HIV são situações de convivência que não transmitem o vírus. Recusar contato cotidiano por medo reforça um preconceito sem fundamento científico.",
+      },
+      {
+        title: "Conhecimento combate o medo",
+        text: "O tratamento do HIV permite alcançar e manter a carga viral indetectável. Quando essa condição é mantida com tratamento e acompanhamento, não há transmissão sexual do HIV (I = I). A informação deve ser usada para promover cuidado e respeito, nunca para julgar quem ainda não alcançou a supressão viral.",
+      },
+      {
+        title: "A linguagem também importa",
+        text: "Prefira expressões como pessoa vivendo com HIV, em vez de reduzir alguém ao diagnóstico ou usar rótulos ofensivos. Evite piadas sobre ISTs, culpabilização e perguntas invasivas. Ao ouvir desinformação, corrija com respeito e procure fontes oficiais.",
+      },
+      {
+        title: "Como acolher alguém que compartilha um diagnóstico",
+        text: "Escute sem interromper, respeite o tempo da pessoa e pergunte de que apoio ela precisa. Não divulgue informações de saúde ou resultados de exames sem consentimento, observadas as hipóteses legais de sigilo. Se a pessoa desejar, ofereça apoio para buscar atendimento, sem impor decisões.",
+      },
+      {
+        title: "Saúde mental e rede de apoio",
+        text: "Medo de rejeição e discriminação podem dificultar a testagem, o tratamento e a convivência. Uma rede de apoio, grupos comunitários e profissionais de saúde podem ajudar. Procurar acolhimento psicológico ou social é parte legítima do cuidado.",
+      },
+      {
+        title: "Discriminação não é aceitável",
+        text: "A Lei nº 12.984/2014 estabelece como crime determinadas práticas discriminatórias contra pessoas vivendo com HIV ou aids, como negar emprego, excluir no ambiente escolar ou recusar atendimento de saúde por causa dessa condição. Se você sofrer discriminação, registre o ocorrido de forma segura e busque orientação nos canais competentes.",
+      },
+      {
+        title: "Seu papel na mudança",
+        text: "Não compartilhe boatos, preserve a privacidade das pessoas e não associe uma IST a determinado grupo social. Incentive a prevenção e a testagem sem julgamentos. Na escola, no trabalho e nos serviços de saúde, atitudes cotidianas de inclusão fazem diferença.",
       },
     ],
   },
@@ -530,8 +633,8 @@ export const preventionMethods = [
   { slug: "testagem", title: "Testagem regular", description: "Conhecer para cuidar, com sigilo." },
   {
     slug: "indetectavel",
-    title: "Tratamento e acompanhamento",
-    description: "Qualidade de vida e prevenção.",
+    title: "Indetectável = Intransmissível",
+    description: "Tratamento, qualidade de vida e prevenção do HIV.",
   },
   {
     slug: "transmissao-vertical",

@@ -60,6 +60,60 @@ function ExternalGuide({ source }: { source: string }) {
     </section>
   );
 }
+const articleReferences: Record<string, [string, string][]> = {
+  "testagem": [
+    [
+      "Diagnóstico e testagem do HIV",
+      "https://www.gov.br/aids/pt-br/assuntos/hiv-aids/diagnostico"
+    ],
+    [
+      "Testes para HIV, sífilis e hepatites",
+      "https://www.gov.br/aids/pt-br/assuntos/prevencao-combinada/diagnosticar-e-tratar-as-pessoas-com-ist-e-hv"
+    ]
+  ],
+  "transmissao-vertical": [
+    [
+      "Prevenção da transmissão vertical",
+      "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/prevencao-a-transmissao-vertical"
+    ],
+    [
+      "Cuidados antes, durante e após o parto",
+      "https://www.gov.br/aids/pt-br/assuntos/transmissao-vertical"
+    ]
+  ],
+  "direitos": [
+    [
+      "Direitos das pessoas vivendo com HIV",
+      "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/direitos-das-pessoas-que-vivem-com-hiv-aids/direitos-das-pessoas-que-vivem-com-hiv-aids"
+    ],
+    [
+      "Lei de combate à discriminação (Lei nº 12.984/2014)",
+      "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12984.htm"
+    ],
+    [
+      "Tratamento como prevenção (I = I)",
+      "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/tratamento-como-prevencao"
+    ]
+  ],
+  "consentimento": [
+    [
+      "Direitos das pessoas usuárias do SUS",
+      "https://www.gov.br/saude/pt-br/sus/sus"
+    ],
+    [
+      "Lei de proteção do sigilo (Lei nº 14.289/2022)",
+      "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14289.htm"
+    ],
+    [
+      "Canais de atendimento e Ouvidoria do SUS",
+      "https://www.gov.br/saude/pt-br/canais-de-atendimento"
+    ],
+    [
+      "Contracepção e saúde reprodutiva",
+      "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/saude-sexual-e-reprodutiva/contracepcao/contracepcao/"
+    ]
+  ]
+};
 function Page() {
   const a = Route.useLoaderData();
   return (
@@ -129,6 +183,22 @@ function Page() {
         </section>
       )}
       {a.slug === "preservativo-externo" && <ExternalGuide source={a.source} />}
+      {a.slug === "testagem" && (
+        <section className="my-6 rounded-2xl border border-primary/20 bg-card p-5 sm:p-6" aria-labelledby="buscar-testagem">
+          <h2 id="buscar-testagem" className="text-2xl font-bold">Onde fazer a testagem?</h2>
+          <p className="mt-2 leading-relaxed">Encontre unidades do SUS e Centros de Testagem e Aconselhamento na área de atendimento do Conecta Vermelho.</p>
+          <Link
+            to="/atendimento"
+            className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
+          >
+            Buscar atendimento para testagem
+          </Link>
+          <p className="mt-4 text-sm leading-relaxed">
+            Possível exposição recente ao HIV? Procure um serviço de saúde imediatamente.
+            {" "}<Link to="/conteudo/$slug" params={{ slug: "pep" }} className="text-link">Saiba mais sobre a PEP.</Link>
+          </p>
+        </section>
+      )}
       <div className="my-5 flex items-center justify-between">
         <ReadMeta />
         
@@ -170,6 +240,18 @@ function Page() {
             <li>
               <a className="text-link" href="https://www.gov.br/saude/pt-br/vacinacao/calendario" target="_blank" rel="noopener noreferrer">Calendário Nacional de Vacinação</a>
             </li>
+          </ul>
+        </section>
+      )}
+      {articleReferences[a.slug] && (
+        <section className="my-6 rounded-2xl border bg-card p-5">
+          <h2 className="text-xl font-bold">Fontes oficiais para consulta</h2>
+          <ul className="mt-3 space-y-3">
+            {articleReferences[a.slug].map(([label, href]) => (
+              <li key={href}>
+                <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+              </li>
+            ))}
           </ul>
         </section>
       )}
