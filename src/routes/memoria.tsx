@@ -38,7 +38,7 @@ function Page(){
  {c.id==="presente" && <Foto id="presente"/>}
  {c.id==="memoria" && <Foto id="memorial"/>}
  {c.id==="sus" && <Foto id="mobilizacao-brasil"/>}
- {c.id==="pessoas" && <div className="grid gap-4 sm:grid-cols-2">{memoriaPessoas.map(p=><article key={p.nome} className="rounded-xl border p-4 space-y-3">{p.nome==="Larry Kramer" && <Foto id="larry-kramer"/>}{p.nome==="Betinho" && <Foto id="betinho"/>}{p.nome==="Princesa Diana" && <Foto id="diana"/>}<h3 className="text-xl font-bold">{p.nome}</h3><p className="leading-relaxed">{p.descricao}</p><a href={p.acervo} className="underline text-sm">Consultar acervo fotográfico</a></article>)}</div>}
+ {c.id==="pessoas" && <div className="grid gap-4 sm:grid-cols-2">{memoriaPessoas.map(p=><article key={p.nome} className="rounded-xl border p-4 space-y-3">{p.nome==="Larry Kramer" && <Foto id="larry-kramer"/>}{p.nome==="Betinho" && <Foto id="betinho"/>}{p.nome==="Cazuza" && <Foto id="cazuza"/>}{p.nome==="Princesa Diana" && <Foto id="diana"/>}<h3 className="text-xl font-bold">{p.nome}</h3><p className="leading-relaxed">{p.descricao}</p><a href={p.acervo} className="underline text-sm">Consultar acervo fotográfico</a></article>)}</div>}
  </section>)}
  <section className="rounded-2xl border bg-card p-5 space-y-3"><h2 className="text-xl font-bold">Fontes e referências</h2><ul className="space-y-2">{memoriaFontes.map(f=><li key={f.url}><a href={f.url} className="underline">{f.titulo}</a></li>)}</ul></section>
  </div>;
