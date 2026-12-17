@@ -30,7 +30,7 @@ function Page() {
         title="Central de ISTs"
         description="Explore informações educativas sobre ISTs, diagnóstico, tratamento e prevenção. A AIDS é uma condição decorrente da infecção pelo HIV, não uma IST distinta."
       />
-      <section className="mb-10 rounded-3xl bg-campaign p-6 text-white md:p-10">
+      <section id="hiv-e-aids" className="mb-10 scroll-mt-28 rounded-3xl bg-campaign p-6 text-white md:p-10">
         <span className="eyebrow">DESTAQUE • HIV E AIDS</span>
         <h2 className="my-4 text-3xl font-bold">HIV e AIDS não são a mesma coisa.</h2>
         <p className="mb-6 max-w-3xl">
@@ -56,7 +56,7 @@ function Page() {
             ))}
         </div>
       </section>
-      <section className="mb-10">
+      <section id="explorar-ists" className="mb-10 scroll-mt-28">
         <SectionHeading
           title="Explore todos os temas"
           description="Pesquise pelo nome ou agente causador e filtre por categoria."

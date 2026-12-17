@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, HeartPulse, ShieldCheck, MapPin, Clock, BookOpen, Pill, Shield, Syringe, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, HeartPulse, ShieldCheck, MapPin, Clock, BookOpen, Pill, Shield, Syringe, ChevronRight, Stethoscope, BookOpenCheck, Microscope, UsersRound } from "lucide-react";
 import heroImage from "@/assets/hero-conecta.jpg";
 
 const topics = [
@@ -33,7 +33,42 @@ export function HomePage() {
  </div>
  <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
  </section>
- <section className="editorial-feature"><div><span className="editorial-kicker">CUIDADO CONTÍNUO</span><h2>Viver bem com HIV</h2><p>Informações sobre tratamento, acompanhamento e qualidade de vida. Conhecimento para cuidar de si e combater o preconceito.</p><Link to="/ists/$slug" params={{slug:"hiv"}}>Entenda o HIV <ArrowUpRight size={18} aria-hidden="true"/></Link></div><HeartPulse className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.2}/></section>
+ <section className="editorial-feature" aria-labelledby="home-cuidado">
+  <div>
+   <span className="editorial-kicker">CUIDADO CONTÍNUO</span>
+   <h2 id="home-cuidado">Viver bem com HIV</h2>
+   <p>Informações sobre tratamento, acompanhamento e qualidade de vida. Conhecimento para cuidar de si e combater o preconceito.</p>
+   <Link to="/ists/$slug" params={{slug:"hiv"}}>Entenda o HIV <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <Stethoscope className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
+ <section className="editorial-feature" aria-labelledby="home-hiv-aids">
+  <div>
+   <span className="editorial-kicker">INFORMAÇÃO ESSENCIAL</span>
+   <h2 id="home-hiv-aids">Diferenças entre HIV e AIDS</h2>
+   <p>HIV é o vírus que afeta o sistema imunológico. A AIDS é a fase avançada da infecção pelo HIV. Com tratamento adequado, é possível evitar essa evolução.</p>
+   <Link to="/hiv" hash="hiv-e-aids">Entenda a diferença <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <BookOpenCheck className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
+ <section className="editorial-feature" aria-labelledby="home-ists">
+  <div>
+   <span className="editorial-kicker">SAÚDE SEXUAL</span>
+   <h2 id="home-ists">Conheça as ISTs</h2>
+   <p>Sífilis, gonorreia, clamídia, HPV e outras infecções sexualmente transmissíveis nem sempre apresentam sintomas. Saiba como se prevenir, reconhecer sinais de alerta e buscar testagem e tratamento.</p>
+   <Link to="/hiv" hash="explorar-ists">Explorar a Central de ISTs <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <Microscope className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
+ <section className="editorial-feature" aria-labelledby="home-estigma">
+  <div>
+   <span className="editorial-kicker">ACOLHIMENTO E RESPEITO</span>
+   <h2 id="home-estigma">Combata o estigma e o preconceito</h2>
+   <p>HIV e outras ISTs não definem uma pessoa. A discriminação pode afastar pessoas da testagem e do tratamento. Informação, empatia e respeito tornam o cuidado mais acessível para todos.</p>
+   <Link to="/conteudo/$slug" params={{slug:"direitos"}}>Saiba como combater o preconceito <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <UsersRound className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.45}/>
+ </section>
  <section className="editorial-reading" aria-labelledby="guia-saude">
  <div className="editorial-section-head">
  <div>
