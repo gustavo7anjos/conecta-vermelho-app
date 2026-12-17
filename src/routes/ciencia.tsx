@@ -17,9 +17,9 @@ const milestones = [
   { value: "78%", label: "com acesso à terapia antirretroviral", detail: "Entre todas as pessoas vivendo com HIV no mundo (59–94%).", icon: ShieldCheck },
 ];
 const care = [
-  { value: 88, title: "Diagnóstico", description: "Das pessoas vivendo com HIV, 88% conheciam seu diagnóstico.", interval: "67–>98%" },
-  { value: 89, title: "Tratamento", description: "Entre as pessoas diagnosticadas, 89% estavam em tratamento.", interval: "67–>98%" },
-  { value: 95, title: "Supressão viral", description: "Entre as pessoas em tratamento, 95% tinham supressão viral.", interval: "72–>98%" },
+  { value: 88, title: "Conhecer o diagnóstico", description: "A cada 100 pessoas vivendo com HIV, aproximadamente 88 sabem que têm o vírus.", interval: "67–>98%", icon: Activity },
+  { value: 89, title: "Receber tratamento", description: "A cada 100 pessoas que sabem que vivem com HIV, aproximadamente 89 recebem tratamento.", interval: "67–>98%", icon: HeartHandshake },
+  { value: 95, title: "Manter o vírus sob controle", description: "A cada 100 pessoas em tratamento, aproximadamente 95 apresentam uma quantidade muito baixa de HIV no sangue (supressão viral).", interval: "72–>98%", icon: ShieldCheck },
 ];
 
 function SciencePage() {
@@ -85,24 +85,40 @@ function SciencePage() {
         </div>
       </section>
       <section aria-labelledby="care-title" className="mb-8 rounded-2xl border bg-card p-5 md:p-7">
-        <h2 id="care-title" className="text-2xl font-bold">Caminhos do cuidado</h2>
-        <p className="mb-5 mt-2">A meta internacional 95–95–95 busca ampliar o diagnóstico, o tratamento e a supressão viral. Veja os resultados globais de 2025 para cada etapa.</p>
-        <div className="grid gap-5 md:grid-cols-3">
-          {care.map((item) => (
-            <article key={item.title} className="min-w-0">
-              <h3 className="font-semibold">{item.title}</h3>
-              <p className="my-2 text-3xl font-bold text-primary">{item.value}%</p>
-              <div className="relative h-3 rounded-full bg-muted" aria-hidden="true">
-                <div className="h-full rounded-full bg-primary" style={{ width: item.value + "%" }} />
-                <span className="absolute inset-y-0 border-l-2 border-foreground" style={{ left: "95%" }} />
-              </div>
-              <p className="mt-2 text-sm">{item.description}</p>
-              <p className="mt-1 text-xs text-muted-foreground">Intervalo estimado: {item.interval}</p>
-            </article>
+        <h2 id="care-title" className="text-2xl font-bold">Do diagnóstico à qualidade de vida</h2>
+        <p className="mb-5 mt-2">A meta mundial 95–95–95 busca garantir que cada vez mais pessoas vivendo com HIV conheçam seu diagnóstico, recebam tratamento e consigam controlar o vírus.</p>
+        <p className="mb-4 text-xs font-bold uppercase tracking-wider text-primary">Resultados mundiais de 2025</p>
+        <div className="mx-auto max-w-3xl space-y-3">
+          {care.map(({icon: Icon, ...item}, index) => (
+            <div key={item.title}>
+              {index > 0 && <div className="mb-3 text-center text-xl text-muted-foreground" aria-hidden="true">↓</div>}
+              <article className="rounded-2xl border bg-background p-5">
+                <h3 className="flex items-center gap-3 font-bold"><Icon size={24} className="shrink-0 text-primary" aria-hidden="true"/>{index+1}. {item.title}</h3>
+                <p className="my-3 text-3xl font-bold text-primary">{item.value}%</p>
+                <div className="h-3 overflow-hidden rounded-full bg-muted" aria-hidden="true"><div className="h-full rounded-full bg-primary" style={{width:item.value+"%"}}/></div>
+                <p className="mt-3 leading-relaxed">{item.description}</p>
+              </article>
+            </div>
           ))}
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">Cada etapa tem uma população de referência diferente. Os percentuais não devem ser somados. A marca no gráfico representa a meta de 95%.</p>
-        <div className="mt-4"><OfficialLink href={scienceSources.statistics}>Ver estatísticas do UNAIDS Brasil</OfficialLink></div>
+        <div className="mt-6 border-t pt-5">
+          <h3 className="text-xl font-bold">O que ainda precisamos conquistar?</h3>
+          <p className="mt-2 leading-relaxed">Ampliar o acesso à testagem e ao tratamento, combater o preconceito e garantir que todas as pessoas vivendo com HIV tenham acesso a uma vida digna e saudável.</p>
+        </div>
+        <div className="mt-6 rounded-2xl border bg-background p-5">
+          <h3 className="text-xl font-bold">Por que a meta se chama 95–95–95?</h3>
+          <p className="mt-2 mb-5">Imagine um grupo de 100 pessoas vivendo com HIV. Aplicando os percentuais mundiais de 2025, teríamos aproximadamente:</p>
+          <div className="space-y-4">
+            {[{value:100,label:"Pessoas vivendo com HIV"},{value:88,label:"Conhecem seu diagnóstico"},{value:78,label:"Recebem tratamento"},{value:74,label:"Mantêm o vírus sob controle"}].map(item=>(
+              <div key={item.label}><div className="mb-1 flex items-baseline justify-between gap-3"><span>{item.label}</span><strong className="tabular-nums">{item.value}</strong></div><div className="h-5 overflow-hidden rounded-md bg-muted" aria-hidden="true"><div className="h-full rounded-md bg-primary" style={{width:item.value+"%"}}/></div></div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">Exemplo ilustrativo com valores arredondados.</p>
+          <p className="mt-4 leading-relaxed">A meta é que 95% das pessoas vivendo com HIV conheçam seu diagnóstico, 95% das diagnosticadas recebam tratamento e 95% das pessoas em tratamento alcancem a supressão viral. As porcentagens não devem ser somadas.</p>
+        </div>
+        <details className="mt-5 rounded-xl border p-4"><summary className="cursor-pointer font-semibold">Entenda os dados</summary><p className="mt-3 text-sm">Os intervalos abaixo representam a incerteza das estimativas. O símbolo &gt; significa “maior que”. Cada etapa usa uma população de referência diferente.</p><ul className="mt-3 space-y-2 text-sm">{care.map(item=><li key={item.title}>{item.title}: {item.interval}%</li>)}</ul></details>
+        <p className="mt-5 text-sm text-muted-foreground">Fonte: UNAIDS — estimativas mundiais de 2025.</p>
+        <div className="mt-3"><OfficialLink href={scienceSources.statistics}>Consultar dados oficiais</OfficialLink></div>
       </section>
       <section aria-labelledby="brazil-title" className="mb-8">
         <h2 id="brazil-title" className="mb-2 text-2xl font-bold">O cuidado no Brasil</h2>
