@@ -1,3 +1,4 @@
+import heroImage from "@/assets/hero-conecta.jpg";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeading } from "@/components/conecta/common";
@@ -24,6 +25,19 @@ const marcos = [
  {ano:"1996",titulo:"Uma conquista brasileira",texto:"A Lei nº 9.313 garantiu a distribuição gratuita de medicamentos para o tratamento pelo sistema público de saúde.",foto:"mobilizacao-brasil"},
  {ano:"Hoje",titulo:"A luta continua",texto:"O tratamento eficaz permite uma vida longa e saudável. Informação, prevenção, acesso à saúde e combate ao preconceito continuam essenciais.",foto:"presente"},
 ];
+function BannerContinua(){
+ return <section className="editorial-hero" aria-label="Dezembro Vermelho — a luta continua">
+ <div className="editorial-hero-copy" style={{gridColumn:"1 / -1",width:"100%",minWidth:0,containerType:"inline-size"}}>
+ <div style={{fontFamily:"Montserrat, Arial, sans-serif",color:"#e5dfc5"}}>
+ <span className="editorial-kicker editorial-hero-kicker" style={{display:"block",width:"fit-content",maxWidth:"100%",marginLeft:"min(18%, 150px)",color:"#ff864b",lineHeight:1.15,fontWeight:800,letterSpacing:".035em",fontSize:"clamp(.7rem, 2.25cqi, 1.15rem)"}}>MÊS DE CONSCIENTIZAÇÃO<br/>E ENFRENTAMENTO AO HIV,<br/>AIDS, ISTS E ESTIGMAS.</span>
+ <h3 style={{fontFamily:"inherit",lineHeight:.94,letterSpacing:".015em",margin:"14px 0 18px",color:"inherit"}}>
+ <span className="editorial-hero-month" style={{display:"block",fontWeight:100,fontSize:"clamp(1.4rem, 11.5cqi, 5.7rem)",whiteSpace:"nowrap"}}>DEZEMBRO</span>
+ <span className="editorial-hero-color" style={{display:"block",fontWeight:900,fontSize:"clamp(1.5rem, 12.5cqi, 6.2rem)",letterSpacing:"-.025em",whiteSpace:"nowrap"}}>VERMELHO</span>
+ </h3>
+ <p className="editorial-hero-tagline" style={{fontWeight:700,color:"#e5dfc5",lineHeight:1.35,fontSize:"clamp(.85rem, 2.5cqi, 1.2rem)",marginLeft:"min(48%, 380px)"}}>Informação, prevenção<br/>e cuidado salvam vidas.</p>
+ </div></div><img src={heroImage} alt="" loading="lazy"/>
+ </section>;
+}
 function LinhaDoTempo(){
  const [ativo,setAtivo]=useState(0);
  const marco=marcos[ativo];
@@ -34,7 +48,7 @@ function LinhaDoTempo(){
  <div role="group" aria-label="Marcos históricos" className="flex flex-wrap gap-2">{marcos.map((m,i)=><button key={m.ano} type="button" aria-pressed={ativo===i} aria-controls="marco-historico" onClick={()=>setAtivo(i)} className={"rounded-full border px-4 py-2 font-semibold focus-visible:outline focus-visible:outline-2 "+(ativo===i?"bg-rose-800 text-white border-rose-800":"bg-card hover:bg-muted")}>{m.ano}</button>)}</div>
  <div id="marco-historico" className="rounded-xl border-l-4 border-rose-700 bg-muted/40 p-5 space-y-3">
  <div aria-live="polite" aria-atomic="true"><p className="text-4xl font-bold text-rose-700 dark:text-rose-300">{marco.ano}</p><h3 className="mt-2 text-xl font-bold">{marco.titulo}</h3><p className="mt-2 leading-relaxed">{marco.texto}</p></div>
- {marco.foto && <Foto id={marco.foto}/>}
+ {marco.ano==="Hoje" ? <BannerContinua/> : marco.foto && <Foto id={marco.foto}/>}
  </div>
  <div className="flex items-center justify-between gap-2"><button type="button" disabled={ativo===0} onClick={()=>setAtivo(i=>Math.max(0,i-1))} className="rounded-xl border px-3 py-2 disabled:opacity-40">← Anterior</button><span className="text-sm text-muted-foreground">{ativo+1} de {marcos.length}</span><button type="button" disabled={ativo===marcos.length-1} onClick={()=>setAtivo(i=>Math.min(marcos.length-1,i+1))} className="rounded-xl border px-3 py-2 disabled:opacity-40">Próximo →</button></div>
  </section>;
@@ -60,7 +74,7 @@ function Page(){
  {c.id==="origens" && <Foto id="origens"/>}
  {c.id==="estigma" && <Foto id="campanha"/>}
  {c.id==="resistencia" && <Foto id="act-up"/>}
- {c.id==="presente" && <Foto id="presente"/>}
+ {c.id==="presente" && <BannerContinua/>}
  {c.id==="memoria" && <Foto id="memorial"/>}
  {c.id==="sus" && <Foto id="mobilizacao-brasil"/>}
  {c.id==="pessoas" && <div className="grid gap-4 sm:grid-cols-2">{memoriaPessoas.map(p=><article key={p.nome} className="rounded-xl border p-4 space-y-3">{p.nome==="Larry Kramer" && <Foto id="larry-kramer"/>}{p.nome==="Betinho" && <Foto id="betinho"/>}{p.nome==="Cazuza" && <Foto id="cazuza"/>}{p.nome==="Princesa Diana" && <Foto id="diana"/>}<h3 className="text-xl font-bold">{p.nome}</h3><p className="leading-relaxed">{p.descricao}</p><a href={p.acervo} className="underline text-sm">Consultar acervo fotográfico</a></article>)}</div>}
