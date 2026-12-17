@@ -17,6 +17,49 @@ function ArticleArt({name,title}:{name:string;title:string}) {
  const [failed,setFailed]=useState(false);
  return failed?null:<figure className="my-6"><img src={"/feed/"+name+".webp"} alt={"Material educativo: "+title} className="mx-auto block h-auto w-full max-w-md rounded-xl" loading="lazy" onError={()=>setFailed(true)}/><figcaption className="mt-2 text-center text-sm text-muted-foreground">Ilustração educativa — Conecta Vermelho</figcaption></figure>;
 }
+function ExternalGuide({ source }: { source: string }) {
+  const [failed, setFailed] = useState(false);
+  const imageUrl = "/feed/guia-preservativo-externo.png";
+  return (
+    <section aria-labelledby="guia-externo" className="my-6 rounded-2xl border bg-card p-4 sm:p-6">
+      <h2 id="guia-externo" className="mb-4 text-2xl font-bold">Guia visual</h2>
+      <figure className="mx-auto max-w-[719px]">
+        {failed ? (
+          <div className="flex min-h-32 items-center justify-center rounded-lg border border-dashed bg-muted/30 p-4 text-center text-sm text-muted-foreground">
+            Guia visual em preparação.
+          </div>
+        ) : (
+          <a
+            href={imageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ampliar imagem do guia visual (abre em nova aba)"
+            className="block"
+          >
+            <img
+              src={imageUrl}
+              alt="Guia visual de utilização do preservativo externo."
+              width={719}
+              height={313}
+              className="block h-auto w-full rounded-lg"
+              onError={() => setFailed(true)}
+            />
+          </a>
+        )}
+        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+          {!failed && (
+            <a className="text-link" href={imageUrl} target="_blank" rel="noopener noreferrer">
+              Ampliar imagem
+            </a>
+          )}
+          <a className="text-link" href={source} target="_blank" rel="noopener noreferrer">
+            Consultar guia oficial do Ministério da Saúde
+          </a>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
 function Page() {
   const a = Route.useLoaderData();
   return (
@@ -59,6 +102,7 @@ function Page() {
           </figure>
         </section>
       )}
+      {a.slug === "preservativo-externo" && <ExternalGuide source={a.source} />}
       <div className="my-5 flex items-center justify-between">
         <ReadMeta />
         
@@ -87,7 +131,7 @@ function Page() {
           ))}
         </nav>
       </div>
-      {a.category==='Preservativos'&&a.slug!=='preservativo-interno'&&<section className="my-6 rounded-2xl border bg-card p-6"><h2 className="text-2xl font-bold">Guia visual de cuidados</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{[{title:'Confira a embalagem',text:'Verifique validade e integridade.',shape:0},{title:'Abra com cuidado',text:'Evite objetos cortantes e siga as instruções do fabricante.',shape:1},{title:'Use apenas um preservativo',text:'Não combine o interno e o externo. Consulte o guia oficial para orientação de uso.',shape:2},{title:'Descarte após o uso',text:'Não reutilize. Descarte no lixo.',shape:3}].map((s,i)=><article key={s.title} className="rounded-xl border p-4"><svg viewBox="0 0 180 100" className="mb-3 w-full rounded-lg bg-primary/5 text-primary" role="img" aria-label={s.title}><g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">{s.shape===0?<><rect x="55" y="20" width="70" height="60" rx="6"/><circle cx="90" cy="50" r="19"/><path d="m80 50 7 7 14-15"/></>:s.shape===1?<><path d="M55 25h70v50H55z M55 25l15 12 12-12 12 12 12-12"/><path d="m130 20 15-10"/></>:s.shape===2?<><ellipse cx="90" cy="50" rx="27" ry="31"/><path d="m77 50 9 9 17-20"/></>:<><path d="M65 30h50l-5 50H70z M60 30h60 M80 20h20 M82 42v25 M98 42v25"/></>}</g></svg><h3 className="font-bold">{i+1}. {s.title}</h3><p className="mt-2">{s.text}</p></article>)}</div><a className="text-link mt-4" href={a.source} target="_blank" rel="noreferrer">Consultar orientações oficiais de utilização</a></section>}<SourceNote source={a.source} />
+      <SourceNote source={a.source} />
     </article>
   );
 }

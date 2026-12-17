@@ -500,12 +500,12 @@ export const articles: Article[] = [
 export const preventionMethods = [
   {
     slug: "preservativo-externo",
-    title: "Preservativo externo",
+    title: "Camisinha masculina (preservativo externo)",
     description: "Barreira de proteção em cada relação.",
   },
   {
     slug: "preservativo-interno",
-    title: "Preservativo interno",
+    title: "Camisinha feminina (preservativo interno)",
     description: "Proteção com mais autonomia.",
   },
   { slug: "prep", title: "PrEP", description: "Prevenção antes da exposição ao HIV." },
