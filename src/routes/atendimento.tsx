@@ -432,7 +432,7 @@ function NationalDirectory() {
   const label = (m: Municipality) => m.nome + " — " + (states[String(m.id).slice(0,2)] ?? "");
   const matches = query.trim().length >= 2 && !selected ? (cities.data ?? []).filter(m => normalize(label(m)).includes(normalize(query.trim()))).slice(0,12) : [];
   return <section>
-    <div className="mb-3 rounded-2xl bg-gradient-to-br from-[#780722] via-[#890a2a] to-[#ac183a] p-5 text-white shadow-md sm:p-7">
+    <div className="mb-3 rounded-2xl bg-gradient-to-br from-red-800 to-red-600 p-5 text-white shadow-md sm:p-7">
       <div className="flex items-start gap-3 sm:gap-4">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 sm:size-14">
           <MapPin size={27} aria-hidden="true" />
