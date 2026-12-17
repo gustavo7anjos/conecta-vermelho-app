@@ -9,10 +9,10 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         <circle cx="37" cy="9" r="4" fill="currentColor" />
       </svg>
       {!compact && (
-        <span className="brand-words" aria-label="Conecta Saúde — Dezembro Vermelho">
+        <span className="brand-words" aria-label="Conecta Vermelho">
           conecta
           <span>
-            saúde<span className="brand-dot">.</span>
+            vermelho<span className="brand-dot">.</span>
           </span>
         </span>
       )}
