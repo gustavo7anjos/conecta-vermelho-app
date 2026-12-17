@@ -2378,34 +2378,29 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     min-width: 0;
   }
   .editorial-home .editorial-hero {
-    --mobile-art-height: clamp(148px, 45vw, 198px);
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+    min-height: clamp(340px, 108vw, 460px);
     border-radius: 20px;
-    background: linear-gradient(145deg, #780722 0%, #890a2a 100%);
+    background: #780722 url("/feed/hero-conecta-mobile.webp") center center / cover no-repeat;
   }
   .editorial-home .editorial-hero > img {
-    display: block;
-    position: absolute !important;
-    inset: 0 0 auto auto !important;
-    width: 62% !important;
-    height: var(--mobile-art-height) !important;
-    object-fit: cover !important;
-    object-position: 88% 48% !important;
-    transform: none;
+    display: none;
   }
   .editorial-home .editorial-hero::after {
-    background:
-      linear-gradient(90deg, #780722 0%, #780722 29%, #780722e6 40%, #78072255 59%, #7807220c 100%),
-      linear-gradient(180deg, transparent 0%, transparent calc(var(--mobile-art-height) - 72px), #890a2a calc(var(--mobile-art-height) - 12px), #890a2a 100%) !important;
+    background: linear-gradient(105deg, rgba(42, 0, 12, .42) 0%, rgba(65, 0, 20, .22) 58%, rgba(65, 0, 20, .09) 100%) !important;
   }
   .editorial-home .editorial-hero-copy {
-    padding: 21px 18px 22px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(19px, 6vw, 32px);
+    text-shadow: 0 2px 12px rgba(42, 0, 12, .66);
   }
   .editorial-home .editorial-hero-kicker {
-    width: 53% !important;
-    max-width: 53% !important;
-    min-height: calc(var(--mobile-art-height) - 45px);
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-height: 0;
     margin-left: 0 !important;
     font-size: clamp(.69rem, 2.9vw, .89rem) !important;
     line-height: 1.35 !important;
@@ -2413,7 +2408,7 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     color: #ffaf83 !important;
   }
   .editorial-home .editorial-hero h1 {
-    margin: 10px 0 12px !important;
+    margin: clamp(44px, 15vw, 90px) 0 16px !important;
     line-height: .98 !important;
   }
   .editorial-home .editorial-hero-month {
