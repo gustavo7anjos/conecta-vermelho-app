@@ -121,7 +121,7 @@ function MunicipalMap({ units, selected }: { units: CnesUnit[]; selected: string
     void import("leaflet")
       .then((L) => {
         if (cancelled || !host.current) return;
-        const map = L.map(host.current, { scrollWheelZoom: false });
+        const map = L.map(host.current, { scrollWheelZoom: true });
         mapRef.current = map;
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           referrerPolicy: "strict-origin-when-cross-origin",
@@ -467,6 +467,18 @@ export const Route = createFileRoute("/atendimento")({
   head: () => seo("Atendimento no SUS", "Diretório nacional de atendimento por cidade"),
   component: Page,
 });
+function PreventionAccess() {
+ const [photoAvailable,setPhotoAvailable]=useState(true);
+ return <section className="mt-6 rounded-2xl border bg-card p-5 sm:p-7 space-y-4" aria-labelledby="dispensacao">
+ <p className="text-xs font-bold uppercase tracking-widest text-primary">Prevenção e continuidade do cuidado</p>
+ <h2 id="dispensacao" className="text-2xl font-bold">Pontos de retirada e insumos de prevenção</h2>
+ <p className="leading-relaxed">As Unidades Dispensadoras de Medicamentos (UDM) integram a rede de cuidado do SUS. A dispensação de PrEP depende de avaliação, prescrição válida e acompanhamento profissional. Consulte sua equipe de saúde sobre a continuidade do cuidado.</p>
+ {photoAvailable && <figure className="overflow-hidden rounded-xl border"><img src="/atendimento/ponto-prevencao.jpg" alt="Registro de estrutura de distribuição de insumos de prevenção" loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={()=>setPhotoAvailable(false)}/><figcaption className="p-3 text-sm text-muted-foreground">Estrutura de distribuição de insumos de prevenção.</figcaption></figure>}
+ <div className="grid gap-3 sm:grid-cols-2"><article className="rounded-xl border p-4"><h3 className="font-bold">Já utiliza PrEP?</h3><p className="mt-2 text-sm">Converse com a equipe responsável pelo seu acompanhamento sobre a dispensação e os retornos necessários.</p></article><article className="rounded-xl border p-4"><h3 className="font-bold">Preservativos e gel lubrificante</h3><p className="mt-2 text-sm">São insumos de prevenção oferecidos pelo SUS. A disponibilidade e as estruturas de distribuição variam entre municípios.</p></article></div>
+ <p className="text-sm text-muted-foreground">Nem todo ponto de distribuição de insumos realiza dispensação de medicamentos. O cadastro CNES acima não confirma esses serviços.</p>
+ <OfficialLink href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-z/a/aids-hiv/prep">Informações oficiais sobre PrEP</OfficialLink>
+ </section>;
+}
 function Page() {
   return <div className="page-container">
     <PageHeading eyebrow="REDE DE CUIDADO • SUS BRASIL" title="Encontre atendimento" description="Digite sua cidade e consulte as unidades de saúde." />
@@ -476,6 +488,7 @@ function Page() {
       <OfficialLink href={sources.pep}>Orientações oficiais sobre PEP</OfficialLink>
     </section>
     <NationalDirectory />
+    <PreventionAccess />
     <section
       className="mt-6 rounded-2xl border border-primary/20 bg-card p-5 sm:p-7"
       aria-labelledby="acolhimento-testagem"
