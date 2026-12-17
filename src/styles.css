@@ -2299,6 +2299,9 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
 
 /* Enquadramento aprovado do banner principal */
 @media (min-width: 761px) {
+  .editorial-hero {
+    background: #440710;
+  }
   .editorial-hero > img {
     position: absolute !important;
     inset: 0 0 0 auto !important;
@@ -2309,7 +2312,7 @@ html[data-vlibras-disabled="true"] [vw], html[data-vlibras-disabled="true"] [vw-
     transform: scale(1.15);
   }
   .editorial-hero::after {
-    background: linear-gradient(90deg, #780722 0%, #890a2a 42%, #890a2a80 70%, #890a2a20 100%) !important;
+    background: linear-gradient(90deg, #440710 0%, #610919 42%, #750b2280 70%, #750b2200 100%) !important;
   }
 }
 
