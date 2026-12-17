@@ -15,7 +15,7 @@ function Page() {
         description="Informação acessível, ciência e respeito."
       />
       <section className="space-y-6">
-        <div className="rounded-2xl p-6 sm:p-8" style={{background:"linear-gradient(135deg, #751c32, #a52d46)",color:"#fff"}}>
+        <div className="rounded-2xl bg-campaign p-6 sm:p-8 text-white">
           <HeartHandshake size={36} aria-hidden="true" className="mb-4"/>
           <span className="text-xs font-bold tracking-widest uppercase">Informação • Memória • Cuidado</span>
           <h2 className="mt-2 text-2xl font-bold">Conecta Saúde — Dezembro Vermelho</h2>
