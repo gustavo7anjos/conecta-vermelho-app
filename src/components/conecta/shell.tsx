@@ -47,12 +47,11 @@ const navigation = [
   { to: "/atendimento" as const, label: "Atendimento", icon: MapPin },
   { to: "/mais" as const, label: "Mais", icon: Grid2X2 },
 ];
-const desktopKnowledge = [
+const desktopMore = [
   { to: "/memoria", label: "Memória e resistência", icon: BookOpen },
   { to: "/ciencia", label: "Ciência que transforma", icon: Microscope },
   { to: "/biblioteca", label: "Biblioteca educativa", icon: LibraryBig },
-] as const;
-const desktopMore = [
+
   { to: "/atlas", label: "Atlas educativo", icon: Stethoscope },
   { to: "/mitos", label: "Mitos e verdades", icon: ShieldCheck },
   { to: "/faq", label: "Perguntas frequentes", icon: MessageCircleQuestion },
@@ -439,11 +438,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="sidebar-label">INFORMAÇÃO QUE PROTEGE</div>
         <nav aria-label="Navegação principal">
           {navigation.filter(n => n.to !== "/mais").map(n => (
-            <Link key={n.to} to={n.to} aria-current={desktopActive === n.to ? "page" : undefined} className={desktopActive === n.to ? "nav-item active" : "nav-item"}><n.icon size={20} aria-hidden="true"/>{n.label}{desktopActive === n.to && <span className="nav-dot"/>}</Link>
-          ))}
-          <div className="sidebar-divider"/>
-          <div className="sidebar-label">CONHECIMENTO E CONSCIENTIZAÇÃO</div>
-          {desktopKnowledge.map(n => (
             <Link key={n.to} to={n.to} aria-current={desktopActive === n.to ? "page" : undefined} className={desktopActive === n.to ? "nav-item active" : "nav-item"}><n.icon size={20} aria-hidden="true"/>{n.label}{desktopActive === n.to && <span className="nav-dot"/>}</Link>
           ))}
           <div className="sidebar-divider"/>
