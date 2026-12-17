@@ -12,7 +12,17 @@ const topics = [
 export function HomePage() {
  return <div className="page-container home-page editorial-home">
  <section className="editorial-hero">
- <div className="editorial-hero-copy" style={{gridColumn:"1 / -1",width:"100%",minWidth:0}}><span className="editorial-kicker" style={{display:"block",maxWidth:"none",lineHeight:1.35,fontWeight:800,letterSpacing:".025em",fontSize:"clamp(.7rem, 1.15vw, .85rem)"}}>MÊS DE CONSCIENTIZAÇÃO E ENFRENTAMENTO AO HIV,<br className="hidden md:block"/> AIDS, ISTS E ESTIGMAS.</span><h1 style={{fontFamily:"Montserrat, system-ui, sans-serif",lineHeight:1.02,letterSpacing:"-.045em"}}><span style={{display:"block",fontWeight:200,fontSize:"clamp(1.65rem, 4vw, 3.5rem)"}}>DEZEMBRO</span><span style={{display:"block",fontWeight:950,fontSize:"clamp(2rem, 5.8vw, 5rem)",letterSpacing:"-.055em"}}>VERMELHO</span></h1><p style={{fontWeight:700}}>Informação, prevenção e cuidado salvam vidas.</p><Link to="/prevencao" className="editorial-cta">Conheça as formas de prevenção <ArrowRight size={19} aria-hidden="true"/></Link></div>
+ <div className="editorial-hero-copy" style={{gridColumn:"1 / -1",width:"100%",minWidth:0,containerType:"inline-size"}}>
+ <div style={{fontFamily:"Montserrat, Arial, sans-serif",color:"#e5dfc5"}}>
+ <span className="editorial-kicker" style={{display:"block",width:"fit-content",maxWidth:"100%",marginLeft:"min(18%, 150px)",color:"#ff864b",lineHeight:1.15,fontWeight:800,letterSpacing:".035em",fontSize:"clamp(.7rem, 2.25cqi, 1.15rem)"}}>MÊS DE CONSCIENTIZAÇÃO<br/>E ENFRENTAMENTO AO HIV,<br/>AIDS, ISTS E ESTIGMAS.</span>
+ <h1 style={{fontFamily:"inherit",lineHeight:.94,letterSpacing:".015em",margin:"14px 0 18px",color:"inherit"}}>
+ <span style={{display:"block",fontWeight:100,fontSize:"clamp(1.4rem, 11.5cqi, 5.7rem)",whiteSpace:"nowrap"}}>DEZEMBRO</span>
+ <span style={{display:"block",fontWeight:900,fontSize:"clamp(1.5rem, 12.5cqi, 6.2rem)",letterSpacing:"-.025em",whiteSpace:"nowrap"}}>VERMELHO</span>
+ </h1>
+ <p style={{fontWeight:700,color:"#e5dfc5",lineHeight:1.35,fontSize:"clamp(.85rem, 2.5cqi, 1.2rem)",marginLeft:"min(48%, 380px)"}}>Informação, prevenção<br/>e cuidado salvam vidas.</p>
+ </div>
+ <Link to="/prevencao" className="editorial-cta">Conheça as formas de prevenção <ArrowRight size={19} aria-hidden="true"/></Link>
+ </div>
  <img src={heroImage} alt="" fetchPriority="high"/>
  </section>
  <section className="editorial-urgent" aria-label="Prevenção de emergência"><Clock size={25} aria-hidden="true"/><div><h2>Precisa de PEP?</h2><p>Procure atendimento imediatamente, em até 72 horas após uma possível exposição ao HIV.</p></div><Link to="/conteudo/$slug" params={{slug:"pep"}}>Entenda a PEP <ArrowRight size={18} aria-hidden="true"/></Link></section>
