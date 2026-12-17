@@ -14,18 +14,25 @@ export function HomePage() {
  <section className="editorial-hero">
  <div className="editorial-hero-copy" style={{gridColumn:"1 / -1",width:"100%",minWidth:0,containerType:"inline-size"}}>
  <div style={{fontFamily:"Montserrat, Arial, sans-serif",color:"#e5dfc5"}}>
- <span className="editorial-kicker" style={{display:"block",width:"fit-content",maxWidth:"100%",marginLeft:"min(18%, 150px)",color:"#ff864b",lineHeight:1.15,fontWeight:800,letterSpacing:".035em",fontSize:"clamp(.7rem, 2.25cqi, 1.15rem)"}}>MÊS DE CONSCIENTIZAÇÃO<br/>E ENFRENTAMENTO AO HIV,<br/>AIDS, ISTS E ESTIGMAS.</span>
+ <span className="editorial-kicker editorial-hero-kicker" style={{display:"block",width:"fit-content",maxWidth:"100%",marginLeft:"min(18%, 150px)",color:"#ff864b",lineHeight:1.15,fontWeight:800,letterSpacing:".035em",fontSize:"clamp(.7rem, 2.25cqi, 1.15rem)"}}>MÊS DE CONSCIENTIZAÇÃO<br/>E ENFRENTAMENTO AO HIV,<br/>AIDS, ISTS E ESTIGMAS.</span>
  <h1 style={{fontFamily:"inherit",lineHeight:.94,letterSpacing:".015em",margin:"14px 0 18px",color:"inherit"}}>
- <span style={{display:"block",fontWeight:100,fontSize:"clamp(1.4rem, 11.5cqi, 5.7rem)",whiteSpace:"nowrap"}}>DEZEMBRO</span>
- <span style={{display:"block",fontWeight:900,fontSize:"clamp(1.5rem, 12.5cqi, 6.2rem)",letterSpacing:"-.025em",whiteSpace:"nowrap"}}>VERMELHO</span>
+ <span className="editorial-hero-month" style={{display:"block",fontWeight:100,fontSize:"clamp(1.4rem, 11.5cqi, 5.7rem)",whiteSpace:"nowrap"}}>DEZEMBRO</span>
+ <span className="editorial-hero-color" style={{display:"block",fontWeight:900,fontSize:"clamp(1.5rem, 12.5cqi, 6.2rem)",letterSpacing:"-.025em",whiteSpace:"nowrap"}}>VERMELHO</span>
  </h1>
- <p style={{fontWeight:700,color:"#e5dfc5",lineHeight:1.35,fontSize:"clamp(.85rem, 2.5cqi, 1.2rem)",marginLeft:"min(48%, 380px)"}}>Informação, prevenção<br/>e cuidado salvam vidas.</p>
+ <p className="editorial-hero-tagline" style={{fontWeight:700,color:"#e5dfc5",lineHeight:1.35,fontSize:"clamp(.85rem, 2.5cqi, 1.2rem)",marginLeft:"min(48%, 380px)"}}>Informação, prevenção<br/>e cuidado salvam vidas.</p>
  </div>
  <Link to="/prevencao" className="editorial-cta">Conheça as formas de prevenção <ArrowRight size={19} aria-hidden="true"/></Link>
  </div>
  <img src={heroImage} alt="" fetchPriority="high"/>
  </section>
- <section className="editorial-urgent" aria-label="Prevenção de emergência"><Clock size={25} aria-hidden="true"/><div><h2>Precisa de PEP?</h2><p>Procure atendimento imediatamente, em até 72 horas após uma possível exposição ao HIV.</p></div><Link to="/conteudo/$slug" params={{slug:"pep"}}>Entenda a PEP <ArrowRight size={18} aria-hidden="true"/></Link></section>
+ <section className="editorial-urgent" aria-label="Prevenção de emergência">
+ <Clock size={25} aria-hidden="true"/>
+ <div>
+ <h2>Teve exposição sexual com risco?</h2>
+ <p>Procure atendimento imediatamente. A PEP deve ser iniciada em até 72 horas, quando indicada.</p>
+ </div>
+ <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
+ </section>
  <section className="editorial-feature"><div><span className="editorial-kicker">CUIDADO CONTÍNUO</span><h2>Viver bem com HIV</h2><p>Informações sobre tratamento, acompanhamento e qualidade de vida. Conhecimento para cuidar de si e combater o preconceito.</p><Link to="/ists/$slug" params={{slug:"hiv"}}>Entenda o HIV <ArrowUpRight size={18} aria-hidden="true"/></Link></div><HeartPulse className="editorial-feature-icon" aria-hidden="true" strokeWidth={1.2}/></section>
  <section className="editorial-reading"><div className="editorial-section-head"><div><span className="editorial-kicker">GUIA DE SAÚDE</span><h2>Informação para o seu dia</h2></div><Link to="/prevencao">Ver prevenção <ArrowRight size={17} aria-hidden="true"/></Link></div><div className="editorial-topic-grid">{topics.map(t=><Link key={t.slug} to="/conteudo/$slug" params={{slug:t.slug}} className="editorial-topic"><div><h3>{t.title}</h3><p>{t.description}</p></div><ArrowUpRight size={19} aria-hidden="true"/></Link>)}<Link to="/atendimento" className="editorial-topic"><div><h3>Quero fazer um teste e encontrar atendimento</h3><p>Saiba onde realizar testes gratuitos e encontrar atendimento pelo SUS.</p></div><MapPin size={19} aria-hidden="true"/></Link></div></section>
  <section className="editorial-bottom"><Link to="/prevencao"><ShieldCheck size={22} aria-hidden="true"/><span><small className="block">Proteção e autonomia</small>Conheça as formas de prevenção<small className="block">Preservativos internos e externos, PrEP, PEP e outras estratégias.</small></span><ArrowRight size={17} aria-hidden="true"/></Link><Link to="/hiv"><BookOpen size={22} aria-hidden="true"/> Conheça as ISTs <ArrowRight size={17} aria-hidden="true"/></Link><Link to="/mitos"><ShieldCheck size={22} aria-hidden="true"/> Mitos e verdades <ArrowRight size={17} aria-hidden="true"/></Link></section>
