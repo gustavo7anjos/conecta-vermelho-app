@@ -874,13 +874,6 @@ function InfectionPage() {
         </section>
       )}
       <SourceNote source={infection.source} />
-      {["sifilis", "hpv", "gonorreia", "herpes-genital", "mpox"].includes(infection.slug) && (
-        <section className="my-8 rounded-2xl border bg-card p-6">
-          <h2 className="text-2xl font-bold">Acervo de imagens educativas</h2>
-          <p className="mt-3">Espaço destinado a materiais visuais educativos de fontes de saúde, com identificação de autoria e autorização de reprodução.</p>
-          <p className="mt-3 text-sm text-muted-foreground">Acervo em preparação. As imagens não substituem avaliação profissional.</p>
-        </section>
-      )}
     </div>
   );
 }
