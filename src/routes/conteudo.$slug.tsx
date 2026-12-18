@@ -15,7 +15,7 @@ export const Route = createFileRoute("/conteudo/$slug")({
 const illustrations: Record<string, string[]> = {pep:["pep","pep-72h"],prep:["prep","prep-pep"],indetectavel:["indetectavel"]};
 function ArticleArt({name,title}:{name:string;title:string}) {
  const [failed,setFailed]=useState(false);
- return failed?null:<figure className="my-6"><img src={"/feed/"+name+".webp"} alt={"Material educativo: "+title} className="mx-auto block h-auto w-full max-w-md rounded-xl" loading="lazy" onError={()=>setFailed(true)}/><figcaption className="mt-2 text-center text-sm text-muted-foreground">Ilustração educativa — Conecta Vermelho</figcaption></figure>;
+ return failed?null:<figure className="my-6"><img src={name === "preservativo-interno" ? "/feed/- preservativo-interno.webp" : "/feed/"+name+".webp"} alt={"Material educativo: "+title} className="mx-auto block h-auto w-full max-w-md rounded-xl" loading="lazy" onError={()=>setFailed(true)}/><figcaption className="mt-2 text-center text-sm text-muted-foreground">Ilustração educativa — Conecta Vermelho</figcaption></figure>;
 }
 function ExternalGuide({ source }: { source: string }) {
   const [failed, setFailed] = useState(false);
