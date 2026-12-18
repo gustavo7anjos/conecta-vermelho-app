@@ -34,7 +34,7 @@ function Page() {
         description="Informação, conhecimento e cuidado."
       />
       <figure className="my-6 overflow-hidden rounded-2xl border bg-card">
-        <img src="/atendimento/testagem.jpg" alt="Fotografia ilustrativa sobre testagem em saúde" className="block w-full max-h-[420px] object-contain bg-muted" />
+        <img src="/atendimento/testagem.jpg" decoding="async" alt="Fotografia ilustrativa sobre testagem em saúde" className="block w-full max-h-[420px] object-contain bg-muted" />
       </figure>
       {articles
         .filter((a) => a.slug === "testagem")
