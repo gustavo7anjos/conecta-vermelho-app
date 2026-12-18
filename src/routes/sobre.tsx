@@ -15,7 +15,7 @@ function Page() {
         description="Informação acessível, ciência e respeito."
       />
       <section className="space-y-6">
-        <div className="rounded-2xl p-6 sm:p-8" style={{background:"linear-gradient(135deg, #751c32, #a52d46)",color:"#fff"}}>
+        <div className="rounded-2xl bg-campaign p-6 sm:p-8 text-white">
           <HeartHandshake size={36} aria-hidden="true" className="mb-4"/>
           <span className="text-xs font-bold tracking-widest uppercase">Informação • Memória • Cuidado</span>
           <h2 className="mt-2 text-2xl font-bold">Conecta Saúde — Dezembro Vermelho</h2>
@@ -30,7 +30,7 @@ function Page() {
         <section aria-labelledby="motivacao-projeto" className="space-y-5 rounded-2xl border bg-card p-6 sm:p-8 leading-relaxed">
           <h2 id="motivacao-projeto" className="text-2xl font-bold text-rose-700 dark:text-rose-300">Muito além da prevenção</h2>
           <p>O Conecta Vermelho nasceu da união de diferentes vivências, perspectivas e histórias, conectadas por um propósito comum: utilizar a tecnologia como instrumento de transformação social.</p>
-          <p>A escolha deste tema carrega também uma motivação pessoal de quem vos escreve. Eu, Gustavo, integrante desta equipe, enquanto homem homossexual, reconheço a importância histórica da luta contra o HIV e a AIDS, especialmente para a comunidade LGBTQIA+. Essa história me inspira a contribuir, ao lado de Letícia e William, para uma sociedade em que a informação, o respeito e o acesso à saúde sejam direitos de todos.</p>
+          <p>A escolha deste tema carrega também uma motivação pessoal de quem vos escreve. Eu, Gustavo, integrante desta equipe, enquanto homem gay, reconheço a importância histórica da luta contra o HIV e a AIDS, especialmente para a comunidade LGBTQIA+. Essa história me inspira a contribuir, ao lado de Letícia e William, para uma sociedade em que a informação, o respeito e o acesso à saúde sejam direitos de todos.</p>
           <p>Ao longo das décadas, essa luta foi marcada por perdas, preconceitos, exclusão, resistência e importantes conquistas sociais e científicas. Uma história que precisa ser reconhecida, respeitada e preservada.</p>
           <p>Entretanto, compreendemos que essa causa não pertence a uma única comunidade. O acesso à informação, à prevenção, à testagem e ao tratamento é um direito de todas as pessoas, independentemente de sua orientação sexual, identidade de gênero ou condição socioeconômica.</p>
           <p>Como equipe, acreditamos que nossas diferentes vivências fortalecem o propósito deste projeto. Entendemos que não é necessário vivenciar uma realidade para reconhecer sua importância, exercer a empatia e contribuir para sua transformação.</p>

@@ -16,14 +16,14 @@ function Page() {
   async function clearLocal() {
     if (
       !window.confirm(
-        "Excluir favoritos, histórico, pontuação, preferências e conteúdos salvos neste navegador?",
+        "Redefinir as preferências e remover os dados locais da plataforma neste navegador?",
       )
     )
       return;
     try {
       clear();
       localStorage.removeItem("conecta-biblioteca-offline-v1");
-      setMessage("Dados locais redefinidos.");
+      setMessage("Preferências e dados locais redefinidos.");
     } catch {
       setMessage("Não foi possível concluir a exclusão. Verifique as configurações do navegador.");
     }
@@ -60,7 +60,7 @@ function Page() {
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="text-xl font-bold">Finalidade educativa</h2>
           <p>
-            O Conecta Saúde oferece informações educativas. Não substitui atendimento profissional e
+            O Conecta Vermelho oferece informações educativas. Não substitui atendimento profissional e
             não solicita cadastro, resultados de exames ou informações clínicas para consultar seus
             conteúdos.
           </p>
@@ -68,10 +68,7 @@ function Page() {
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="text-xl font-bold">Dados no dispositivo</h2>
           <p>
-            Favoritos, histórico de conteúdos, progresso, pontuação, preferências de acessibilidade
-            e resumos salvos podem permanecer no navegador. O cache offline armazena páginas e
-            recursos técnicos. Em dispositivos compartilhados, outras pessoas podem acessar esses
-            dados.
+            As configurações de acessibilidade, como tamanho do texto, contraste, modo escuro, espaçamento e redução de animações, podem ser armazenadas neste navegador para preservar suas escolhas. O navegador também pode manter páginas e recursos técnicos em cache. Em dispositivos compartilhados, outras pessoas podem ter acesso aos dados locais. Dados de versões anteriores podem permanecer até que sejam removidos.
           </p>
         </section>
         <section className="rounded-2xl border bg-card p-6">
@@ -87,9 +84,7 @@ function Page() {
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="text-xl font-bold">Controle dos dados locais</h2>
           <p>
-            Você pode redefinir suas preferências e remover os conteúdos salvos ou limpar
-            separadamente o cache offline. Essas ações não excluem registros mantidos por serviços
-            externos.
+            Você pode restaurar as configurações da plataforma e remover dados locais, inclusive os de versões anteriores. Também pode limpar separadamente o cache offline, quando disponível. Essas ações não excluem o histórico geral do navegador nem registros mantidos por serviços externos.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button
@@ -97,7 +92,7 @@ function Page() {
               className="min-h-11 rounded-xl border p-3"
               onClick={() => void clearLocal()}
             >
-              Limpar dados locais
+              Redefinir preferências e dados locais
             </button>
             <button
               type="button"
@@ -115,9 +110,7 @@ function Page() {
           <h2 className="text-xl font-bold">LGPD e transparência</h2>
           <p>
             A plataforma busca minimizar a coleta de dados e oferecer controle sobre o armazenamento
-            local. Este aviso é preliminar: a identificação do responsável pelo tratamento, o canal
-            de contato, os prazos de retenção e a avaliação dos serviços de hospedagem precisam ser
-            definidos antes da publicação definitiva.
+            local. Este aviso descreve os recursos da plataforma e não representa uma certificação de conformidade com a LGPD. A identificação do responsável pelo tratamento, o canal de contato, os prazos de retenção e a avaliação dos serviços externos ainda precisam ser formalizados.
           </p>
           <a
             className="text-link mt-3 inline-block"

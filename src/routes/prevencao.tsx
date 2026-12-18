@@ -46,24 +46,11 @@ function Page() {
   return (
     <div className="page-container">
       <PageHeading eyebrow="DEZEMBRO VERMELHO" title="Central de prevenção" description="Conheça as estratégias de prevenção do HIV e outras ISTs. Informação e cuidado durante todo o ano." />
-      <figure className="mx-auto my-6 w-full max-w-[1040px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#790a19] via-[#bd172a] to-[#700916] p-1.5 shadow-lg sm:p-2">
-        <a
-          href="/feed/prevencao-combinada-capa.webp"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ampliar infográfico de prevenção combinada (abre em nova aba)"
-          className="block rounded-xl"
-        >
-          <img
-            src="/feed/prevencao-combinada-capa.webp"
-            alt="Prevenção combinada: existem várias formas de se proteger. Preservativos, testagem, PrEP, PEP e acompanhamento em saúde."
-            width={1774}
-            height={887}
-            className="block h-auto w-full rounded-xl"
-            fetchPriority="high"
-          />
-        </a>
-      </figure>
+      <section aria-labelledby="prevencao-banner" className="my-6 overflow-hidden rounded-2xl bg-campaign p-7 sm:p-12 text-white">
+        <p className="text-xs font-bold uppercase tracking-widest" style={{color:"#fff"}}>Central de prevenção</p>
+        <h2 id="prevencao-banner" className="mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl" style={{color:"#fff"}}>Prevenção é um direito. Informação é poder.</h2>
+        <p className="mt-4 max-w-xl text-base sm:text-lg" style={{color:"#fff"}}>Diferentes formas de proteção. Um compromisso com a vida.</p>
+      </section>
       <h2 className="mb-4 text-2xl font-bold">Estratégias de proteção</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {preventionMethods.map((m) => (

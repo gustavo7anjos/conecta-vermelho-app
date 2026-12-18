@@ -1,0 +1,15 @@
+// Acervo editorial: exibir crédito, licença e link original junto de cada imagem.
+export const memoriaImagens = [
+ {id:"cazuza",arquivo:"Cazuza fala à TVE-RS em 1988 (cropped).png",legenda:"Cazuza em entrevista à TVE-RS, em 1988. Recorte do registro original.",credito:"EBC na Rede",licenca:"CC BY 3.0",licencaUrl:"https://creativecommons.org/licenses/by/3.0/"},
+{"id":"betinho","arquivo":"Herbert José de Sousa c.1990.jpg","legenda":"Herbert de Souza, o Betinho.","credito":"Ibasenarede; ajustes de WikiPedant","licenca":"CC BY-SA 2.0","licencaUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
+{"id":"diana","arquivo":"Princess Diana visits London Lighthouse 20 July 1992.jpg","legenda":"Visita de Diana ao London Lighthouse em 1992.","credito":"Robtob16","licenca":"CC BY-SA 4.0","licencaUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+{"id":"act-up","arquivo":"ACT UP Demonstration in front of Building 1 (14356036431).jpg","legenda":"Manifestação do ACT UP em 1990.","credito":"NIH History Office","licenca":"Domínio público","licencaUrl":"https://creativecommons.org/publicdomain/mark/1.0/"},
+{"id":"campanha","arquivo":"UnderstandingAIDS.png","legenda":"Material educativo de 1988; documento histórico, não orientação clínica atual.","credito":"US Public Health Service / CDC","licenca":"Domínio público nos EUA","licencaUrl":"https://creativecommons.org/publicdomain/mark/1.0/"},
+{"id":"origens","arquivo":"Mmwr-aids-July1981-report-103.png","legenda":"Página do boletim médico de julho de 1981.","credito":"CDC","licenca":"Domínio público nos EUA","licencaUrl":"https://creativecommons.org/publicdomain/mark/1.0/"},
+{"id":"presente","arquivo":"A Red Ribbon Hangs in Front of the White House in Honor of World AIDS Day.jpg","legenda":"Laço vermelho em homenagem ao Dia Mundial de Luta contra a AIDS, 2022.","credito":"Ron Przysucha / US Department of State","licenca":"Domínio público nos EUA","licencaUrl":"https://creativecommons.org/publicdomain/mark/1.0/"},
+ {id:"larry-kramer",arquivo:"Larry Kramer headshot by David Shankbone.jpg",legenda:"Larry Kramer em Nova York, abril de 2007.",credito:"David Shankbone; edição original de Daniel Case",licenca:"CC BY-SA 3.0",licencaUrl:"https://creativecommons.org/licenses/by-sa/3.0/"},
+ {id:"mobilizacao-brasil",arquivo:"Manifestations of the international day against AIDS in Brasilia.JPG",legenda:"Manifestação pelo Dia Mundial de Luta contra a AIDS em Brasília.",credito:"Agência Brasil",licenca:"CC BY 3.0 BR",licencaUrl:"https://creativecommons.org/licenses/by/3.0/br/"},
+ {id:"memorial",arquivo:"Aids Quilt.jpg",legenda:"AIDS Memorial Quilt diante do Monumento a Washington.",credito:"National Institutes of Health",licenca:"Domínio público nos Estados Unidos",licencaUrl:"https://creativecommons.org/publicdomain/mark/1.0/"},
+].map(item=>({...item,src:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(item.arquivo)+"?width=960",fonte:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(item.arquivo)}));
+// Candidatos não liberados para exibição até confirmação de autoria, conteúdo e licença.
+export const memoriaImagensPendentes: string[] = [];

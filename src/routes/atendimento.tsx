@@ -121,7 +121,7 @@ function MunicipalMap({ units, selected }: { units: CnesUnit[]; selected: string
     void import("leaflet")
       .then((L) => {
         if (cancelled || !host.current) return;
-        const map = L.map(host.current, { scrollWheelZoom: false });
+        const map = L.map(host.current, { scrollWheelZoom: true });
         mapRef.current = map;
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           referrerPolicy: "strict-origin-when-cross-origin",
@@ -296,11 +296,13 @@ function MunicipalDirectory({
     </section>
   );
 }
+function ServicePhoto({src,alt}:{src:string;alt:string}) { const [failed,setFailed]=useState(false); return failed ? <p className="text-sm text-muted-foreground">Fotografia temporariamente indisponível.</p> : <figure className="my-4 overflow-hidden rounded-xl border"><img src={src} alt={alt} loading="lazy" className="w-full max-h-96 object-contain bg-muted" onError={()=>setFailed(true)}/><figcaption className="p-3 text-sm text-muted-foreground">{alt}</figcaption></figure>; }
 function LocalDirectory() {
   const [filter, setFilter] = useState("Todos");
   const [query, setQuery] = useState("");
   const filtered = units.filter(u => (filter === "Todos" || u.services.includes(filter)) && normalize(u.name + " " + u.address).includes(normalize(query)));
-  return <section>      <h2 className="mb-4 text-2xl font-bold">Diretório local — Belo Horizonte</h2>
+  return <section>      <h2 className="mb-4 text-2xl font-bold">Serviços especializados — Belo Horizonte</h2>
+      
       <p className="mb-4">
         Unidades cadastradas com referência à PBH. Dados ainda não reconfirmados nesta revisão;
         confirme diretamente com o serviço.
@@ -430,7 +432,7 @@ function NationalDirectory() {
   const label = (m: Municipality) => m.nome + " — " + (states[String(m.id).slice(0,2)] ?? "");
   const matches = query.trim().length >= 2 && !selected ? (cities.data ?? []).filter(m => normalize(label(m)).includes(normalize(query.trim()))).slice(0,12) : [];
   return <section>
-    <div className="mb-3 rounded-2xl bg-gradient-to-br from-[#780722] via-[#890a2a] to-[#ac183a] p-5 text-white shadow-md sm:p-7">
+    <div className="mb-3 rounded-2xl bg-campaign p-5 text-white shadow-md sm:p-7">
       <div className="flex items-start gap-3 sm:gap-4">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 sm:size-14">
           <MapPin size={27} aria-hidden="true" />
@@ -458,7 +460,7 @@ function NationalDirectory() {
     {cities.isError && <button className="text-link" onClick={()=>void cities.refetch()}>Não foi possível carregar cidades. Tentar novamente</button>}
     {matches.length > 0 && <ul className="mb-5 rounded-xl border bg-card">{matches.map(m=><li key={m.id}><button className="w-full text-left p-3 hover:bg-muted" onClick={()=>{setSelected(m);setQuery(label(m));}}>{label(m)}</button></li>)}</ul>}
     {!selected && query.trim().length>=2 && cities.isSuccess && !matches.length && <p role="status">Nenhuma cidade encontrada.</p>}
-    {selected && <><h2 className="my-4 text-2xl font-bold">Atendimento em {label(selected)}</h2>{selected.id===3106200 ? <LocalDirectory /> : <MunicipalDirectory key={selected.id} city={String(selected.id)} location={label(selected)+", Brasil"} district="" />}</>}
+    {selected && <><h2 className="my-4 text-2xl font-bold">Atendimento em {label(selected)}</h2>{selected.id===3106200 && <LocalDirectory />}<MunicipalDirectory key={selected.id} city={String(selected.id)} location={label(selected)+", Brasil"} district="" /></>}
     <p className="my-4 text-sm">Confirme horários e serviços diretamente com a unidade. O cadastro CNES não comprova oferta de testagem, PrEP ou PEP.</p>
     <OfficialLink href="https://cnes.datasus.gov.br/pages/estabelecimentos/consulta.jsp">Consultar CNES oficial</OfficialLink>
   </section>;
@@ -475,6 +477,7 @@ function Page() {
       <p>Procure atendimento imediatamente. A PEP deve começar em até 72 horas, quando indicada.</p>
       <OfficialLink href={sources.pep}>Orientações oficiais sobre PEP</OfficialLink>
     </section>
+    <ServicePhoto src="/atendimento/cta.jpg" alt="Registro fotográfico de um Centro de Testagem e Aconselhamento" />
     <NationalDirectory />
     <section
       className="mt-6 rounded-2xl border border-primary/20 bg-card p-5 sm:p-7"

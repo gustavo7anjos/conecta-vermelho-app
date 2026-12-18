@@ -13,7 +13,7 @@ const normalize = (value: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-const filters = ["Todos", "Vírus", "Bactéria", "Protozoário", "Síndrome"] as const;
+const filters = ["Todos", "Vírus", "Bactéria", "Protozoário", "Parasita", "Síndrome"] as const;
 function Page() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof filters)[number]>("Todos");

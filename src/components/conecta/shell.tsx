@@ -20,6 +20,13 @@ import {
   TextCursorInput,
   Hand,
   WifiOff,
+  ChevronDown,
+  Microscope,
+  LibraryBig,
+  Stethoscope,
+  MessageCircleQuestion,
+  Info,
+  Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +47,18 @@ const navigation = [
   { to: "/atendimento" as const, label: "Atendimento", icon: MapPin },
   { to: "/mais" as const, label: "Mais", icon: Grid2X2 },
 ];
+const desktopMore = [
+  { to: "/memoria", label: "Memória e resistência", icon: BookOpen },
+  { to: "/ciencia", label: "Ciência que transforma", icon: Microscope },
+  { to: "/biblioteca", label: "Biblioteca educativa", icon: LibraryBig },
+
+  { to: "/atlas", label: "Atlas educativo", icon: Stethoscope },
+  { to: "/mitos", label: "Mitos e verdades", icon: ShieldCheck },
+  { to: "/faq", label: "Perguntas frequentes", icon: MessageCircleQuestion },
+  { to: "/testagem", label: "Testagem", icon: BookOpen },
+  { to: "/sobre", label: "Sobre o projeto", icon: Info },
+  { to: "/privacidade", label: "Privacidade", icon: Lock },
+] as const;
 export function GlobalSearch() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -391,7 +410,10 @@ export function AccessibilityControl() {
 }
 export function AppShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const activePath = path === "/aprender" || path.startsWith("/ists/") ? "/hiv" : path;
+  const activePath = path === "/memoria" ? "/mais" : path === "/aprender" || path.startsWith("/ists/") ? "/hiv" : path;
+  const [moreOpen, setMoreOpen] = useState(() => desktopMore.some(n => n.to === path) || path === "/mais");
+  useEffect(() => { if (desktopMore.some(n => n.to === path) || path === "/mais") setMoreOpen(true); }, [path]);
+  const desktopActive = path === "/aprender" || path.startsWith("/ists/") ? "/hiv" : path;
   const { preferences, update } = usePreferences();
   const [online, setOnline] = useState(true);
   useEffect(() => {
@@ -409,29 +431,24 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         Pular para o conteúdo
       </a>
-      <aside className="desktop-sidebar">
+      <aside className="desktop-sidebar" style={{overflowY:"auto",overscrollBehaviorY:"contain"}}>
         <Link to="/" aria-label="Conecta Saúde — Dezembro Vermelho — início">
           <Brand />
         </Link>
         <div className="sidebar-label">INFORMAÇÃO QUE PROTEGE</div>
         <nav aria-label="Navegação principal">
-          {navigation.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              aria-current={activePath === n.to ? "page" : undefined}
-              className={activePath === n.to ? "nav-item active" : "nav-item"}
-            >
-              <n.icon size={20} />
-              {n.label}
-              {activePath === n.to && <span className="nav-dot" />}
-            </Link>
+          {navigation.filter(n => n.to !== "/mais").map(n => (
+            <Link key={n.to} to={n.to} aria-current={desktopActive === n.to ? "page" : undefined} className={desktopActive === n.to ? "nav-item active" : "nav-item"}><n.icon size={20} aria-hidden="true"/>{n.label}{desktopActive === n.to && <span className="nav-dot"/>}</Link>
           ))}
+          <div className="sidebar-divider"/>
+          <button type="button" className="nav-item w-full text-left" aria-expanded={moreOpen} aria-controls="desktop-more-links" onClick={() => setMoreOpen(v => !v)}><Grid2X2 size={20} aria-hidden="true"/>Mais<ChevronDown size={17} aria-hidden="true" className={"ml-auto "+(moreOpen?"rotate-180":"")}/></button>
+          <div id="desktop-more-links" hidden={!moreOpen} className="pl-3">
+            {desktopMore.map(n => (
+              <Link key={n.to} to={n.to} aria-current={desktopActive === n.to ? "page" : undefined} className={desktopActive === n.to ? "nav-item active" : "nav-item"}><n.icon size={18} aria-hidden="true"/>{n.label}{desktopActive === n.to && <span className="nav-dot"/>}</Link>
+            ))}
+          </div>
         </nav>
-        <div className="sidebar-divider" />
-        <div className="sidebar-label">SEU ESPAÇO</div>
-        
-        
+        <div className="sidebar-divider"/>
         <div className="sidebar-bottom">
           <div className="sidebar-care">
             <ShieldCheck size={23} />
@@ -489,6 +506,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div>
             <Link to="/privacidade">Privacidade e termos</Link>
             <Link to="/sobre">Sobre o projeto</Link>
+            <Link to="/memoria">Memória e resistência</Link>
           </div>
         </footer>
       </div>
