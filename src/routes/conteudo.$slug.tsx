@@ -126,6 +126,34 @@ function Page() {
         title={a.title}
         description={a.slug === "preservativo-interno" ? undefined : a.summary}
       />
+      {a.slug === "testagem" && (
+        <section className="my-6 space-y-4 rounded-2xl border bg-card p-5">
+          <img src="/atendimento/testagem.jpg" alt="Fotografia ilustrativa de testagem em saúde" className="w-full max-h-[420px] rounded-xl object-contain bg-muted" />
+          <h2 className="text-2xl font-bold">Uma gotinha de sangue, poucos minutos</h2>
+          <p>O teste rápido é gratuito no SUS, sigiloso e geralmente causa apenas um pequeno desconforto. O resultado costuma ficar disponível em até 30 minutos, dependendo do teste.</p>
+          <ol className="list-decimal space-y-2 pl-6">
+            <li>Acolhimento e orientação pela equipe de saúde.</li>
+            <li>Higienização e coleta de uma pequena amostra de sangue com material descartável, quando esse for o tipo de teste indicado.</li>
+            <li>Processamento do teste e espera pelo resultado.</li>
+            <li>Orientação sobre o resultado, confirmação quando necessária e janela diagnóstica.</li>
+          </ol>
+          <p>Não espere sintomas para conversar com a equipe sobre testagem regular.</p>
+        </section>
+      )}
+      {(a.slug === "preservativo-interno" || a.slug === "preservativo-externo") && (
+        <section className="my-6 rounded-2xl border bg-card p-5">
+          <h2 className="text-xl font-bold">Cuidados para uma proteção eficaz</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            <li>Confira a validade e a integridade da embalagem.</li>
+            <li>Conserve em local fresco, longe do calor e de objetos cortantes.</li>
+            <li>Utilize um preservativo novo a cada relação e siga as instruções da embalagem.</li>
+            <li>Use lubrificante compatível com o material do preservativo.</li>
+            <li>Não utilize preservativo interno e externo simultaneamente.</li>
+            <li>Se houver rompimento ou deslocamento, procure orientação de saúde sem demora.</li>
+          </ul>
+          <p className="mt-3">Preservativos são disponibilizados gratuitamente pelo SUS.</p>
+        </section>
+      )}
       {(a.slug === "prep" || a.slug === "pep" || a.slug === "indetectavel") && (
         <figure className="mx-auto my-6 w-full max-w-[1040px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#790a19] via-[#bd172a] to-[#700916] p-1.5 shadow-lg sm:p-2">
           <a
