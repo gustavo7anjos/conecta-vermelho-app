@@ -15,7 +15,7 @@ export const sources = {
 export interface Infection {
   slug: string;
   name: string;
-  type: "Vírus" | "Bactéria" | "Protozoário" | "Síndrome";
+  type: "Vírus" | "Bactéria" | "Protozoário" | "Síndrome" | "Parasita";
   agent: string;
   definition: string;
   transmission: string;
@@ -28,6 +28,12 @@ export interface Infection {
 }
 const ist = (slug: string) => `${sources.ist}/${slug}`;
 export const infections: Infection[] = [
+{"slug":"mycoplasma-genitalium","name":"Mycoplasma genitalium","type":"Bactéria","agent":"Mycoplasma genitalium","definition":"IST bacteriana frequentemente silenciosa.","transmission":"Contato sexual; preservativos reduzem o risco.","symptoms":"Ardência ao urinar, corrimento ou dor pélvica; pode não causar sintomas.","regions":["Região genital"],"treatment":"Diagnóstico por teste molecular quando indicado. Antibióticos prescritos conforme protocolos e resistência; não se automedique.","complications":"Uretrite persistente, cervicite e doença inflamatória pélvica.","vaccine":"Não há vacina. Procure avaliação se houver sintomas persistentes.","source":"https://www.who.int/publications/i/item/9789240096370"},
+{"slug":"mpox","name":"Mpox","type":"Vírus","agent":"Vírus monkeypox (MPXV)","definition":"Infecção viral que pode atingir qualquer pessoa. Não é exclusivamente uma IST.","transmission":"Contato próximo com pele, lesões, secreções ou objetos contaminados. Preservativos não protegem toda a pele.","symptoms":"Entre 1 e 21 dias após exposição podem surgir febre, ínguas, dor de cabeça, dores musculares e lesões na pele. Os sintomas geralmente duram duas a quatro semanas.","regions":["Pele"],"treatment":"Procure atendimento diante de suspeita. O diagnóstico costuma utilizar PCR de amostras de lesões. O cuidado inclui controle dos sintomas e avaliação de gravidade. Evite contato próximo até recuperação completa, conforme orientação profissional.","complications":"Infecções secundárias, complicações oculares e doença grave, especialmente em pessoas imunossuprimidas. Dor intensa ou alterações oculares exigem atendimento urgente.","vaccine":"Existe vacina para grupos elegíveis; consulte o SUS sobre critérios vigentes. Evite compartilhar roupas e toalhas durante a doença.","source":"https://www.who.int/news-room/fact-sheets/detail/mpox"},
+{"slug":"hepatite-a","name":"Hepatite A","type":"Vírus","agent":"HAV","definition":"Infecção aguda do fígado; não é exclusivamente sexual.","transmission":"Via fecal-oral, água ou alimentos contaminados e determinados contatos íntimos.","symptoms":"Náusea, cansaço, febre, urina escura e icterícia; pode ser assintomática.","regions":["Fígado"],"treatment":"Exames de sangue e acompanhamento clínico. Geralmente há recuperação espontânea.","complications":"Raramente insuficiência hepática aguda.","vaccine":"Existe vacina. Higiene das mãos e saneamento são importantes; consulte a unidade de saúde.","source":"https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"},
+{"slug":"molusco-contagioso","name":"Molusco contagioso","type":"Vírus","agent":"Poxvírus do molusco contagioso","definition":"Infecção cutânea que também pode ocorrer por contato íntimo.","transmission":"Contato direto com pele e objetos contaminados.","symptoms":"Pequenas elevações na pele; outras condições podem parecer semelhantes.","regions":["Pele"],"treatment":"Avaliação clínica; pode desaparecer espontaneamente ou exigir tratamento profissional.","complications":"Inflamação e disseminação, especialmente com imunidade comprometida.","vaccine":"Não há vacina. Evite compartilhar toalhas e manipular lesões.","source":"https://www.cdc.gov/molluscum-contagiosum/"},
+{"slug":"pediculose-pubiana","name":"Pediculose pubiana (chato)","type":"Parasita","agent":"Pthirus pubis","definition":"Infestação por piolhos, não exclusivamente sexual.","transmission":"Contato íntimo e, menos frequentemente, roupas ou roupas de cama.","symptoms":"Coceira e presença de parasitas ou ovos nos pelos.","regions":["Pele"],"treatment":"Avaliação profissional e tratamento antiparasitário apropriado; contatos podem precisar de avaliação.","complications":"Irritação e infecção secundária da pele.","vaccine":"Não há vacina. Evite compartilhar roupas e toalhas.","source":"https://www.cdc.gov/lice/"},
+{"slug":"escabiose","name":"Escabiose (sarna)","type":"Parasita","agent":"Sarcoptes scabiei","definition":"Infestação cutânea que também pode ocorrer fora do contato sexual.","transmission":"Contato prolongado entre peles, inclusive domiciliar.","symptoms":"Coceira intensa, frequentemente noturna, e alterações na pele.","regions":["Pele"],"treatment":"Diagnóstico clínico e tratamento profissional; contatos domiciliares podem precisar de tratamento simultâneo.","complications":"Infecção bacteriana secundária e formas graves em pessoas vulneráveis.","vaccine":"Não há vacina. Siga orientações de higiene de roupas e tratamento dos contatos.","source":"https://www.who.int/news-room/fact-sheets/detail/scabies"},
   {
     slug: "hiv",
     name: "HIV",
@@ -38,7 +44,7 @@ export const infections: Infection[] = [
     transmission:
       "Pode ser transmitido por contato sexual, sangue contaminado e durante gestação, parto ou amamentação quando não há medidas de prevenção. Abraços, talheres, banheiros, beijo social e picadas de insetos não transmitem HIV.",
     symptoms:
-      "A infecção pode permanecer sem sintomas por anos. Sintomas isolados não confirmam nem excluem HIV; a testagem é necessária.",
+      "Na fase aguda, geralmente duas a quatro semanas após a infecção, podem ocorrer febre, dor de garganta, ínguas, cansaço, dores musculares e manchas na pele. Algumas pessoas não apresentam sintomas. Na fase crônica, a infecção pode permanecer silenciosa por anos. Sem tratamento, pode evoluir para AIDS. Não apresentamos fotografias clínicas porque esses sinais têm muitas outras causas e comparações podem gerar medo e autodiagnóstico. Somente a testagem adequada identifica a infecção.",
     regions: ["Sistema imunológico"],
     treatment:
       "O tratamento antirretroviral é oferecido pelo SUS e precisa de acompanhamento. Ele controla a multiplicação do vírus; não elimina a infecção.",
@@ -58,7 +64,7 @@ export const infections: Infection[] = [
     transmission:
       "Não se transmite a síndrome AIDS; o que pode ser transmitido é o HIV. O convívio social não transmite HIV.",
     symptoms:
-      "Pode envolver infecções oportunistas e outras condições associadas à imunidade comprometida. O diagnóstico depende de avaliação profissional.",
+      "Pode envolver febre persistente, perda de peso involuntária, infecções oportunistas e outras condições associadas à imunidade comprometida. Não apresentamos fotografias clínicas: a aparência não permite diagnosticar AIDS e imagens podem gerar ansiedade e estigma. O diagnóstico depende de avaliação clínica e exames laboratoriais. O tratamento pode recuperar a função imunológica.",
     regions: ["Sistema imunológico"],
     treatment:
       "Tratamento antirretroviral e cuidado das condições associadas, definidos por profissionais de saúde.",
