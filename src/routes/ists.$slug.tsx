@@ -854,7 +854,33 @@ function InfectionPage() {
           Diagnóstico das ISTs — Ministério da Saúde
         </a>
       </section>
+      {infection.slug === "sifilis" && (
+        <section className="my-8 space-y-4 rounded-2xl border bg-card p-6">
+          <h2 className="text-2xl font-bold">As quatro fases da sífilis</h2>
+          {[
+            ["Primária", "Geralmente surge uma ferida indolor no local da infecção, entre 10 e 90 dias após o contato. Ela pode desaparecer espontaneamente, mas isso não significa cura."],
+            ["Secundária", "Podem aparecer manchas na pele, inclusive nas palmas das mãos e plantas dos pés, febre e ínguas. Os sintomas podem desaparecer mesmo sem tratamento."],
+            ["Latente", "Não há sintomas visíveis. A infecção é identificada por exames e avaliação do histórico. O tratamento continua necessário."],
+            ["Terciária", "Anos após uma infecção não tratada, podem ocorrer complicações cardiovasculares, neurológicas e em outros órgãos. Alterações neurológicas ou oculares também podem ocorrer em outras fases."]
+          ].map(([title, description]) => <article key={title} className="rounded-xl border p-4"><h3 className="font-bold">{title}</h3><p className="mt-2">{description}</p></article>)}
+          <p>A sífilis tem cura. Procure o SUS para testagem, tratamento e acompanhamento. A cura não impede uma nova infecção.</p>
+        </section>
+      )}
+      {["hiv", "aids"].includes(infection.slug) && (
+        <section className="my-8 rounded-2xl border bg-card p-6">
+          <h2 className="text-xl font-bold">Por que não apresentamos fotografias dos sintomas?</h2>
+          <p className="mt-3">Os sintomas do HIV podem ser semelhantes aos de muitas outras condições, e a infecção também pode não causar sintomas. Comparar fotografias não permite diagnosticar HIV ou AIDS e pode gerar ansiedade e reforçar estigmas. A testagem e a avaliação profissional são os caminhos adequados.</p>
+          <Link to="/testagem" className="text-link mt-3">Conheça a testagem</Link>
+        </section>
+      )}
       <SourceNote source={infection.source} />
+      {["sifilis", "hpv", "gonorreia", "herpes-genital", "mpox"].includes(infection.slug) && (
+        <section className="my-8 rounded-2xl border bg-card p-6">
+          <h2 className="text-2xl font-bold">Acervo de imagens educativas</h2>
+          <p className="mt-3">Espaço destinado a materiais visuais educativos de fontes de saúde, com identificação de autoria e autorização de reprodução.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Acervo em preparação. As imagens não substituem avaliação profissional.</p>
+        </section>
+      )}
     </div>
   );
 }

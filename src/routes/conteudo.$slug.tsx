@@ -126,6 +126,7 @@ function Page() {
         title={a.title}
         description={a.slug === "preservativo-interno" ? undefined : a.summary}
       />
+      {(a.slug === "preservativo-interno" || a.slug === "preservativo-externo") && <ArticleArt key={a.slug} name={a.slug} title={a.title} />}
       {a.slug === "testagem" && (
         <section className="my-6 space-y-4 rounded-2xl border bg-card p-5">
           <img src="/atendimento/testagem.jpg" alt="Fotografia ilustrativa de testagem em saúde" className="w-full max-h-[420px] rounded-xl object-contain bg-muted" />

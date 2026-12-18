@@ -49,15 +49,7 @@ export function HomePage() {
  <Link to="/atendimento">Procurar atendimento <ArrowRight size={18} aria-hidden="true"/></Link>
  </section>
  <div className="editorial-feature-list !grid !grid-cols-1 !gap-4 !border-0 !bg-transparent !overflow-visible !rounded-none">
- <section className="editorial-feature !rounded-2xl !border !border-solid !border-border !transition-colors hover:!bg-muted focus-within:!bg-muted" aria-labelledby="home-sobre" style={{color:"inherit"}}>
-  <div>
-   <span className="editorial-kicker" style={{color:"var(--primary)"}}>NOSSA HISTÓRIA E PROPÓSITO</span>
-   <h2 id="home-sobre" >Sobre o projeto</h2>
-   <p >Muito além da prevenção: conheça a história, as motivações e o compromisso do Conecta Vermelho com a informação, o respeito e o direito à saúde.</p>
-   <Link to="/sobre" >Conheça nossa história <ArrowUpRight size={18} aria-hidden="true"/></Link>
-  </div>
-  <UsersRound className="editorial-feature-icon" style={{color:"var(--primary)"}} aria-hidden="true" strokeWidth={1.45}/>
- </section>
+
  <section className="editorial-feature !rounded-2xl !border !border-solid !border-border !transition-colors hover:!bg-muted focus-within:!bg-muted" aria-labelledby="home-cuidado">
   <div>
    <span className="editorial-kicker">CUIDADO CONTÍNUO</span>
@@ -145,6 +137,15 @@ export function HomePage() {
  <section aria-labelledby="home-memoria" className="overflow-hidden rounded-2xl border bg-card text-card-foreground">
  <figure><img src="/memoria/1987.jpg" alt="Manifestantes do ACT UP em luta por direitos e acesso à saúde" loading="lazy" className="w-full max-h-96 object-contain bg-muted"/><figcaption className="px-4 pt-2 text-xs text-muted-foreground">Mobilização do ACT UP pelo acesso ao tratamento e pelos direitos das pessoas vivendo com HIV.</figcaption></figure>
  <div className="p-6 sm:p-8"><span className="text-xs font-bold tracking-widest text-primary">MEMÓRIA E RESISTÊNCIA</span><h2 id="home-memoria" className="mt-2 text-2xl font-bold">Uma história que não pode ser esquecida</h2><p className="mt-3 leading-relaxed">Na década de 1980, pessoas vivendo com HIV, integrantes da comunidade LGBTQIA+ e aliados se mobilizaram contra o preconceito e a negligência. Movimentos como o ACT UP, fundado em 1987, reivindicaram acesso a tratamentos, pesquisas e o direito a uma vida digna. Conheça as lutas e conquistas que transformaram essa história.</p><Link to="/memoria" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">Conheça essa história <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
+ </section>
+ <section className="editorial-feature !rounded-2xl !border !border-solid !border-border !transition-colors hover:!bg-muted focus-within:!bg-muted" aria-labelledby="home-sobre" style={{color:"inherit"}}>
+  <div>
+   <span className="editorial-kicker" style={{color:"var(--primary)"}}>NOSSA HISTÓRIA E PROPÓSITO</span>
+   <h2 id="home-sobre" >Sobre o projeto</h2>
+   <p >Muito além da prevenção: conheça a história, as motivações e o compromisso do Conecta Vermelho com a informação, o respeito e o direito à saúde.</p>
+   <Link to="/sobre" >Conheça nossa história <ArrowUpRight size={18} aria-hidden="true"/></Link>
+  </div>
+  <UsersRound className="editorial-feature-icon" style={{color:"var(--primary)"}} aria-hidden="true" strokeWidth={1.45}/>
  </section>
  </div>;
 }
